@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | The Wayfaring Group</title>
+<meta name="description" content="People-centered research for a people-centered world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Jost:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="twg.css">
+<style>
+  .p-intro h1{max-width:20ch;}
+  .doors{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}
+  .doors a{display:block;border-top:1.5px solid var(--ink);padding-top:1rem;text-decoration:none;color:inherit;}
+  .doors h3{display:inline;font-size:clamp(1.3rem,1.7vw,1.55rem);line-height:1.15;background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;transition:background-size .25s ease;}
+  .doors a:hover h3,.doors a:focus-visible h3{background-size:100% 2px;}
+  .doors p{margin-top:.5rem;font-size:1rem;line-height:1.55;max-width:44ch;}
+  @media (max-width:640px){ .doors{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<!-- Built by build-two-door-pages.py: edit the copy there, not here. -->
+
+<header class="head">
+  <a href="index.html" aria-label="The Wayfaring Group, home"><img class="logo" src="logo/TWG_Logo_B.svg" alt="The Wayfaring Group" width="288" height="120"></a>
+  <nav class="site" aria-label="Site">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span>Menu</button>
+    <ul class="menu" id="site-menu">
+      <li class="has-sub">
+        <button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-practices">What we do</button>
+        <ul class="sub" id="sub-practices">
+          <li><a href="food-and-beverage.html">Food and Beverage</a></li>
+          <li><a href="health-and-environment.html">Health and Environment</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li><a href="mailto:contact@thewayfaringgroup.com">Start a conversation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="p-intro" aria-labelledby="title">
+    <div class="text">
+      <p class="label">About</p>
+      <h1 id="title">People-centered research for a people-centered world</h1>
+      <p class="lede">Decisions now get made at scale. A health system serves millions of patients, an incentive program reaches a whole region, and a hotel brand can open the same restaurant in a dozen cities.</p>
+    </div>
+  </section>
+
+  <section class="p-sec split" aria-labelledby="turn">
+    <h2 id="turn">At the end of the day, a person</h2>
+    <div class="prose">
+        <p>Data and technology make that scale possible, and we use both. They can show what happened across a system, often in a great deal of detail.</p>
+        <p>What they rarely show is how it felt to the one person on the other end: the patient working out a health system, the business owner weighing an economic incentive, the guest deciding whether a dinner was worth coming back for. That experience decides whether the system, the incentive, or the restaurant works.</p>
+        <p>So we start there. Interviews, fieldwork, and working sessions sit beside the numbers in every project.</p>
+    </div>
+  </section>
+
+  <section class="p-sec" aria-labelledby="where">
+    <h2 id="where">Where we work</h2>
+    <ul class="doors">
+      <li><a href="food-and-beverage.html"><h3>Food and Beverage</h3><p>Underwriting, branding, operations, and asset management for hotel restaurants.</p></a></li>
+      <li><a href="health-and-environment.html"><h3>Health and Environment</h3><p>Program evaluation, health services research, and community engagement for health organizations, agencies, and engineering teams.</p></a></li>
+    </ul>
+  </section>
+
+  <section class="p-close" aria-labelledby="close">
+    <div class="close-text">
+      <h2 id="close">How can we help?</h2>
+      <a class="btn" href="mailto:contact@thewayfaringgroup.com?subject=How%20can%20we%20help%3F">Start a conversation</a>
+    </div>
+    <div class="p-panel" aria-hidden="true">
+      <svg class="squig" viewBox="0 0 200 40" fill="none" aria-hidden="true"><path class="draw" pathLength="1" d="M4 26 C24 8 44 10 60 22 S104 38 128 20 S176 6 196 18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <div class="scene v-steps"><div class="stp s1"></div><div class="stp s2"></div><div class="stp s3"></div><div class="ball"><div class="ball-i"></div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <a href="index.html" aria-label="The Wayfaring Group, home"><img class="name" src="logo/TWG_Logo_B_Compact.svg" alt="The Wayfaring Group" width="218" height="120"></a>
+  </div>
+  <p class="contact"><a href="mailto:contact@thewayfaringgroup.com">contact@TheWayfaringGroup.com</a><br>Salt Lake City, Utah</p>
+</footer>
+
+<script src="twg-nav.js"></script>
+</body>
+</html>
