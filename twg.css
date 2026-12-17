@@ -60,6 +60,10 @@ button{font:inherit;color:inherit;}
 .foot .name{height:60px;width:auto;}
 .foot .contact{line-height:1.7;text-align:right;}
 .foot .contact a{text-decoration:none;border-bottom:1.5px solid var(--ochre);}
+.foot-nav{display:flex;flex-direction:column;gap:.35rem;line-height:1.5;}
+.foot-nav a{text-decoration:none;color:inherit;width:fit-content;border-bottom:1.5px solid transparent;transition:border-color .2s;}
+.foot-nav a:hover,.foot-nav a:focus-visible{border-bottom-color:var(--ochre);}
+.foot .copy{flex-basis:100%;margin:0;font-size:.8rem;color:var(--muted);}
 
 /* ---------- Practice pages ---------- */
 .p-intro{padding:clamp(2.5rem,5vw,4.5rem) var(--edge) clamp(1.75rem,3vw,2.5rem);}
