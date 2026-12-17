@@ -85,6 +85,9 @@ open(os.path.join(OUT, '_redirects'), 'w').write('https://thewayfaringgroup.netl
 # GitHub Pages: the custom domain, no Jekyll processing, and a 404 page that shows the home page.
 open(os.path.join(OUT, 'CNAME'), 'w').write('thewayfaringgroup.com\n')
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
+# Google Search Console ownership file (Dec 17 2026). Keep it, or the site loses verification.
+GSC = 'googlef865eca1be5b0f7d.html'
+open(os.path.join(OUT, GSC), 'w').write(f'google-site-verification: {GSC}')
 # The build itself, kept with the site (Dec 2026). Everything here is public: no source reports or client files.
 BUILD = {'build-practice-pages.py': 'build-practice-pages.py', 'build-two-door-pages.py': 'build-two-door-pages.py',
          'package-site.py': 'package-site.py', 'build-README.md': 'README.md',
