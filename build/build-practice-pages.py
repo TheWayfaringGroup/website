@@ -19,7 +19,7 @@ PAGES = [
     lead_name='award-winning chef Shon Foster',
     lead_rest='',
     video='hospitality-loop',   # cut by video/stock/build-loop-hospitality.sh from the restaurants' own Instagram reels
-    video_label='The Boise Post rooftop over downtown Boise, the Sego kitchen, cocktails at Wood.Ash.Rye and Cielito, a host greeting guests, the Cielito rooftop at night, and dinner at the table',
+    video_label='The Boise Post rooftop over downtown Boise, the Sego kitchen crew, meat and chicken on a grill, a bartender at Wood.Ash.Rye, and a margarita at Cielito',
     credit='Footage from Cielito, The Boise Post, Sego, and Wood.Ash.Rye.',
     services_h='From Concepting to Long-Term Management',
     # Five stages, each a question the outlet has to answer (from the IntroDeck "Asset Programming" slide).

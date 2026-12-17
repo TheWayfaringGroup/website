@@ -5,7 +5,7 @@ Writes ../site/, the folder published to GitHub Pages (see build-README.md).
 Pages get clean names; cache-busting ?v= numbers are dropped; the page-turn
 library is served from js/ instead of a public CDN.
 """
-import os, re, shutil
+import datetime, os, re, shutil
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(SRC, '..', 'site')
@@ -25,6 +25,12 @@ DIRS = ['sample-report', 'og']
 SITE = 'https://thewayfaringgroup.com/'
 OG_IMAGE = {'index.html': 'home.jpg', 'about.html': 'home.jpg', 'food-and-beverage.html': 'food-and-beverage.jpg',
             'health-and-environment.html': 'health-and-environment.jpg', 'sample-report.html': 'sample-report.jpg'}
+FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
+    <a href="two-food-and-beverage.html">Food and Beverage</a>
+    <a href="two-health-and-communities.html">Health and Environment</a>
+    <a href="two-about.html">About</a>
+    <a href="two-sample-report.html">Sample report</a>
+  </nav>"""
 ICONS = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']   # from TWG_Mark.svg (Dec 2026)
 
 def head_tags(html, dst):
@@ -59,6 +65,10 @@ used = set()
 for src, dst in PAGES.items():
     html = open(os.path.join(SRC, src), encoding='utf-8').read()
     html = re.sub(r'\?v=\d+', '', html)
+    # Footer (Dec 2026): a short site map beside the contact lines, and a copyright line.
+    html, n = re.subn(r'(\n  <p class="contact">)', lambda m: '\n' + FOOT_NAV + m.group(1), html, count=1)
+    assert n == 1, ('footer', dst)
+    html = html.replace('</footer>', f'  <p class="copy">&copy; {datetime.date.today().year} The Wayfaring Group</p>\n</footer>', 1)
     for a, b in PAGES.items():
         html = re.sub(r'(["\'/])' + re.escape(a) + r'(?=["#\'])', lambda m: m.group(1) + b, html)
     html = html.replace('https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js',
