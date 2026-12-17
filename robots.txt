@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thewayfaringgroup.com/sitemap.xml
