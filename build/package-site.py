@@ -1,0 +1,102 @@
+"""Package the two-door site for launch (Dec 2026).
+
+Run after build-two-door-pages.py:  python3 package-site.py
+Writes ../site/, the folder published to GitHub Pages (see build-README.md).
+Pages get clean names; cache-busting ?v= numbers are dropped; the page-turn
+library is served from js/ instead of a public CDN.
+"""
+import os, re, shutil
+
+SRC = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(SRC, '..', 'site')
+PAGEFLIP = os.path.join(SRC, 'vendor', 'page-flip.browser.js')   # page-flip 2.0.7, MIT
+
+PAGES = {                      # source file -> live file
+    'twg-site-v24.html': 'index.html',
+    'two-food-and-beverage.html': 'food-and-beverage.html',
+    'two-health-and-communities.html': 'health-and-environment.html',
+    'two-about.html': 'about.html',
+    'two-sample-report.html': 'sample-report.html',
+}
+FILES = ['twg.css', 'twg-nav.js', 'fonts/TWGBodoni-Medium.ttf',
+         'logo/TWG_Logo_B.svg', 'logo/TWG_Logo_B_Compact.svg']
+DIRS = ['sample-report', 'og']
+
+SITE = 'https://thewayfaringgroup.com/'
+OG_IMAGE = {'index.html': 'home.jpg', 'about.html': 'home.jpg', 'food-and-beverage.html': 'food-and-beverage.jpg',
+            'health-and-environment.html': 'health-and-environment.jpg', 'sample-report.html': 'sample-report.jpg'}
+ICONS = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']   # from TWG_Mark.svg (Dec 2026)
+
+def head_tags(html, dst):
+    """Canonical address, link-preview card (Open Graph and Twitter) and tab icons, built from the page's own title and description."""
+    title = re.search(r'<title>(.*?)</title>', html, re.S).group(1)
+    desc = re.search(r'<meta name="description" content="([^"]*)">', html).group(1)
+    url = SITE if dst == 'index.html' else SITE + dst
+    tags = '\n'.join([
+        f'<link rel="canonical" href="{url}">',
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        '<link rel="icon" href="/favicon.ico" sizes="32x32">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="The Wayfaring Group">',
+        f'<meta property="og:title" content="{title}">',
+        f'<meta property="og:description" content="{desc}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{SITE}og/{OG_IMAGE[dst]}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ])
+    html, n = re.subn(r'(<meta name="description" content="[^"]*">)', lambda m: m.group(1) + '\n' + tags, html, count=1)
+    assert n == 1, dst
+    return html
+
+if os.path.isdir(OUT):
+    shutil.rmtree(OUT)
+os.makedirs(OUT)
+
+used = set()
+for src, dst in PAGES.items():
+    html = open(os.path.join(SRC, src), encoding='utf-8').read()
+    html = re.sub(r'\?v=\d+', '', html)
+    for a, b in PAGES.items():
+        html = re.sub(r'(["\'/])' + re.escape(a) + r'(?=["#\'])', lambda m: m.group(1) + b, html)
+    html = html.replace('https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js',
+                        'js/page-flip.browser.js')
+    left = [a for a in PAGES if a in html]
+    assert not left, (dst, left)
+    html = html.replace('href="index.html"', 'href="/"')
+    html = head_tags(html, dst)
+    used.update(re.findall(r'(?:src|href|poster)="((?:video|photos)/[^"]+)"', html))
+    open(os.path.join(OUT, dst), 'w', encoding='utf-8').write(html)
+
+for f in FILES + sorted(used):
+    os.makedirs(os.path.dirname(os.path.join(OUT, f)) or OUT, exist_ok=True)
+    shutil.copy2(os.path.join(SRC, f), os.path.join(OUT, f))
+for f in ICONS:
+    shutil.copy2(os.path.join(SRC, f), os.path.join(OUT, f))
+for d in DIRS:
+    shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
+os.makedirs(os.path.join(OUT, 'js'))
+shutil.copy2(PAGEFLIP, os.path.join(OUT, 'js', 'page-flip.browser.js'))
+
+# Netlify: send unknown addresses home rather than to a bare 404.
+open(os.path.join(OUT, '_redirects'), 'w').write('https://thewayfaringgroup.netlify.app/*  https://thewayfaringgroup.com/:splat  301!\n/*  /index.html  404\n')
+# GitHub Pages: the custom domain, no Jekyll processing, and a 404 page that shows the home page.
+open(os.path.join(OUT, 'CNAME'), 'w').write('thewayfaringgroup.com\n')
+open(os.path.join(OUT, '.nojekyll'), 'w').write('')
+# The build itself, kept with the site (Dec 2026). Everything here is public: no source reports or client files.
+BUILD = {'build-practice-pages.py': 'build-practice-pages.py', 'build-two-door-pages.py': 'build-two-door-pages.py',
+         'package-site.py': 'package-site.py', 'build-README.md': 'README.md',
+         'video/stock/build-loop-hospitality.sh': 'build-loop-hospitality.sh', 'video/stock/build-loop-people.sh': 'build-loop-people.sh'}
+os.makedirs(os.path.join(OUT, 'build'))
+for a, b in BUILD.items():
+    shutil.copy2(os.path.join(SRC, a), os.path.join(OUT, 'build', b))
+
+# Search engines: a page list and a robots file that points to it.
+open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{SITE if d == "index.html" else SITE + d}</loc></url>\n' for d in PAGES.values()) + '</urlset>\n')
+open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+home = open(os.path.join(OUT, 'index.html'), encoding='utf-8').read()
+open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(home.replace('<head>', '<head>\n<base href="/">', 1))
+print('packaged', len(PAGES), 'pages and', len(FILES) + len(used), 'files into', os.path.normpath(OUT))
