@@ -46,7 +46,7 @@ def retarget(html, slug, other_slug, other_name):
 # Chef Shon Foster. Tools: interviews, surveys, visits, the financial model, the report.
 bpp.SCENES['table'] = '<div class="tbl-top"></div><div class="tbl-leg"></div><div class="ball b2"><div class="ball-i"></div></div>'
 fnb = dict(BY['hospitality'], slug='two-food-and-beverage', tag='Food and Beverage', subject='Food and beverage', scene='table',
-    desc='Underwriting, branding, operations, and F&B asset management for hotel restaurants.',
+    desc='Underwriting, branding, and F&B asset management for hotel restaurants.',
     services_h='From Concept to F&B Asset Management',
     lede='Hotel restaurants serve two crowds, travelers and locals. We like setting the table for both. We take each outlet from concept and underwriting through opening and F&B asset management, designing it around the community it serves.',
     process=[
