@@ -53,7 +53,7 @@ bpp.SCENES['table'] = '<div class="tbl-top"></div><div class="tbl-leg"></div><di
 fnb = dict(BY['hospitality'], slug='two-food-and-beverage', tag='Food and Beverage', subject='Food and beverage', scene='table',
     desc='Underwriting, branding, and F&B asset management for hotel restaurants.',
     services_h='From Concept to F&B Asset Management',
-    lede='Hotel restaurants serve two crowds, guests and locals. We study where people in the neighborhood go, what they eat, and why they spend, then take each outlet from underwriting and concept through opening and asset management.',
+    lede='Hotel restaurants serve two crowds, guests and locals. We design each outlet for both, from underwriting and concept through opening and asset management.',
     process=[
       ('Vision and Position', 'Who will eat here, what does the outlet do for the property, and what should it earn?'),
       ('Infrastructure and Space', 'How does the space support the concept and the revenue goals for the long term?'),
@@ -116,7 +116,7 @@ open('two-food-and-beverage.html', 'w').write(html)
 # Supporting: we, staff, funders, boards, agencies, engineers. Tools: outcomes data, interviews, surveys, maps, sessions.
 H = dict(BY['healthcare'],
     tag='Health',
-    lede='We help clinic staff and funders better understand program impacts and the communities they serve. Patients, families, and staff describe how a program works for them, and we pair what they tell us with outcomes data to plan the next steps.',
+    lede='We help clinic staff and funders better understand program impacts and the communities they serve. Each evaluation combines outcomes data with interviews with patients, families, and staff.',
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
