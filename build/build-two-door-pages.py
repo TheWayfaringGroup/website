@@ -436,7 +436,8 @@ FIELDS = [
          hero=HC_PH_HERO, subject='Healthcare', ask='Ask about healthcare'),
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
          cards=['Community engagement', 'Implementation planning'], reports=REPORTS,
-         pubs=[p for p in PUBS if 'env' in p.get('fields', ())], places=PLACES, case_from=C,
+         # Alex, Dec 18 2026: publications stay off the field pages; the reports carry the work.
+         pubs=[], places=PLACES, case_from=C,
          hero=HC_HERO, subject='Environment', ask='Ask about environmental projects'),
 ]
 
