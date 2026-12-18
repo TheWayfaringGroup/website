@@ -261,9 +261,10 @@ HC_REPORTS = [
 ]
 # Dec 18 2026: F&B market strategy reports. Titles from each report's cover with the client's name left off.
 FNB_REPORTS = [
-    dict(slug='daybreak-rooftop', place='Daybreak, Utah', title='Rooftop F&B Strategy Report', source='For a hotel in development'),
-    dict(slug='slc-hotel', place='Salt Lake City, Utah', title='Hotel F&B Strategy Report', source='For hotel ownership'),
-    dict(slug='sample-review', place='De-identified sample', title='Three-Outlet Hotel Operating Review', source='Sample report'),
+    # Alex, Dec 18 2026: all F&B samples are de-identified. No places, clients or hotels.
+    dict(slug='rooftop-strategy', place='De-identified sample', title='Rooftop F&B Strategy Report', source='For a hotel in development'),
+    dict(slug='hotel-strategy', place='De-identified sample', title='Hotel F&B Strategy Report', source='For hotel ownership'),
+    dict(slug='sample-review', place='De-identified sample', title='Three-Outlet Hotel Operating Review', source='For a downtown hotel'),
 ]
 # Dec 18 2026: peer-reviewed publications copied from Alex's academic CV (Webb_CV_Academic_Full, April 2026), with plain doi.org links.
 # fields: which page lists the paper (hc = Healthcare, env = Environment). Alex to check the split.
