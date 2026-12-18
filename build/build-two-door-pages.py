@@ -140,9 +140,10 @@ HC = dict(
 )
 # N3 (Dec 17 2026): each practice page opens on a still at about half height, the title on a gold block at its
 # bottom-left; the home page doors keep the video. One still shows on its own; two or more crossfade slowly (twg-nav.js).
-# Health and Environment: a frame from the stock loop (writing on a plan) until Alex's fieldwork photograph arrives.
+# Health and Environment (Dec 18 2026): Alex's own aerial photograph of the Belize coast (IMG_7249, 6 Dec 2025, his phone).
+# It replaces the frame from the stock loop. Photographs from the NSF project drive stay out until Alex settles who may use them.
 # Only work and places, no patients and no identifiable person who has not agreed.
-HC_HERO = [('video/he-hero.jpg', 'Hands marking up a site plan with pens')]
+HC_HERO = [('photos/he-hero-belize-aerial.jpg', 'Coastal wetland and a town in Belize, seen from the air')]
 FNB_HERO = [('video/fnb-hero.jpg', 'The Boise Post rooftop over downtown Boise')]
 
 def still_hero(html, stills):
@@ -227,10 +228,28 @@ def cases():
 #   slug (short, lower case), place, year, title, number, counts (what the number counts), question, changed,
 #   pages (folder under reports/ holding p-01.jpg, p-02.jpg ... for the flip-through), pdf (path under reports/),
 #   art (optional: Alex's own cover image, used in place of the drawn cover)
-REPORTS = []
+#   source (optional: one line under the cover saying who issued the report), url (optional: where the report is published)
+#
+# Dec 18 2026, at Alex's request: real covers now, links off. The three reports below are ones Alex wrote or co-wrote;
+# title, place, year and report number are copied from each report's own title and citation page. Nothing else is
+# filled in, so no figure, question or outcome shows under a cover until Alex writes it.
+# While LINKS_LIVE is False a cover is a plain block: no link, no "Open the report", no report page. The Recent work
+# panel stays underneath until the covers carry their own question and outcome lines.
+# To turn the links on: add pages or pdf (or keep url) for each report, then set LINKS_LIVE = True.
+LINKS_LIVE = False
+REPORTS = [
+    dict(slug='placencia-2023', place='Placencia, Belize', year='2023', title='Nature-Based Solutions Workshop Report',
+         source='Strong Coasts report no. 3', url='https://doi.org/10.5038/LEEY7236'),
+    dict(slug='belize-city-2024', place='Belize City, Belize', year='2024', title='Exploring Sites and Scenarios for NbS in Belize',
+         source='Strong Coasts report no. 4', url='https://doi.org/10.5038/KDCR4393'),
+    dict(slug='kane-county-2017', place='Kane County, Utah', year='2017', title='Kane County Tourism Development Survey',
+         source='Community perspectives technical report'),
+]
 PUBS = []       # dicts: authors, year, title, journal, url
 PLACES = ['Kanab, Utah', 'Belize', 'Miami', 'U.S. Virgin Islands']
-FUNDERS = ['National Science Foundation']   # add others only once they agree to be named
+# Held Dec 18 2026: the National Science Foundation funds Strong Coasts through the partner universities, so a
+# "Funded by" line on the firm's page needs Alex's wording first. Put names back here only once he and they agree.
+FUNDERS = []
 SHELF_MIN = 3
 if os.environ.get('TWG_SHELF_PREVIEW'):     # local layout check only: bracketed stand-ins, never packaged
     REPORTS = [dict(slug=f'demo{i}', place='[Place]', year='[Year]', title=f'[Report title {i}]', number='[00]', counts='[what the number counts]',
@@ -247,22 +266,29 @@ MOTIFS = [
 GROUNDS = ['gold', 'black', 'teal', 'gold', 'black']
 
 def report_href(r):
-    return f'two-report-{r["slug"]}.html' if r.get('pages') else (r.get('pdf') or '#')
+    return f'two-report-{r["slug"]}.html' if r.get('pages') else (r.get('pdf') or r.get('url') or '#')
 
 def shelf():
     def one(i, r):
         g = GROUNDS[i % len(GROUNDS)]
         motif = MOTIFS[i] if i < len(MOTIFS) else MOTIFS[1 + (i - 1) % (len(MOTIFS) - 1)]
-        face = (f'<img src="{r["art"]}" alt="" loading="lazy">' if r.get('art') else
+        face = (f'<img src="{r["art"]}" alt="{"" if LINKS_LIVE else e(r["title"])}" loading="lazy">' if r.get('art') else
                 f'<span class="label">{e(r["place"])} &middot; {e(r["year"])}</span><span class="report-cover-title">{e(r["title"])}</span>{motif}')
-        return f'''      <li>
-        <a class="report-cover report-cover-{g}{" has-art" if r.get("art") else ""}" href="{report_href(r)}" aria-label="Open the report: {e(r["title"])}">{face}</a>
-        <p class="fig"><span class="n">{e(r["number"])}</span><span class="what">{e(r["counts"])}</span></p>
-        <div><p class="label">The question</p><p>{e(r["question"])}</p></div>
-        <div><p class="label">What changed</p><p>{e(r["changed"])}</p></div>
-        <a class="more" href="{report_href(r)}">Open the report</a>
-      </li>
-'''
+        cls = f'report-cover report-cover-{g}{" has-art" if r.get("art") else ""}'
+        cover = (f'<a class="{cls}" href="{report_href(r)}" aria-label="Open the report: {e(r["title"])}">{face}</a>' if LINKS_LIVE else
+                 f'<div class="{cls}">{face}</div>')
+        rows = [cover]
+        if r.get('source'):
+            rows.append(f'<p class="src">{e(r["source"])}</p>')
+        if r.get('number'):
+            rows.append(f'<p class="fig"><span class="n">{e(r["number"])}</span><span class="what">{e(r["counts"])}</span></p>')
+        if r.get('question'):
+            rows.append(f'<div><p class="label">The question</p><p>{e(r["question"])}</p></div>')
+        if r.get('changed'):
+            rows.append(f'<div><p class="label">What changed</p><p>{e(r["changed"])}</p></div>')
+        if LINKS_LIVE:
+            rows.append(f'<a class="more" href="{report_href(r)}">Open the report</a>')
+        return '      <li>\n' + ''.join(f'        {x}\n' for x in rows) + '      </li>\n'
     items = ''.join(one(i, r) for i, r in enumerate(REPORTS))
     pubs = ''
     if PUBS:
@@ -273,22 +299,27 @@ def shelf():
 {rows}    </ul>
   </section>
 '''
+    funded = f'    <div><p class="label">Funded by</p><p>{" &middot; ".join(e(x) for x in FUNDERS)}</p></div>\n' if FUNDERS else ''
     return f'''  <section class="p-sec shelf-sec" aria-labelledby="shelf">
     <div class="shelf-head">
-      <div><p class="label">Recent work</p><h2 id="shelf">Reports you can open</h2></div>
-      <p>We publish what clients and funders allow. Each cover opens the full report, page by page.</p>
+      <div><p class="label">{"Recent work" if LINKS_LIVE else "Selected work"}</p><h2 id="shelf">{"Reports you can open" if LINKS_LIVE else "Reports"}</h2></div>
+      <p>{"We publish what clients and funders allow. Each cover opens the full report, page by page." if LINKS_LIVE else "Reports we wrote or co-wrote with research teams and community partners. We publish what clients and funders allow."}</p>
     </div>
     <ul class="reports">
 {items}    </ul>
   </section>
-{pubs}  <section class="reach" aria-label="Places and funders">
+{pubs}  <section class="reach" aria-label="{"Places and funders" if FUNDERS else "Places"}">
     <div><p class="label">Where we have worked</p><p>{" &middot; ".join(e(x) for x in PLACES)}</p></div>
-    <div><p class="label">Funded by</p><p>{" &middot; ".join(e(x) for x in FUNDERS)}</p></div>
-  </section>
+{funded}  </section>
 '''
 
 def recent():
-    return shelf() if len(REPORTS) >= SHELF_MIN else cases()
+    if len(REPORTS) < SHELF_MIN:
+        return cases()
+    if LINKS_LIVE:
+        return shelf()
+    top, band = shelf().split('  <section class="reach"', 1)     # covers, then Recent work, then the places band
+    return top + cases() + '  <section class="reach"' + band
 
 steps = ''.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>\n' for h, t in H['steps'])
 
