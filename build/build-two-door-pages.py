@@ -53,7 +53,7 @@ bpp.SCENES['table'] = '<div class="tbl-top"></div><div class="tbl-leg"></div><di
 fnb = dict(BY['hospitality'], slug='two-food-and-beverage', tag='Food and Beverage', subject='Food and beverage', scene='table',
     desc='Underwriting, branding, and F&B asset management for hotel restaurants.',
     services_h='From Concept to F&B Asset Management',
-    lede='Hotel restaurants serve two crowds, guests and locals. We like setting the table for both. We take each outlet from underwriting and concept through opening and asset management, and design it around the community it serves.',
+    lede='Hotel restaurants serve two crowds, guests and locals. We start each project with the same question: how can this outlet work better for both? We study where people in the neighborhood go, what they eat, and why they spend, then take each outlet from underwriting and concept through opening and asset management.',
     process=[
       ('Vision and Position', 'Who will eat here, what does the outlet do for the property, and what should it earn?'),
       ('Infrastructure and Space', 'How does the space support the concept and the revenue goals for the long term?'),
@@ -116,7 +116,7 @@ open('two-food-and-beverage.html', 'w').write(html)
 # Supporting: we, staff, funders, boards, agencies, engineers. Tools: outcomes data, interviews, surveys, maps, sessions.
 H = dict(BY['healthcare'],
     tag='Health',
-    lede='Funders want proof their programs work, and staff want to know how to make them better. We combine outcomes data with what patients, families, and staff tell us, and help both groups decide what comes next.',
+    lede='Hospitals, clinics, and community health programs serve patients and families with a wide range of needs. We help clinic staff and funders better understand program impacts and the communities they serve. We combine outcomes data with interviews and time spent alongside patients, families, and staff, then sit down with staff and funders to plan what comes next.',
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
@@ -129,7 +129,7 @@ H = dict(BY['healthcare'],
 )
 C = dict(BY['community-engagement'],
     tag='Environment', title='Bringing Communities into Environmental Projects',
-    lede='Coastal infrastructure, reef restoration, and blue carbon projects last for decades and affect a lot of people, each with their own stake. We bring residents, agencies, engineers, and funders together early, while the design and the financing can still change.',
+    lede='Coastal infrastructure, reef restoration, and blue carbon projects often last for decades, and the fishers, residents, and business owners who live beside them have a stake in how they turn out. Consequently, we bring those people into the planning early, alongside agencies, engineers, and funders, while the design and the financing can still change. We run workshops, surveys, and mapping sessions where residents mark the places they use and the changes they want to see.',
     services=[('Listening sessions and walking interviews', ''), ('Household and community surveys', ''), ('Participatory mapping', ''), ('Facilitated working sessions', ''), ('A public summary of what residents said and what changed', '')],
     case='Engineers on a coastal resilience project wanted community priorities in the design from the start. We ran participatory mapping and working sessions with residents, and translated the results into design criteria the engineers could use.',
 )
