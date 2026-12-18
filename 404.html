@@ -35,38 +35,17 @@
 <link rel="stylesheet" href="twg.css">
 <style>
   /* Home page only. Shared colours, type, header, menu, and footer are in twg.css.
-     Order: white header, "ask good questions" over the three photographs, then one full-screen photograph per field,
+     Order: white header, "ask good questions" on its own, then one full-screen photograph per field,
      then the contact line and the footer. */
-  /* Cover: three photographs edge to edge, filling the screen under the header.
-     The title sits on a solid ochre block over them, centred at the top. */
-  .cover{position:relative;display:flex;flex-direction:column;height:calc(100svh - 70px);min-height:560px;background:var(--page);}
-  .cover .media{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;}
-  /* Three-door cover: one still photograph per field, each with its own door band under it.
-     Text sits on the solid band, never on the photograph. Hovering a field gives it more width. */
-  .trio{display:flex;background:var(--page);}
-  .pane{position:relative;display:flex;flex-direction:column;flex:1 1 0;min-width:0;height:100%;color:inherit;text-decoration:none;transition:flex-grow .6s cubic-bezier(.65,0,.35,1);}
-  .pane + .pane{border-left:3px solid var(--page);}
-  .trio .pane:hover,.trio .pane:focus-visible{flex-grow:1.45;}
-  .pane .photo{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;}
-  .pane .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .pane-fnb .photo img{object-position:50% 55%;}
-  .pane-hc .photo img{object-position:45% 40%;}
-  .pane-env .photo img{object-position:50% 50%;}
-  .door{flex:none;display:flex;flex-direction:column;justify-content:center;gap:.4rem;min-height:clamp(96px,10vw,132px);padding:clamp(.9rem,1.6vw,1.4rem) clamp(1rem,2vw,2rem);}
-  .pane-fnb .door,.pane-env .door{background:var(--ink);color:var(--page);}
-  .pane-hc .door{background:var(--page);color:var(--ink);}
-  .door .go{font-family:var(--label);font-weight:500;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;}
-  .door .name{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,2.3vw,2.3rem);line-height:1.05;}
-  .door .name{background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;padding-bottom:.12em;align-self:flex-start;transition:background-size .3s ease;}
-  .pane:hover .door .name,.pane:focus-visible .door .name{background-size:100% 2px;}
-  .pane:focus-visible{outline:3px solid var(--ochre);outline-offset:-3px;}
+  /* Intro: the ochre title block alone, centred on the page colour. It stops short of a full screen so the
+     first field photograph shows below it. The healthcare block sits on the right for variety down the page. */
+  .cover{position:relative;display:flex;align-items:center;justify-content:center;height:calc(82svh - 70px);min-height:420px;background:var(--page);}
   .work .btn{margin-top:clamp(1.75rem,3vw,2.5rem);}
   .work .more{margin:1.25rem 0 0;font-size:1rem;}
   .work .more a{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--ochre);transition:border-color .2s;}
   .work .more a:hover,.work .more a:focus-visible{border-bottom-color:var(--ink);}
-  @media (prefers-reduced-motion: reduce){ .pane{transition:none;} }
-  .block{position:absolute;z-index:2;top:clamp(1.25rem,3vw,2.5rem);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--gut));background:var(--ochre);color:var(--ink);text-align:center;padding:clamp(1rem,1.8vw,1.6rem) clamp(1.4rem,2.6vw,2.4rem) clamp(.9rem,1.6vw,1.4rem);}
-  .block h1{font-size:clamp(2.4rem,4.6vw,4.6rem);line-height:1;letter-spacing:-.015em;}
+  .block{position:relative;width:max-content;max-width:calc(100% - 2 * var(--gut));background:var(--ochre);color:var(--ink);text-align:center;padding:clamp(1rem,1.8vw,1.6rem) clamp(1.4rem,2.6vw,2.4rem) clamp(.9rem,1.6vw,1.4rem);}
+  .block h1{font-size:clamp(2.8rem,6vw,6rem);line-height:1;letter-spacing:-.015em;}
   .block p{margin-top:.6rem;font-size:clamp(1rem,1.1vw,1.125rem);line-height:1.45;}
 
   /* The one statement under the cover, and a way to get in touch */
@@ -91,24 +70,17 @@
   .fblock a:hover,.fblock a:focus-visible{border-bottom-color:currentColor;}
   .field-fnb > img{object-position:50% 55%;}
   .field-hc > img{object-position:45% 40%;}
+  .field-hc .fblock{left:auto;right:var(--edge);bottom:auto;top:50%;transform:translateY(-50%);}
   .field-env > img{object-position:50% 50%;}
   @media (max-width:640px){
     .field{height:auto;min-height:0;background:none;}
     .field > img{position:static;display:block;height:auto;aspect-ratio:4/5;}
-    .field .fblock{position:static;max-width:none;}
+    .field .fblock,.field-hc .fblock{position:static;max-width:none;transform:none;}
   }
 
   @media (max-width:640px){
-    .cover .media.trio{aspect-ratio:auto;flex-direction:column;}
-    .trio .pane{height:auto;flex:none;}
-    .trio .pane:hover,.trio .pane:focus-visible{flex-grow:0;}
-    .pane .photo{flex:none;aspect-ratio:16/9;}
-    .pane + .pane{border-left:0;border-top:3px solid var(--page);}
-  }
-  @media (max-width:640px){
-    .cover{height:auto;min-height:0;}
-    .cover .media{flex:none;}
-    .block{position:static;order:-1;transform:none;width:auto;max-width:none;text-align:left;padding:1.1rem var(--gut) 1rem;}
+    .cover{height:auto;min-height:0;padding:2.5rem var(--gut);}
+    .block{width:100%;max-width:none;text-align:left;}
   }
 </style>
 </head>
@@ -135,23 +107,8 @@
 
 <main id="top">
   <section class="cover" aria-labelledby="q">
-    <!-- Three-door cover: one still photograph per field. Food and Beverage (Boise rooftop), Healthcare
-         (placeholder: a clinic blood pressure check, Pexels 8248433, to be replaced by a photo from Alex's US work), Environment (Alex's own map workshop photo).
-         Each pane opens its field's page. Phones stack the three. -->
-    <div class="media trio">
-      <a class="pane pane-fnb" href="food-and-beverage.html">
-        <span class="photo"><img src="video/fnb-hero.jpg" width="1600" height="900" alt="The Boise Post rooftop over downtown Boise" fetchpriority="high"></span>
-        <span class="door"><span class="go">Explore</span><span class="name">Food and Beverage</span></span>
-      </a>
-      <a class="pane pane-hc" href="healthcare.html">
-        <span class="photo"><img src="photos/home-healthcare-clinic.jpg" width="1222" height="813" alt="A health worker checks a woman's blood pressure at a community clinic"></span>
-        <span class="door"><span class="go">Explore</span><span class="name">Healthcare</span></span>
-      </a>
-      <a class="pane pane-env" href="environment.html">
-        <span class="photo"><img src="photos/home-environment-mapping.jpg" width="1920" height="1080" alt="Workshop participants mark up a coastal map by hand"></span>
-        <span class="door"><span class="go">Explore</span><span class="name">Environment</span></span>
-      </a>
-    </div>
+    <!-- Intro: the title block alone on the page colour. The screen stops short of full height so the first
+         photograph shows below it, and each field gets its own full-screen photograph as you scroll. -->
     <div class="block">
       <h1 id="q">ask good questions</h1>
       <p>research and strategy for better decisions</p>
@@ -160,7 +117,7 @@
 
   <!-- Scroll: one full-screen photograph per field. Copy is each field page's own title and the first line of its lede. -->
   <section class="field field-fnb ink" aria-labelledby="f-fnb">
-    <img src="video/fnb-hero.jpg" width="1600" height="900" alt="" loading="lazy">
+    <img src="video/fnb-hero.jpg" width="1600" height="900" alt="The Boise Post rooftop over downtown Boise" fetchpriority="high">
     <div class="fblock">
       <p class="label">Food and Beverage</p>
       <h2 id="f-fnb">Turning Hotel Restaurants into Neighborhood Spots</h2>
