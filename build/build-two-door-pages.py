@@ -243,8 +243,8 @@ def cases():
 # To turn the links on: add pages or pdf (or keep url) for each report, then set LINKS_LIVE = True.
 LINKS_LIVE = False
 REPORTS = [
-    dict(cover_label='', slug='placencia-2023', place='Placencia, Belize', year='2023', title='Nature-Based Solutions Workshop Report',
-         source='Strong Coasts report no. 3', url='https://doi.org/10.5038/LEEY7236'),
+    # Alex, Dec 18 2026: St. Thomas first, then the scenarios and Kanab reports (Placencia report off the shelf).
+    dict(cover_label='', slug='st-thomas-visions', place='St. Thomas, USVI', year='', title='Visions of Sustainability in St. Thomas, USVI'),
     dict(cover_label='', slug='belize-city-2024', place='Belize City, Belize', year='2024', title='Exploring Sites and Scenarios for NbS in Belize',
          source='Strong Coasts report no. 4', url='https://doi.org/10.5038/KDCR4393'),
     dict(cover_label='', slug='kane-county-2017', place='Kane County, Utah', year='2017', title='Kane County Tourism Development Survey',
@@ -438,7 +438,7 @@ FIELDS = [
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
          cards=['Community engagement', 'Implementation planning'], reports=REPORTS,
          # Alex, Dec 18 2026: publications stay off the field pages; the reports carry the work.
-         pubs=[], places=PLACES, case_from=C,
+         pubs=[], places=[], case_from=C,
          hero=HC_HERO, subject='Environment', ask='Ask about environmental projects'),
 ]
 
