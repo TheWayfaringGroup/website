@@ -20,7 +20,6 @@ PAGES = [
     lead_rest='',
     video='hospitality-loop',   # cut by video/stock/build-loop-hospitality.sh from the restaurants' own Instagram reels
     video_label='The Boise Post rooftop over downtown Boise, meat and chicken on a grill, a bartender at Wood.Ash.Rye, and a margarita at Cielito',
-    credit='Photograph from The Boise Post.',
     services_h='From Concepting to Long-Term Management',
     # Five stages, each a question the outlet has to answer (from the IntroDeck "Asset Programming" slide).
     process=[
