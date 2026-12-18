@@ -257,6 +257,12 @@ HC_REPORTS = [
     dict(slug='ed-interpretation-2020', place='Tampa, Florida', year='2020', title='Interpretation for Spanish-Speaking Patients in the Emergency Department',
          source='One paper with Tampa General Hospital'),
 ]
+# Dec 18 2026: F&B market strategy reports. Titles from each report's cover with the client's name left off.
+FNB_REPORTS = [
+    dict(slug='daybreak-rooftop', place='Daybreak, Utah', title='Rooftop F&B Strategy Report', source='For a hotel in development'),
+    dict(slug='slc-hotel', place='Salt Lake City, Utah', title='Hotel F&B Strategy Report', source='For hotel ownership'),
+    dict(slug='sample-review', place='De-identified sample', title='Three-Outlet Hotel Operating Review', source='Sample report'),
+]
 # Dec 18 2026: peer-reviewed publications copied from Alex's academic CV (Webb_CV_Academic_Full, April 2026), with plain doi.org links.
 # fields: which page lists the paper (hc = Healthcare, env = Environment). Alex to check the split.
 PUBS = [
@@ -324,12 +330,27 @@ def pub_items(pubs):
     end = lambda t: t if t.endswith(('.', '?', '!')) else t + '.'
     return ''.join(f'      <li><span>{e(p["authors"])}. {e(p["year"])}. {e(end(p["title"]))} <em>{e(p["journal"])}</em>.</span> <a href="{p["url"]}" target="_blank" rel="noopener">Read the paper</a></li>\n' for p in pubs)
 
-def shelf(reports, pubs, places, all_link=True):
-    def one(i, r):
+def shelf_section(items, label=None, heading=None, lede=None, sid='shelf'):
+    """The report shelf: a head (label, heading, one line) over the drawn covers."""
+    label = label or ("Recent work" if LINKS_LIVE else "Selected work")
+    heading = heading or ("Reports you can open" if LINKS_LIVE else "Reports")
+    lede = lede or ("We publish what clients and funders allow. Each cover opens the full report, page by page." if LINKS_LIVE else
+                    "Reports we wrote or co-wrote with research teams and community partners. We publish what clients and funders allow.")
+    return f'''  <section class="p-sec shelf-sec" aria-labelledby="{sid}">
+    <div class="shelf-head">
+      <div><p class="label">{e(label)}</p><h2 id="{sid}">{e(heading)}</h2></div>
+      <p>{e(lede)}</p>
+    </div>
+    <ul class="reports">
+{items}    </ul>
+  </section>
+'''
+
+def cover_item(i, r):
         g = GROUNDS[i % len(GROUNDS)]
         motif = MOTIFS[i] if i < len(MOTIFS) else MOTIFS[1 + (i - 1) % (len(MOTIFS) - 1)]
         face = (f'<img src="{r["art"]}" alt="{"" if LINKS_LIVE else e(r["title"])}" loading="lazy">' if r.get('art') else
-                f'<span class="label">{e(r["place"])} &middot; {e(r["year"])}</span><span class="report-cover-title">{e(r["title"])}</span>{motif}')
+                f'<span class="label">{e(r["place"])}</span><span class="report-cover-title">{e(r["title"])}</span>{motif}')
         cls = f'report-cover report-cover-{g}{" has-art" if r.get("art") else ""}'
         cover = (f'<a class="{cls}" href="{report_href(r)}" aria-label="Open the report: {e(r["title"])}">{face}</a>' if LINKS_LIVE else
                  f'<div class="{cls}">{face}</div>')
@@ -345,7 +366,8 @@ def shelf(reports, pubs, places, all_link=True):
         if LINKS_LIVE:
             rows.append(f'<a class="more" href="{report_href(r)}">Open the report</a>')
         return '      <li>\n' + ''.join(f'        {x}\n' for x in rows) + '      </li>\n'
-    items = ''.join(one(i, r) for i, r in enumerate(reports))
+def shelf(reports, pubs, places, all_link=True):
+    items = ''.join(cover_item(i, r) for i, r in enumerate(reports))
     publist = pubs
     pubs = ''
     if publist:
@@ -358,15 +380,7 @@ def shelf(reports, pubs, places, all_link=True):
 {more}  </section>
 '''
     funded = f'    <div><p class="label">Funded by</p><p>{" &middot; ".join(e(x) for x in FUNDERS)}</p></div>\n' if FUNDERS else ''
-    shelf_sec = '' if not reports else f'''  <section class="p-sec shelf-sec" aria-labelledby="shelf">
-    <div class="shelf-head">
-      <div><p class="label">{"Recent work" if LINKS_LIVE else "Selected work"}</p><h2 id="shelf">{"Reports you can open" if LINKS_LIVE else "Reports"}</h2></div>
-      <p>{"We publish what clients and funders allow. Each cover opens the full report, page by page." if LINKS_LIVE else "Reports we wrote or co-wrote with research teams and community partners. We publish what clients and funders allow."}</p>
-    </div>
-    <ul class="reports">
-{items}    </ul>
-  </section>
-'''
+    shelf_sec = shelf_section(items) if reports else ''
     return f'''{shelf_sec}{pubs}  <section class="reach" aria-label="{"Places and funders" if FUNDERS else "Places"}">
     <div><p class="label">Where we have worked</p><p>{" &middot; ".join(e(x) for x in places)}</p></div>
 {funded}  </section>
@@ -692,6 +706,10 @@ for r in REPORTS:
 
 # Food and Beverage: the sample band invites owners in and links to the book.
 fb = open('two-food-and-beverage.html').read()
+fnb_shelf = shelf_section(''.join(cover_item(i, r) for i, r in enumerate(FNB_REPORTS)), label='Selected work', heading='Market Strategy Reports',
+                          lede='Our strategy reports cover the market, the competing restaurants, and the numbers owners need to decide.', sid='strategy')
+fb, n = re.subn(r'(  <section class="p-sec" aria-labelledby="market">)', lambda m: fnb_shelf + m.group(1), fb)
+assert n == 1
 fb, n = re.subn(r'  <section class="sample".*?</section>\n', '''  <section class="sample" aria-labelledby="sample">
     <div>
       <h2 id="sample">Not sure where to start?</h2>
