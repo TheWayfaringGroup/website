@@ -181,7 +181,7 @@ CARDS = [
     ('Co-design workshops',
      'Residents, agencies, and engineers then weigh sites and scenarios together and agree on the designs they can support.'),
     ('Implementation strategy',
-     'We help clients design an implementation strategy with the staff and partners who will carry it out.'),
+     'We help clients and their partners design an implementation strategy they can carry out.'),
 ]
 
 def cards():
