@@ -253,11 +253,11 @@ REPORTS = [
 # Dec 18 2026: Healthcare covers. TWG reports drawn from Alex's published papers, with his analysis as the product.
 # Places and years come from the papers; titles are plain descriptions for Alex to edit.
 HC_REPORTS = [
-    dict(slug='food-rx-2024', place='Tampa Bay, Florida', year='2024', title='Food Prescription Program Evaluation',
+    dict(slug='food-rx-2024', place='', year='2024', title='Food Prescription Program Evaluation',
          source='Three papers with USF'),
-    dict(slug='ed-communication-2020', place='Tampa, Florida', year='2020', title='Communication and Patient Satisfaction in the Emergency Department',
+    dict(slug='ed-communication-2020', place='', year='2020', title='Communication and Patient Satisfaction in the Emergency Department',
          source='Two papers with Tampa General Hospital'),
-    dict(slug='ed-interpretation-2020', place='Tampa, Florida', year='2020', title='Interpretation for Spanish-Speaking Patients in the Emergency Department',
+    dict(slug='ed-interpretation-2020', place='', year='2020', title='Interpretation for Spanish-Speaking Patients in the Emergency Department',
          source='One paper with Tampa General Hospital'),
 ]
 # Dec 18 2026: F&B market strategy reports. Titles from each report's cover with the client's name left off.
@@ -338,13 +338,12 @@ def shelf_section(items, label=None, heading=None, lede=None, sid='shelf'):
     """The report shelf: a head (label, heading, one line) over the drawn covers."""
     label = label or ("Recent work" if LINKS_LIVE else "Selected work")
     heading = heading or ("Reports you can open" if LINKS_LIVE else "Reports")
-    lede = lede or ("We publish what clients and funders allow. Each cover opens the full report, page by page." if LINKS_LIVE else
+    lede = lede if lede is not None else ("We publish what clients and funders allow. Each cover opens the full report, page by page." if LINKS_LIVE else
                     "Reports we wrote or co-wrote with research teams and community partners. We publish what clients and funders allow.")
     return f'''  <section class="p-sec shelf-sec" aria-labelledby="{sid}">
     <div class="shelf-head">
       <div><p class="label">{e(label)}</p><h2 id="{sid}">{e(heading)}</h2></div>
-      <p>{e(lede)}</p>
-    </div>
+{f"      <p>{e(lede)}</p>\n" if lede else ""}    </div>
     <ul class="reports">
 {items}    </ul>
   </section>
@@ -354,7 +353,7 @@ def cover_item(i, r):
         g = GROUNDS[i % len(GROUNDS)]
         motif = MOTIFS[i] if i < len(MOTIFS) else MOTIFS[1 + (i - 1) % (len(MOTIFS) - 1)]
         face = (f'<img src="{r["art"]}" alt="{"" if LINKS_LIVE else e(r["title"])}" loading="lazy">' if r.get('art') else
-                f'<span class="label">{e(r["place"])}</span><span class="report-cover-title">{e(r["title"])}</span>{motif}')
+                (f'<span class="label">{e(r["place"])}</span>' if r.get("place") else '') + f'<span class="report-cover-title">{e(r["title"])}</span>{motif}')
         cls = f'report-cover report-cover-{g}{" has-art" if r.get("art") else ""}'
         cover = (f'<a class="{cls}" href="{report_href(r)}" aria-label="Open the report: {e(r["title"])}">{face}</a>' if LINKS_LIVE else
                  f'<div class="{cls}">{face}</div>')
@@ -370,7 +369,7 @@ def cover_item(i, r):
         if LINKS_LIVE:
             rows.append(f'<a class="more" href="{report_href(r)}">Open the report</a>')
         return '      <li>\n' + ''.join(f'        {x}\n' for x in rows) + '      </li>\n'
-def shelf(reports, pubs, places, all_link=True):
+def shelf(reports, pubs, places, all_link=True, lede=None):
     items = ''.join(cover_item(i, r) for i, r in enumerate(reports))
     publist = pubs
     pubs = ''
@@ -384,7 +383,9 @@ def shelf(reports, pubs, places, all_link=True):
 {more}  </section>
 '''
     funded = f'    <div><p class="label">Funded by</p><p>{" &middot; ".join(e(x) for x in FUNDERS)}</p></div>\n' if FUNDERS else ''
-    shelf_sec = shelf_section(items) if reports else ''
+    shelf_sec = shelf_section(items, lede=lede) if reports else ''
+    if not places and not funded:
+        return shelf_sec + pubs
     return f'''{shelf_sec}{pubs}  <section class="reach" aria-label="{"Places and funders" if FUNDERS else "Places"}">
     <div><p class="label">Where we have worked</p><p>{" &middot; ".join(e(x) for x in places)}</p></div>
 {funded}  </section>
@@ -392,14 +393,11 @@ def shelf(reports, pubs, places, all_link=True):
 
 def recent(f):
     """Reports, the Recent work panel, publications, then places. The panel stays until the covers carry their own lines."""
-    out = shelf(f['reports'], f['pubs'], f['places'])
+    out = shelf(f['reports'], f['pubs'], f['places'], lede=f.get('shelf_lede'))
     if LINKS_LIVE and f['reports']:
         return out
-    if '  <section class="p-sec pubs"' in out:
-        top, rest = out.split('  <section class="p-sec pubs"', 1)
-        return top + case(f['case_from']) + '  <section class="p-sec pubs"' + rest
-    top, rest = out.split('  <section class="reach"', 1)
-    return top + case(f['case_from']) + '  <section class="reach"' + rest
+    # Dec 18 2026: the Recent work panel is off the field pages (case() returns nothing).
+    return out
 
 def case(p):
     """One recent project in its own panel. Alex, Dec 18 2026: dropped from field pages; the reports shelf covers it."""
@@ -433,7 +431,8 @@ def cards_for(names):
 FIELDS = [
     dict(slug='two-healthcare', tag='Healthcare', title=H['title'], desc=H['desc'], lede=H['lede'], scene=H['scene'],
          cards=['Program evaluation', 'Implementation planning'], reports=HC_REPORTS,
-         pubs=[p for p in PUBS if 'hc' in p.get('fields', ())], places=['Tampa Bay, Florida'], case_from=H,
+         # Alex, Dec 18 2026: no places, no shelf line, no publications list on Healthcare.
+         pubs=[], places=[], shelf_lede='', case_from=H,
          hero=HC_PH_HERO, subject='Healthcare', ask='Ask about healthcare'),
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
          cards=['Community engagement', 'Implementation planning'], reports=REPORTS,
