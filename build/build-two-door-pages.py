@@ -146,6 +146,8 @@ HC = dict(
 # Health and Environment (Dec 18 2026): Alex's own aerial photograph of the Belize coast, in place of the stock frame.
 # Only work and places, no patients and no identifiable person who has not agreed.
 HC_HERO = [('photos/he-hero-belize-aerial.jpg', 'Coastal wetland and a town in Belize, seen from the air')]
+# Placeholder until a US emergency department or public health photo is found (Dec 18 2026).
+HC_PH_HERO = [('photos/home-food-rx-hands.jpg', 'Hands holding fresh tomatoes')]
 FNB_HERO = [('video/fnb-hero.jpg', 'The Boise Post rooftop over downtown Boise')]
 
 def still_hero(html, stills):
@@ -429,7 +431,7 @@ FIELDS = [
     dict(slug='two-healthcare', tag='Healthcare', title=H['title'], desc=H['desc'], lede=H['lede'], scene=H['scene'],
          cards=['Program evaluation', 'Implementation planning'], reports=HC_REPORTS,
          pubs=[p for p in PUBS if 'hc' in p.get('fields', ())], places=['Tampa Bay, Florida'], case_from=H,
-         hero=[], subject='Healthcare', ask='Ask about healthcare'),
+         hero=HC_PH_HERO, subject='Healthcare', ask='Ask about healthcare'),
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
          cards=['Community engagement', 'Implementation planning'], reports=REPORTS,
          pubs=[p for p in PUBS if 'env' in p.get('fields', ())], places=PLACES, case_from=C,
@@ -708,7 +710,8 @@ for r in REPORTS:
 fb = open('two-food-and-beverage.html').read()
 fnb_shelf = shelf_section(''.join(cover_item(i, r) for i, r in enumerate(FNB_REPORTS)), label='Selected work', heading='Market Strategy Reports',
                           lede='Our strategy reports cover the market, the competing restaurants, and the numbers owners need to decide.', sid='strategy')
-fb, n = re.subn(r'(  <section class="p-sec" aria-labelledby="market">)', lambda m: fnb_shelf + m.group(1), fb)
+# Alex, Dec 18 2026: Open and operating comes first, then the strategy reports.
+fb, n = re.subn(r'(  <section class="sample")', lambda m: fnb_shelf + m.group(1), fb)
 assert n == 1
 fb, n = re.subn(r'  <section class="sample".*?</section>\n', '''  <section class="sample" aria-labelledby="sample">
     <div>
