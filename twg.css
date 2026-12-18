@@ -350,16 +350,16 @@ button{font:inherit;color:inherit;}
 /* N4 (Dec 17 2026): Health and Environment report shelf, publications, places and funders. */
 .shelf-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.25rem clamp(2rem,5vw,4rem);}
 .shelf-head > div{flex:1 1 20rem;}
-.shelf-head h2{margin-top:.5rem;}
+.shelf-head h2{margin-top:.5rem;font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1.1;letter-spacing:-.01em;}
 .shelf-head > p{flex:1 1 26rem;margin:0;font-size:1.0625rem;line-height:1.55;max-width:46ch;}
 .reports{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:3rem 2rem;}
 .reports li{display:flex;flex-direction:column;gap:1rem;min-width:0;}
 .reports li p{margin:0;}
-.report-cover{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;aspect-ratio:3/4;padding:1.5rem;box-sizing:border-box;text-decoration:none;color:var(--ink);transition:transform .2s ease;}
-.report-cover:hover,.report-cover:focus-visible{transform:translateY(-2px);}
+.report-cover{display:flex;flex-direction:column;justify-content:flex-start;gap:0;aspect-ratio:3/4;padding:1.5rem;box-sizing:border-box;text-decoration:none;color:var(--ink);transition:transform .2s ease;}
+a.report-cover:hover,a.report-cover:focus-visible{transform:translateY(-2px);}
 .report-cover .label{color:var(--ink);}
 .report-cover-title{display:block;margin-top:.75rem;font-family:var(--display);font-weight:500;font-size:1.75rem;line-height:1.12;}
-.report-cover svg{display:block;width:100%;height:auto;}
+.report-cover svg{display:block;width:100%;height:auto;margin-top:auto;}
 .report-cover-gold{background:var(--ochre);}
 .report-cover-teal{background:var(--teal);}
 .report-cover-black{background:var(--ink);}
@@ -367,6 +367,7 @@ button{font:inherit;color:inherit;}
 .report-cover-black .report-cover-title{color:#fff;}
 .report-cover.has-art{padding:0;}
 .report-cover.has-art img{width:100%;height:100%;object-fit:cover;}
+.reports .src{font-family:var(--label);font-weight:500;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);}
 .reports .fig{display:flex;align-items:baseline;gap:.75rem;}
 .reports .fig .n{font-family:var(--display);font-weight:500;font-size:3rem;line-height:.95;}
 .reports .fig .what{font-size:.85rem;line-height:1.4;color:var(--muted);}
@@ -374,7 +375,7 @@ button{font:inherit;color:inherit;}
 .reports .more{align-self:flex-start;padding:.6rem 0;font-family:var(--label);font-weight:500;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ochre);}
 .pubs{display:flex;flex-wrap:wrap;gap:1.5rem clamp(2rem,5vw,4rem);}
 .pubs > div{flex:1 1 14rem;}
-.pubs h2{margin-top:.5rem;}
+.pubs h2{margin-top:.5rem;font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1.1;letter-spacing:-.01em;}
 .pubs ul{flex:3 1 30rem;min-width:0;list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);}
 .pubs li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;padding:1rem 0;border-bottom:1px solid var(--clay);line-height:1.5;}
 .pubs li span{flex:1 1 24rem;min-width:0;}
