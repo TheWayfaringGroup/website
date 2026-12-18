@@ -13,7 +13,7 @@ PAGES = [
     slug='hospitality', tag='Hospitality', subject='Hospitality', scene='steps',
     title='Turning Hotel Restaurants into Neighborhood Spots',
     desc='Underwriting, branding, operations, and asset management for hotel restaurants.',
-    lede='A hotel restaurant has to win over guests and make the numbers work. We take it from concept and underwriting through opening and long-term management.',
+    lede='A hotel restaurant has to win over guests and make the numbers work. We take it from underwriting and concept through opening and long-term management.',
     photo='hero-shon', photo_w=1500, photo_pos='72% 22%',
     alt='Chef Shon Foster in an apron, standing on a ridge above the Coral Pink Sand Dunes near Kanab, Utah',
     lead_name='award-winning chef Shon Foster',

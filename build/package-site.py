@@ -43,7 +43,7 @@ assert f'id="{HC_SAMPLES[0]}"' in HCP and f'id="{ENV_SAMPLES[0]}"' in ENV, 'foot
 FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
     <div class="foot-col">
       <p class="foot-head"><a href="two-food-and-beverage.html">Food and Beverage</a></p>
-      <p><a href="case-studies.html#concept-and-underwriting">Concept and underwriting</a></p>
+      <p><a href="case-studies.html#underwriting-and-concept">Underwriting and concept</a></p>
       <p><a href="case-studies.html#design-and-opening">Design and opening</a></p>
       <p><a href="case-studies.html#fb-asset-management">F&amp;B asset management</a></p>
     </div>

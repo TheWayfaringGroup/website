@@ -53,7 +53,7 @@ bpp.SCENES['table'] = '<div class="tbl-top"></div><div class="tbl-leg"></div><di
 fnb = dict(BY['hospitality'], slug='two-food-and-beverage', tag='Food and Beverage', subject='Food and beverage', scene='table',
     desc='Underwriting, branding, and F&B asset management for hotel restaurants.',
     services_h='From Concept to F&B Asset Management',
-    lede='Hotel restaurants serve two crowds, guests and locals. We like setting the table for both. We take each outlet from concept and underwriting through opening and F&B asset management, designing it around the community it serves.',
+    lede='Hotel restaurants serve two crowds, guests and locals. We like setting the table for both. We take each outlet from underwriting and concept through opening and F&B asset management, designing it around the community it serves.',
     process=[
       ('Vision and Position', 'Who will eat here, what does the outlet do for the property, and what should it earn?'),
       ('Infrastructure and Space', 'How does the space support the concept and the revenue goals for the long term?'),
@@ -75,8 +75,8 @@ assert 'chefshon.com' in html
 html = html.replace('twg.css?v=9', 'twg.css?v=16')
 # The five-step process becomes three plain cards (Dec 2026), the same layout as Health and Environment.
 FNB_CARDS = [
-    ('Concept and underwriting',
-     'We work out who the outlet is for and what it should earn, then develop the concept and the pro forma together so owners can underwrite it.'),
+    ('Underwriting and concept',
+     'We work out who the outlet is for and what it should earn so owners can underwrite it, then build the concept to fit.'),
     ('Design and opening',
      'We carry the concept into the space, the brand, the menu, and the service, so locals feel as welcome as hotel guests.'),
     ('F&B asset management',
@@ -105,7 +105,7 @@ for name, (url, hotel, year, awards) in VENUES.items():
     extra = f'<p class="venue">{e(hotel)}<br>{e(year)}</p>' + ''.join(f'<p class="venue award">{e(x)}</p>' for x in awards)
     html, n = pat.subn(lambda m: f'{m.group(1)}<a href="{url}" target="_blank" rel="noopener">{m.group(2)}</a>{m.group(3)}{extra}', html)
     assert n == 1, name
-html = html.replace('<h2 id="market">In market</h2>', '<h2 id="market">Open and operating</h2>\n    <p class="sec-lede">We took each of these from concept and underwriting through opening.</p>')
+html = html.replace('<h2 id="market">In market</h2>', '<h2 id="market">Open and operating</h2>\n    <p class="sec-lede">We took each of these from underwriting and concept through opening.</p>')
 # The Fieldwork first section was cut (Dec 2026): the steps, the lede and the case already say how we work.
 html, n = re.subn(r'  <section class="p-sec split" aria-labelledby="how">.*?</section>\n', '', html, flags=re.S)
 assert n == 1
