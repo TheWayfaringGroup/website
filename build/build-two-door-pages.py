@@ -53,7 +53,7 @@ bpp.SCENES['table'] = '<div class="tbl-top"></div><div class="tbl-leg"></div><di
 fnb = dict(BY['hospitality'], slug='two-food-and-beverage', tag='Food and Beverage', subject='Food and beverage', scene='table',
     desc='Underwriting, branding, and F&B asset management for hotel restaurants.',
     services_h='From Concept to F&B Asset Management',
-    lede='Hotel restaurants serve two crowds, guests and locals. We like setting the table for both. We take each outlet from underwriting and concept through opening and F&B asset management, designing it around the community it serves.',
+    lede='Hotel restaurants serve two crowds, guests and locals. We like setting the table for both. We take each outlet from underwriting and concept through opening and asset management, and design it around the community it serves.',
     process=[
       ('Vision and Position', 'Who will eat here, what does the outlet do for the property, and what should it earn?'),
       ('Infrastructure and Space', 'How does the space support the concept and the revenue goals for the long term?'),
@@ -80,7 +80,7 @@ FNB_CARDS = [
     ('Design and opening',
      'We carry the concept into the space, the brand, the menu, and the service, so locals feel as welcome as hotel guests.'),
     ('F&B asset management',
-     'After opening, we track performance and adjust as guests, the neighborhood, and the market change, so the outlet reaches or exceeds its targets.'),
+     'After opening, we review the numbers with the owner each month and adjust as guests, the neighborhood, and the market change.'),
 ]
 cards_html = '<ul class="fields three">\n' + ''.join(
     f'      <li>\n        <h3>{e(h)}</h3>\n        <p class="what">{e(t)}</p>\n      </li>\n' for h, t in FNB_CARDS) + '    </ul>'
@@ -105,7 +105,7 @@ for name, (url, hotel, year, awards) in VENUES.items():
     extra = f'<p class="venue">{e(hotel)}<br>{e(year)}</p>' + ''.join(f'<p class="venue award">{e(x)}</p>' for x in awards)
     html, n = pat.subn(lambda m: f'{m.group(1)}<a href="{url}" target="_blank" rel="noopener">{m.group(2)}</a>{m.group(3)}{extra}', html)
     assert n == 1, name
-html = html.replace('<h2 id="market">In market</h2>', '<h2 id="market">Open and operating</h2>\n    <p class="sec-lede">We took each of these from underwriting and concept through opening.</p>')
+html = html.replace('<h2 id="market">In market</h2>', '<h2 id="market">Open and operating</h2>\n    <p class="sec-lede">Concepts we have opened with Chef Shon Foster.</p>')
 # The Fieldwork first section was cut (Dec 2026): the steps, the lede and the case already say how we work.
 html, n = re.subn(r'  <section class="p-sec split" aria-labelledby="how">.*?</section>\n', '', html, flags=re.S)
 assert n == 1
@@ -170,7 +170,7 @@ def still_hero(html, stills):
 
 CARDS = [
     ('Program evaluation',
-     'Evaluation asks two questions: is a program doing what it set out to do, and why? The first takes outcomes data. The second takes people. We pair the numbers with what patients, families, and staff tell us. Funders see the results, and we sit down with staff to see what makes sense to try next.'),
+     'Evaluation asks two questions: is a program doing what it set out to do, and why? The first takes outcomes data. The second takes people. Funders see the results, and we sit down with staff to work out what to try next.'),
     ('Community engagement',
      "Many projects need models that are both feasible and desirable to the communities they serve. That's often the hardest part, and the most interesting. We help clients and communities find them together."),
     ('Implementation planning',
