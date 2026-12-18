@@ -151,7 +151,7 @@ HC_PH_HERO = [('photos/home-food-rx-hands.jpg', 'Hands holding fresh tomatoes')]
 FNB_HERO = [('video/fnb-hero.jpg', 'The Boise Post rooftop over downtown Boise')]
 
 def still_hero(html, stills):
-    """Swap the page's opening (title block, then video) for a still with the title on a gold block, then the lede."""
+    """Swap the page's opening (title block, then video) for a full photo with the title set over it, then the lede."""
     pat = re.compile(r'  <section class="p-intro" aria-labelledby="title">\n    <div class="text">\n      <p class="label">(.*?)</p>\n'
                      r'      <h1 id="title">(.*?)</h1>\n      <p class="lede">(.*?)</p>\n    </div>\n  </section>\n'
                      r'(?:  <div class="p-photo.*?\n  </div>\n)?', re.S)
@@ -160,7 +160,8 @@ def still_hero(html, stills):
                        for i, (f, a) in enumerate(stills))
         many = len(stills) > 1
         toggle = '    <button class="loop-toggle" type="button" aria-pressed="false" aria-label="Pause slideshow"></button>\n' if many else ''
-        return (f'  <section class="p-hero{" stills" if many else ""}" aria-labelledby="title">\n    <div class="p-hero-img">\n{imgs}    </div>\n'
+        # Alex, Dec 18 2026: headline over the photo (bare), no gold block.
+        return (f'  <section class="p-hero bare{" stills" if many else ""}" aria-labelledby="title">\n    <div class="p-hero-img">\n{imgs}    </div>\n'
                 f'    <div class="p-hero-block">\n      <p class="label">{m.group(1)}</p>\n      <h1 id="title">{m.group(2)}</h1>\n    </div>\n{toggle}  </section>\n'
                 f'  <section class="p-intro" aria-label="Introduction">\n    <div class="text">\n      <p class="lede">{m.group(3)}</p>\n    </div>\n  </section>\n')
     html, n = pat.subn(sub, html, count=1)
