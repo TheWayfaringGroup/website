@@ -116,7 +116,7 @@ open('two-food-and-beverage.html', 'w').write(html)
 # Supporting: we, staff, funders, boards, agencies, engineers. Tools: outcomes data, interviews, surveys, maps, sessions.
 H = dict(BY['healthcare'],
     tag='Health',
-    lede='We help clinic staff and funders better understand program impacts and the communities they serve. We pair outcomes data with interviews and time alongside patients, families, and staff, then plan the next steps together.',
+    lede='We help clinic staff and funders better understand program impacts and the communities they serve. Patients, families, and staff describe how a program works for them, and we pair what they tell us with outcomes data to plan the next steps.',
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
