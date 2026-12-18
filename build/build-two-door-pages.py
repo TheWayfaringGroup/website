@@ -6,7 +6,7 @@
   two-about.html                       about the firm: people-centered research for a people-centered world
 Copy is read from build-practice-pages.py, so the three-practice version (twg-site-v22.html and its pages) is untouched.
 Run:  python3 build-two-door-pages.py"""
-import importlib.util, re
+import importlib.util, os, re
 from html import escape as e
 
 spec = importlib.util.spec_from_file_location('bpp', 'build-practice-pages.py')
@@ -16,9 +16,11 @@ HOME, MAIL = 'twg-site-v24.html', bpp.MAIL
 
 DOORS = [('two-food-and-beverage', 'Food and Beverage'), ('two-health-and-communities', 'Health and Environment')]
 
+MENU = DOORS + [('two-sample-report', 'Sample report')]   # sample report added to What we do, Dec 17 2026
+
 def nav(current):
     cur = ' aria-current="page"'
-    items = ''.join(f'          <li><a href="{s}.html"{cur if s == current else ""}>{t}</a></li>\n' for s, t in DOORS)
+    items = ''.join(f'          <li><a href="{s}.html"{cur if s == current else ""}>{t}</a></li>\n' for s, t in MENU)
     return f'''  <nav class="site" aria-label="Site">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span>Menu</button>
     <ul class="menu" id="site-menu">
@@ -64,9 +66,10 @@ fnb = dict(BY['hospitality'], slug='two-food-and-beverage', tag='Food and Bevera
 )
 html = retarget(bpp.page(fnb), 'two-food-and-beverage', 'two-health-and-communities', 'Health and Environment')
 html = html.replace('Built by build-practice-pages.py', 'Built by build-two-door-pages.py')
-html = html.replace('Led by award-winning chef Shon Foster.', 'Chef <a href="https://www.chefshon.com/" target="_blank" rel="noopener">Shon Foster</a> is our creative director.')
+# S4, Dec 17 2026: both awards confirmed by Alex (Chef of the Year from the Utah Restaurant Association, 2023; its Golden Spoon, 2026).
+html = html.replace('Led by award-winning chef Shon Foster.', 'Chef <a href="https://www.chefshon.com/" target="_blank" rel="noopener">Shon Foster</a>, our creative director, was named Utah\'s 2023 Chef of the Year by the Utah Restaurant Association and received its Golden Spoon, the Restaurateur of the Year award, in 2026.')
 assert 'chefshon.com' in html
-html = html.replace('twg.css?v=9', 'twg.css?v=15')
+html = html.replace('twg.css?v=9', 'twg.css?v=16')
 # The five-step process becomes three plain cards (Dec 2026), the same layout as Health and Environment.
 FNB_CARDS = [
     ('Concept and underwriting',
@@ -82,6 +85,23 @@ html, n = re.subn(r'<ol class="process">.*?</ol>', lambda m: cards_html, html, f
 assert n == 1
 # In market becomes a logo wall: one mist panel, logos together.
 html = html.replace('<ul class="outlets">', '<ul class="outlets wall">')
+# S5, Dec 17 2026: under each venue, its hotel, its year, an award line only where there is an award, and a link.
+# Every cell confirmed by Alex. Anthera was rebuilt from the concept up in 2025 and kept only its name.
+# OpenTable Diners' Choice is a diner rating, not an award, and is left off.
+VENUES = {
+    'Cielito': ('https://www.cielitoscottsdale.com/', 'AC Hotel Scottsdale Old Town', 'Opened 2026', []),
+    'The Boise Post': ('https://www.marriott.com/en-us/hotels/boicd-ac-hotel-boise-downtown/dining/', 'AC Hotel and Element by Marriott Boise Downtown', 'Opened 2026', []),
+    'Anthera': ('https://www.anthera.co/', 'Cliffrose Springdale, Curio Collection by Hilton', 'New concept, 2025', []),
+    'Añu': ('https://www.exploretock.com/au-restaurant-springdale/', 'Hotel De Novo, Tapestry Collection by Hilton', 'Opened 2025', []),
+    'Sego': ('https://www.segokanab.com/', 'Canyons Boutique Hotel', 'Opened 2015', []),
+    'Wood.Ash.Rye': ('https://www.marriott.com/en-us/hotels/sguak-the-advenire-autograph-collection/dining/', 'The Advenire, Autograph Collection', 'Opened 2020',
+                     ['Concept of the Year, Utah Restaurant Association, 2021', 'Best of State, American Artisan, 2023 and 2026']),
+}
+for name, (url, hotel, year, awards) in VENUES.items():
+    pat = re.compile(r'(<h3 class="mark">)(<img [^>]*alt="' + re.escape(e(name)) + r'"[^>]*>)(</h3><p class="label">[^<]*</p>)')
+    extra = f'<p class="venue">{e(hotel)}<br>{e(year)}</p>' + ''.join(f'<p class="venue award">{e(x)}</p>' for x in awards)
+    html, n = pat.subn(lambda m: f'{m.group(1)}<a href="{url}" target="_blank" rel="noopener">{m.group(2)}</a>{m.group(3)}{extra}', html)
+    assert n == 1, name
 html = html.replace('<h2 id="market">In market</h2>', '<h2 id="market">Open and operating</h2>\n    <p class="sec-lede">We took each of these from concept and underwriting through opening.</p>')
 # The Fieldwork first section was cut (Dec 2026): the steps, the lede and the case already say how we work.
 html, n = re.subn(r'  <section class="p-sec split" aria-labelledby="how">.*?</section>\n', '', html, flags=re.S)
@@ -116,8 +136,32 @@ HC = dict(
     desc='Program evaluation, health services research, and community engagement for health organizations, agencies, and engineering teams.',
     lede='Health programs and public projects involve a lot of people, often with different points of view. We like that part. We bring those perspectives together with data to help clients make critical decisions.',
     video='people-loop',
-    video_label='A hospital waiting room, a hand on a pie chart, interview notes, fingers meeting on a map, hands across an outdoor table, a plan marked up, sticky notes sorted, and notes placed on a board',
+    video_label='A plan marked up, sticky notes sorted, hands across an outdoor table, interview notes, a hand on a pie chart, and notes placed on a board',
+    credit='Photograph from Pexels stock footage.',
 )
+# N3 (Dec 17 2026): each practice page opens on a still at about half height, the title on a gold block at its
+# bottom-left; the home page doors keep the video. One still shows on its own; two or more crossfade slowly (twg-nav.js).
+# Health and Environment: a frame from the stock loop (writing on a plan) until Alex's fieldwork photograph arrives.
+# Only work and places, no patients and no identifiable person who has not agreed. Change HC['credit'] when it does.
+HC_HERO = [('video/he-hero.jpg', 'Hands marking up a site plan with pens')]
+FNB_HERO = [('video/fnb-hero.jpg', 'The Boise Post rooftop over downtown Boise')]
+
+def still_hero(html, stills):
+    """Swap the page's opening (title block, then video) for a still with the title on a gold block, then the lede."""
+    pat = re.compile(r'  <section class="p-intro" aria-labelledby="title">\n    <div class="text">\n      <p class="label">(.*?)</p>\n'
+                     r'      <h1 id="title">(.*?)</h1>\n      <p class="lede">(.*?)</p>\n    </div>\n  </section>\n'
+                     r'(?:  <div class="p-photo.*?\n  </div>\n)?', re.S)
+    def sub(m):
+        imgs = ''.join(f'      <img src="{f}" alt="{e(a)}"{" class=\"on\"" if i == 0 else ""} width="1600" height="900"{"" if i == 0 else " loading=\"lazy\""}>\n'
+                       for i, (f, a) in enumerate(stills))
+        many = len(stills) > 1
+        toggle = '    <button class="loop-toggle" type="button" aria-pressed="false" aria-label="Pause slideshow"></button>\n' if many else ''
+        return (f'  <section class="p-hero{" stills" if many else ""}" aria-labelledby="title">\n    <div class="p-hero-img">\n{imgs}    </div>\n'
+                f'    <div class="p-hero-block">\n      <p class="label">{m.group(1)}</p>\n      <h1 id="title">{m.group(2)}</h1>\n    </div>\n{toggle}  </section>\n'
+                f'  <section class="p-intro" aria-label="Introduction">\n    <div class="text">\n      <p class="lede">{m.group(3)}</p>\n    </div>\n  </section>\n')
+    html, n = pat.subn(sub, html, count=1)
+    assert n == 1, 'still_hero'
+    return html
 
 CARDS = [
     ('Program evaluation',
@@ -177,7 +221,78 @@ def cases():
   </section>
 '''
 
+# N4 (Dec 17 2026): the report shelf, publications, and places and funders replace the Recent work panel.
+# Reference: Alex's Design mockup of 17 Dec 2026 (its bracketed text is placeholder and never goes live).
+# All of it goes live once SHELF_MIN reports are filled in; until then the page keeps the Recent work panel.
+# One dict per finished report, every field from Alex:
+#   slug (short, lower case), place, year, title, number, counts (what the number counts), question, changed,
+#   pages (folder under reports/ holding p-01.jpg, p-02.jpg ... for the flip-through), pdf (path under reports/),
+#   art (optional: Alex's own cover image, used in place of the drawn cover)
+REPORTS = []
+PUBS = []       # dicts: authors, year, title, journal, url
+PLACES = ['Kanab, Utah', 'Belize', 'Miami', 'U.S. Virgin Islands']
+FUNDERS = ['National Science Foundation']   # add others only once they agree to be named
+SHELF_MIN = 3
+if os.environ.get('TWG_SHELF_PREVIEW'):     # local layout check only: bracketed stand-ins, never packaged
+    REPORTS = [dict(slug=f'demo{i}', place='[Place]', year='[Year]', title=f'[Report title {i}]', number='[00]', counts='[what the number counts]',
+                    question='[What the client asked, in one sentence.]', changed='[What the client did differently because of the work.]') for i in range(1, 5)]
+    PUBS = [dict(authors='[Authors]', year='[Year]', title='[Paper title]', journal='[Journal]', url='#') for _ in range(3)]
+
+# Drawn covers: flat shapes from the brand kit (mockup geometry). Coral is in the first motif only, so it shows once.
+MOTIFS = [
+    '<svg viewBox="0 0 300 160" aria-hidden="true"><circle cx="50" cy="118" r="34" fill="#77aeae"/><circle cx="150" cy="80" r="34" fill="#ffffff"/><circle cx="250" cy="42" r="34" fill="#ff6f61"/></svg>',
+    '<svg viewBox="0 0 300 130" aria-hidden="true"><path d="M122 65 A61 61 0 0 0 0 65 L33 65 A28 28 0 0 1 89 65 Z" fill="#e6b400"/><path d="M89 65 A61 61 0 0 0 211 65 L178 65 A28 28 0 0 1 122 65 Z" fill="#77aeae"/><path d="M300 65 A61 61 0 0 0 178 65 L211 65 A28 28 0 0 1 267 65 Z" fill="#e3dcd9"/></svg>',
+    '<svg viewBox="0 0 300 130" aria-hidden="true"><circle cx="150" cy="26" r="18" fill="#000000"/><path d="M0 125 L79 125 A79 79 0 0 0 0 46 Z" fill="#ffffff"/><path d="M150 125 L221 125 A71 71 0 0 0 79 125 Z" fill="#e6b400"/><path d="M300 125 L300 46 A79 79 0 0 0 221 125 Z" fill="#ffffff"/></svg>',
+    '<svg viewBox="0 0 300 130" aria-hidden="true"><path d="M104 125 A104 104 0 0 0 0 21 L0 73 A52 52 0 0 1 52 125 Z" fill="#000000"/><circle cx="160" cy="58" r="26" fill="#77aeae"/><path d="M300 125 L206 125 A94 94 0 0 1 300 31 Z" fill="#e3dcd9"/></svg>',
+]
+GROUNDS = ['gold', 'black', 'teal', 'gold', 'black']
+
+def report_href(r):
+    return f'two-report-{r["slug"]}.html' if r.get('pages') else (r.get('pdf') or '#')
+
+def shelf():
+    def one(i, r):
+        g = GROUNDS[i % len(GROUNDS)]
+        motif = MOTIFS[i] if i < len(MOTIFS) else MOTIFS[1 + (i - 1) % (len(MOTIFS) - 1)]
+        face = (f'<img src="{r["art"]}" alt="" loading="lazy">' if r.get('art') else
+                f'<span class="label">{e(r["place"])} &middot; {e(r["year"])}</span><span class="cover-title">{e(r["title"])}</span>{motif}')
+        return f'''      <li>
+        <a class="cover cover-{g}{" has-art" if r.get("art") else ""}" href="{report_href(r)}" aria-label="Open the report: {e(r["title"])}">{face}</a>
+        <p class="fig"><span class="n">{e(r["number"])}</span><span class="what">{e(r["counts"])}</span></p>
+        <div><p class="label">The question</p><p>{e(r["question"])}</p></div>
+        <div><p class="label">What changed</p><p>{e(r["changed"])}</p></div>
+        <a class="more" href="{report_href(r)}">Open the report</a>
+      </li>
+'''
+    items = ''.join(one(i, r) for i, r in enumerate(REPORTS))
+    pubs = ''
+    if PUBS:
+        rows = ''.join(f'      <li><span>{e(p["authors"])}. {e(p["year"])}. {e(p["title"])}. <em>{e(p["journal"])}</em>.</span> <a href="{p["url"]}" target="_blank" rel="noopener">Read the paper</a></li>\n' for p in PUBS)
+        pubs = f'''  <section class="p-sec pubs" aria-labelledby="pubs">
+    <div><p class="label">Peer-reviewed</p><h2 id="pubs">Publications</h2></div>
+    <ul>
+{rows}    </ul>
+  </section>
+'''
+    return f'''  <section class="p-sec shelf-sec" aria-labelledby="shelf">
+    <div class="shelf-head">
+      <div><p class="label">Recent work</p><h2 id="shelf">Reports you can open</h2></div>
+      <p>We publish what clients and funders allow. Each cover opens the full report, page by page.</p>
+    </div>
+    <ul class="reports">
+{items}    </ul>
+  </section>
+{pubs}  <section class="reach" aria-label="Places and funders">
+    <div><p class="label">Where we have worked</p><p>{" &middot; ".join(e(x) for x in PLACES)}</p></div>
+    <div><p class="label">Funded by</p><p>{" &middot; ".join(e(x) for x in FUNDERS)}</p></div>
+  </section>
+'''
+
+def recent():
+    return shelf() if len(REPORTS) >= SHELF_MIN else cases()
+
 steps = ''.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>\n' for h, t in H['steps'])
+
 v = HC['video']
 page = f'''<!doctype html>
 <html lang="en">
@@ -189,7 +304,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Jost:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="twg.css?v=15">
+<link rel="stylesheet" href="twg.css?v=16">
 <style>
   .fields{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem clamp(2rem,5vw,4.5rem);}}
   .fields > li{{border-top:1.5px solid var(--ink);padding-top:1rem;}}
@@ -221,16 +336,8 @@ page = f'''<!doctype html>
       <p class="lede">{e(HC["lede"])}</p>
     </div>
   </section>
-  <div class="p-photo has-video">
-    <video class="loop" autoplay muted loop playsinline preload="metadata" poster="video/{v}-still.jpg" width="1600" height="900" aria-label="{e(HC["video_label"])}">
-      <source src="video/{v}-960.mp4" type="video/mp4" media="(max-width: 900px)">
-      <source src="video/{v}.mp4" type="video/mp4">
-    </video>
-    <button class="loop-toggle" type="button" aria-pressed="false" aria-label="Pause video"></button>
-  </div>
-
 {cards()}
-{cases()}
+{recent()}
   <section class="p-close" aria-labelledby="close">
     <div class="close-text">
       <h2 id="close">How can we help?</h2>
@@ -245,13 +352,17 @@ page = f'''<!doctype html>
     <a href="{HOME}" aria-label="The Wayfaring Group, home"><img class="name" src="logo/TWG_Logo_B_Compact.svg" alt="The Wayfaring Group" width="218" height="120"></a>
   </div>
   <p class="contact"><a href="mailto:{MAIL}">contact@TheWayfaringGroup.com</a><br>Salt Lake City, Utah</p>
+  <p class="credit">{e(HC["credit"])}</p>
 </footer>
 
-<script src="twg-nav.js?v=5"></script>
+<script src="twg-nav.js?v=6"></script>
 </body>
 </html>
 '''
+page = still_hero(page, HC_HERO)
 open('two-health-and-communities.html', 'w').write(page)
+fb = still_hero(open('two-food-and-beverage.html').read(), FNB_HERO)
+open('two-food-and-beverage.html', 'w').write(fb)
 # 3. About: why the firm starts with people, then the two doors.
 ABOUT = dict(
     title='People-centered research for a people-centered world',
@@ -276,7 +387,7 @@ about_page = f"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Jost:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="twg.css?v=15">
+<link rel="stylesheet" href="twg.css?v=16">
 <style>
   .p-intro h1{{max-width:20ch;}}
   .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
@@ -332,7 +443,7 @@ about_page = f"""<!doctype html>
   <p class="contact"><a href="mailto:{MAIL}">contact@TheWayfaringGroup.com</a><br>Salt Lake City, Utah</p>
 </footer>
 
-<script src="twg-nav.js?v=5"></script>
+<script src="twg-nav.js?v=6"></script>
 </body>
 </html>
 """
@@ -347,7 +458,8 @@ open('two-food-and-beverage.html', 'w').write(fb)
 
 # Shell for pages that reuse the Health and Environment head, header and footer.
 shell = open('two-health-and-communities.html').read()
-shell = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-food-and-beverage'), shell, flags=re.S)
+shell = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-sample-report'), shell, flags=re.S)
+shell = re.sub(r'  <p class="credit">.*?</p>\n', '', shell)   # the footage credit belongs to the Health and Environment page only
 
 # 5. Sample report (Dec 2026): the whole de-identified Three-Outlet Hotel Operating Review as a flip-through book.
 # Pages are rendered from ../TWG_Sample_Three-Outlet Hotel Operating Review (De-identified).pdf into sample-report/
@@ -414,6 +526,32 @@ out = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="descript
 out = re.sub(r'<style>.*?</style>\n', '', out, flags=re.S)
 out = out.replace('</body>', book_js + '</body>')
 open('two-sample-report.html', 'w').write(out)
+
+# N4: each finished report gets its own flip-through page, built like the sample report, with a PDF download beside it.
+for r in REPORTS:
+    if not r.get('pages'):
+        continue
+    rp = sorted(glob.glob(f'reports/{r["pages"]}/p-*.jpg'))
+    assert rp, r['slug']
+    rimgs = ''.join(f'      <div class="pg"><img src="{q}" alt="{e(r["title"])}, page {i}" width="1400" height="788"{' loading="lazy" decoding="async"' if i > 2 else ''}></div>\n'
+                    for i, q in enumerate(rp, 1))
+    pdf = f'\n      <a class="btn" href="{r["pdf"]}" download>Download the PDF</a>' if r.get('pdf') else ''
+    rmain = sample_main.replace('<p class="label"><a href="two-food-and-beverage.html">Food and Beverage</a> &middot; Sample report</p>',
+                                f'<p class="label"><a href="two-health-and-communities.html">Health and Environment</a> &middot; {e(r["place"])}, {e(r["year"])}</p>')
+    rmain = re.sub(r'<h1 id="title">.*?</h1>', f'<h1 id="title">{e(r["title"])}</h1>', rmain)
+    rmain = re.sub(r'<p class="lede">.*?</p>', f'<p class="lede">{e(r["question"])}</p>', rmain)
+    rmain = re.sub(r'(<div class="book" id="book">\n).*?(      </div>\n    </div>)', lambda m: m.group(1) + rimgs + m.group(2), rmain, flags=re.S)
+    rmain = rmain.replace(f'aria-label="Sample report, {len(pages)} pages"', f'aria-label="{e(r["title"])}, {len(rp)} pages"')
+    rmain = rmain.replace('<span class="book-count" aria-live="polite"></span>', '<span class="book-count" aria-live="polite"></span>' + pdf)
+    rmain = rmain.replace('<h2 id="close">Want one for your property?</h2>', '<h2 id="close">How can we help?</h2>')
+    rmain = rmain.replace('?subject=Food%20and%20beverage">Ask about food and beverage', '?subject=Health%20and%20environment">Ask about health and environment')
+    rout = re.sub(r'<main>.*</main>', lambda m: rmain, shell, flags=re.S)
+    rout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-health-and-communities'), rout, flags=re.S)
+    rout = re.sub(r'<title>.*?</title>', f'<title>{e(r["title"])} | The Wayfaring Group</title>', rout)
+    rout = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(r["title"])}: a report by The Wayfaring Group.">', rout)
+    rout = re.sub(r'<style>.*?</style>\n', '', rout, flags=re.S)
+    rout = rout.replace('</body>', book_js + '</body>')
+    open(f'two-report-{r["slug"]}.html', 'w').write(rout)
 
 # Food and Beverage: the sample band invites owners in and links to the book.
 fb = open('two-food-and-beverage.html').read()
