@@ -76,7 +76,7 @@ html = html.replace('twg.css?v=9', 'twg.css?v=16')
 # The five-step process becomes three plain cards (Dec 2026), the same layout as Health and Environment.
 FNB_CARDS = [
     ('Underwriting and concept',
-     'We work out who the outlet is for and what it should earn so owners can underwrite it, then build the concept to fit.'),
+     'We build the pro forma for owners to underwrite, then design the concept to fit it.'),
     ('Design and opening',
      'We carry the concept into the space, the brand, the menu, and the service, so locals feel as welcome as hotel guests.'),
     ('F&B asset management',
