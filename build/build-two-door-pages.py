@@ -254,11 +254,11 @@ REPORTS = [
 # Places and years come from the papers; titles are plain descriptions for Alex to edit.
 HC_REPORTS = [
     dict(slug='food-rx-2024', place='', year='2024', title='Food Prescription Program Evaluation',
-         source='Three papers with USF'),
+         source='With USF'),
     dict(slug='ed-communication-2020', place='', year='2020', title='Communication and Patient Satisfaction in the Emergency Department',
-         source='Two papers with Tampa General Hospital'),
+         source='With Tampa General Hospital'),
     dict(slug='ed-interpretation-2020', place='', year='2020', title='Interpretation for Spanish-Speaking Patients in the Emergency Department',
-         source='One paper with Tampa General Hospital'),
+         source='With Tampa General Hospital'),
 ]
 # Dec 18 2026: F&B market strategy reports. Titles from each report's cover with the client's name left off.
 FNB_REPORTS = [
