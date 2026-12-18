@@ -175,6 +175,13 @@ CARDS = [
      "Many projects need models that are both feasible and desirable to the communities they serve. That's often the hardest part, and the most interesting. We help clients and communities find them together."),
     ('Implementation planning',
      'Choosing a direction is half the job. We help clients plan the other half with the staff and partners who will carry it out.'),
+    # Alex, Dec 18 2026: Environment's What we do runs as a process, like F&B, and is not limited to coasts.
+    ('Listening',
+     'We start with interviews, surveys, and mapping sessions to learn how residents, businesses, and local organizations use a place and what they want from a project.'),
+    ('Co-design workshops',
+     'Residents, agencies, and engineers then weigh sites and scenarios together and agree on the designs they can support.'),
+    ('Implementation strategy',
+     'We help clients design an implementation strategy with the staff and partners who will carry it out.'),
 ]
 
 def cards():
@@ -412,7 +419,7 @@ def case(p):
   </section>
 '''
 
-def cards_for(names):
+def cards_for(names, heading='What we do'):
     """The service cards for one field, by name."""
     by = dict(CARDS)
     items = ''.join(f'''      <li>
@@ -421,8 +428,8 @@ def cards_for(names):
       </li>
 ''' for h in names)
     return f'''  <section class="p-sec" aria-labelledby="fields">
-    <h2 id="fields">What we do</h2>
-    <ul class="fields">
+    <h2 id="fields">{e(heading)}</h2>
+    <ul class="fields{" three" if len(names) == 3 else ""}">
 {items}    </ul>
   </section>
 '''
@@ -436,7 +443,7 @@ FIELDS = [
          pubs=[], places=[], shelf_lede='', case_from=H,
          hero=HC_PH_HERO, subject='Healthcare', ask='Ask about healthcare'),
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
-         cards=['Community engagement', 'Implementation planning'], reports=REPORTS,
+         cards=['Listening', 'Co-design workshops', 'Implementation strategy'], cards_heading='From Listening to Implementation', reports=REPORTS,
          # Alex, Dec 18 2026: publications stay off the field pages; the reports carry the work.
          pubs=[], places=[], shelf_lede='', case_from=C,
          hero=HC_HERO, subject='Environment', ask='Ask about environmental projects'),
@@ -491,7 +498,7 @@ def field_page(F):
       <p class="lede">{e(F["lede"])}</p>
     </div>
   </section>
-{cards_for(F["cards"])}
+{cards_for(F["cards"], F.get("cards_heading", "What we do"))}
 {recent(F)}
   <section class="p-close" aria-labelledby="close">
     <div class="close-text">
