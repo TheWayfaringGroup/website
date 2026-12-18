@@ -174,7 +174,7 @@ CARDS = [
     ('Community engagement',
      "Many projects need models that are both feasible and desirable to the communities they serve. That's often the hardest part, and the most interesting. We help clients and communities find them together."),
     ('Implementation planning',
-     'Choosing a direction is half the job. We help clients plan the other half with the staff and partners who will carry it out.'),
+     'We help clients and their partners design an implementation plan they can carry out.'),
     # Alex, Dec 18 2026: Environment's What we do runs as a process, like F&B, and is not limited to coasts.
     ('Listening',
      'We start with interviews, surveys, and mapping sessions to learn how residents, businesses, and local organizations use a place and what they want from a project.'),
