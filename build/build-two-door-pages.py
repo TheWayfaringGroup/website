@@ -247,6 +247,16 @@ REPORTS = [
     dict(slug='kane-county-2017', place='Kane County, Utah', year='2017', title='Kane County Tourism Development Survey',
          source='Community perspectives technical report'),
 ]
+# Dec 18 2026: Healthcare covers. TWG reports drawn from Alex's published papers, with his analysis as the product.
+# Places and years come from the papers; titles are plain descriptions for Alex to edit.
+HC_REPORTS = [
+    dict(slug='food-rx-2024', place='Tampa Bay, Florida', year='2024', title='Food Prescription Program Evaluation',
+         source='Three papers with USF'),
+    dict(slug='ed-communication-2020', place='Tampa, Florida', year='2020', title='Communication and Patient Satisfaction in the Emergency Department',
+         source='Two papers with Tampa General Hospital'),
+    dict(slug='ed-interpretation-2020', place='Tampa, Florida', year='2020', title='Interpretation for Spanish-Speaking Patients in the Emergency Department',
+         source='One paper with Tampa General Hospital'),
+]
 # Dec 18 2026: peer-reviewed publications copied from Alex's academic CV (Webb_CV_Academic_Full, April 2026), with plain doi.org links.
 # fields: which page lists the paper (hc = Healthcare, env = Environment). Alex to check the split.
 PUBS = [
@@ -403,7 +413,7 @@ def cards_for(names):
 # Healthcare opens on type only until Alex picks a photo from his US work; Environment keeps his Belize aerial.
 FIELDS = [
     dict(slug='two-healthcare', tag='Healthcare', title=H['title'], desc=H['desc'], lede=H['lede'], scene=H['scene'],
-         cards=['Program evaluation', 'Implementation planning'], reports=[],
+         cards=['Program evaluation', 'Implementation planning'], reports=HC_REPORTS,
          pubs=[p for p in PUBS if 'hc' in p.get('fields', ())], places=['Tampa Bay, Florida'], case_from=H,
          hero=[], subject='Healthcare', ask='Ask about healthcare'),
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
