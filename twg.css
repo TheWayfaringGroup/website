@@ -56,14 +56,14 @@ button{font:inherit;color:inherit;}
 .menu-btn{display:none;}
 
 /* Footer */
-.foot{border-top:1px solid var(--clay);padding:clamp(2rem,4vw,3rem) var(--edge);display:flex;justify-content:space-between;align-items:flex-start;gap:1.2rem 2rem;flex-wrap:wrap;font-size:.95rem;}
+.foot{border-top:1px solid var(--clay);padding:clamp(2rem,4vw,3rem) var(--edge);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,.7fr) auto;gap:2rem clamp(1.5rem,3vw,2.5rem);align-items:start;font-size:.95rem;line-height:1.5;}
 .foot .name{height:60px;width:auto;}
-.foot .contact{line-height:1.7;text-align:right;}
-.foot .contact a{text-decoration:none;border-bottom:1.5px solid var(--ochre);}
-.foot-nav{display:flex;flex-direction:column;gap:.35rem;line-height:1.5;}
-.foot-nav a{text-decoration:none;color:inherit;width:fit-content;border-bottom:1.5px solid transparent;transition:border-color .2s;}
-.foot-nav a:hover,.foot-nav a:focus-visible{border-bottom-color:var(--ochre);}
-.foot .copy{flex-basis:100%;margin:0;font-size:.8rem;color:var(--muted);}
+.foot-nav{display:contents;}
+.foot-col p{margin:0 0 .5rem;}
+.foot-col .foot-head{font-weight:600;}
+.foot-col a{text-decoration:none;color:inherit;border-bottom:1.5px solid transparent;transition:border-color .2s;}
+.foot-col a:hover,.foot-col a:focus-visible,.foot .contact a{border-bottom-color:var(--ochre);}
+.foot .copy{grid-column:1/-1;margin:0;font-size:.8rem;color:var(--muted);}
 
 /* ---------- Practice pages ---------- */
 .p-intro{padding:clamp(2.5rem,5vw,4.5rem) var(--edge) clamp(1.75rem,3vw,2.5rem);}
@@ -202,7 +202,7 @@ button{font:inherit;color:inherit;}
 .p-photo .loop-toggle[aria-pressed="true"]::before{left:16px;top:12px;width:0;height:0;background:none;border-radius:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--page);}
 .p-photo .loop-toggle[aria-pressed="true"]::after{display:none;}
 .lead-by{margin:1.1rem var(--edge) 0;max-width:62ch;font-size:1.05rem;line-height:1.55;}
-.foot .credit{flex-basis:100%;margin:0;font-size:.8rem;color:var(--muted);}
+.foot .credit{grid-column:1/-1;margin:0;font-size:.8rem;color:var(--muted);}
 
 .p-sec{padding:clamp(3.5rem,6.5vw,5.5rem) var(--edge) 0;}
 .p-sec > h2{font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1.1;letter-spacing:-.01em;max-width:22ch;}
@@ -315,8 +315,6 @@ button{font:inherit;color:inherit;}
   .site .sub a:hover,.site .sub a:focus-visible,.site .sub a[aria-current="page"]{background-size:100% 2px;}
   .site .sub a{display:inline-block;}
   .site .sub li{display:block;}
-  .foot{flex-direction:column;}
-  .foot .contact{text-align:left;}
   .services,.services.four-up,.services.three-up{grid-template-columns:1fr;}
   .p-photo{aspect-ratio:3/2;}
   .p-panel{aspect-ratio:16/9;}
@@ -384,3 +382,9 @@ button{font:inherit;color:inherit;}
 .reach{margin:clamp(3rem,6vw,5rem) var(--edge) 0;padding:clamp(1.75rem,3vw,2.5rem);background:var(--mist);display:flex;flex-wrap:wrap;gap:1.5rem clamp(2rem,5vw,4rem);}
 .reach > div{flex:1 1 18rem;}
 .reach p:not(.label){margin:.5rem 0 0;font-size:1.0625rem;line-height:1.55;}
+/* Footer columns: two across on tablets and phones, the logo and the email on rows of their own. */
+@media (max-width:1000px){
+  .foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .foot > div:first-child{grid-column:1/-1;}
+}
+@media (max-width:640px){ .foot .contact{grid-column:1/-1;} }

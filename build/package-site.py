@@ -28,11 +28,23 @@ for f in sorted(glob.glob(os.path.join(SRC, 'two-report-*.html'))):
 SITE = 'https://thewayfaringgroup.com/'
 OG_IMAGE = {'index.html': 'home.jpg', 'about.html': 'home.jpg', 'food-and-beverage.html': 'food-and-beverage.jpg',
             'health-and-environment.html': 'health-and-environment.jpg', 'sample-report.html': 'sample-report.jpg'}
-FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
-    <a href="two-food-and-beverage.html">Food and Beverage</a>
-    <a href="two-health-and-communities.html">Health and Environment</a>
-    <a href="two-about.html">About</a>
-    <a href="two-sample-report.html">Sample report</a>
+# Footer columns (Dec 17 2026): each practice with its samples underneath, then About us and Contact us.
+# Health and Environment links its Recent work panel until the report shelf (N4) is live, then the shelf.
+HE = open(os.path.join(SRC, 'two-health-and-communities.html'), encoding='utf-8').read()
+HE_SAMPLES = ('shelf', 'Reports') if 'id="shelf"' in HE else ('case', 'Recent work')
+assert f'id="{HE_SAMPLES[0]}"' in HE, 'footer: Health and Environment samples'
+FOOT_NAV = f"""  <nav class="foot-nav" aria-label="Footer">
+    <div class="foot-col">
+      <p class="foot-head"><a href="two-food-and-beverage.html">Food and Beverage</a></p>
+      <p><a href="two-sample-report.html">Sample report</a></p>
+    </div>
+    <div class="foot-col">
+      <p class="foot-head"><a href="two-health-and-communities.html">Health and Environment</a></p>
+      <p><a href="two-health-and-communities.html#{HE_SAMPLES[0]}">{HE_SAMPLES[1]}</a></p>
+    </div>
+    <div class="foot-col">
+      <p class="foot-head"><a href="two-about.html">About us</a></p>
+    </div>
   </nav>"""
 ICONS = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']   # from TWG_Mark.svg (Dec 2026)
 
@@ -80,7 +92,8 @@ for src, dst in PAGES.items():
     html = open(os.path.join(SRC, src), encoding='utf-8').read()
     html = re.sub(r'\?v=\d+', '', html)
     # Footer (Dec 2026): a short site map beside the contact lines, and a copyright line.
-    html, n = re.subn(r'(\n  <p class="contact">)', lambda m: '\n' + FOOT_NAV + m.group(1), html, count=1)
+    html, n = re.subn(r'\n  <p class="contact">(.*?)</p>', lambda m: '\n' + FOOT_NAV + '\n  <div class="foot-col contact">\n    <p class="foot-head">Contact us</p>\n    <p>'
+                      + m.group(1) + '</p>\n  </div>', html, count=1, flags=re.S)
     assert n == 1, ('footer', dst)
     html = html.replace('</footer>', f'  <p class="copy">&copy; {datetime.date.today().year} The Wayfaring Group</p>\n</footer>', 1)
     for a, b in PAGES.items():
