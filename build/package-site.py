@@ -54,8 +54,9 @@ FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-environment.html">Environment</a></p>
-      <p><a href="case-studies.html#community-engagement">Community engagement</a></p>
-      <p><a href="case-studies.html#environment-implementation-planning">Implementation planning</a></p>
+      <p><a href="case-studies.html#listening">Listening</a></p>
+      <p><a href="case-studies.html#co-design-workshops">Co-design workshops</a></p>
+      <p><a href="case-studies.html#implementation-strategy">Implementation strategy</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-about.html">About us</a></p>
