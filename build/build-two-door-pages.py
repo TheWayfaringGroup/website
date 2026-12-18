@@ -53,7 +53,7 @@ bpp.SCENES['table'] = '<div class="tbl-top"></div><div class="tbl-leg"></div><di
 fnb = dict(BY['hospitality'], slug='two-food-and-beverage', tag='Food and Beverage', subject='Food and beverage', scene='table',
     desc='Underwriting, branding, and F&B asset management for hotel restaurants.',
     services_h='From Concept to F&B Asset Management',
-    lede='Hotel restaurants serve two crowds, travelers and locals. We like setting the table for both. We take each outlet from concept and underwriting through opening and F&B asset management, designing it around the community it serves.',
+    lede='Hotel restaurants serve two crowds, guests and locals. We like setting the table for both. We take each outlet from concept and underwriting through opening and F&B asset management, designing it around the community it serves.',
     process=[
       ('Vision and Position', 'Who will eat here, what does the outlet do for the property, and what should it earn?'),
       ('Infrastructure and Space', 'How does the space support the concept and the revenue goals for the long term?'),
