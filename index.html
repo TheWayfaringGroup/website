@@ -34,8 +34,8 @@
 <link rel="stylesheet" href="twg.css">
 <style>
   /* Home page only. Shared colours, type, header, menu, and footer are in twg.css.
-     Order from the reference sites: white header, "ask good questions" above the three photographs with the ochre band,
-     then the statement, then the footer. */
+     Order: white header, "ask good questions" over the three photographs, then one full-screen photograph per field,
+     then the contact line and the footer. */
   /* Cover: three photographs edge to edge, filling the screen under the header.
      The title sits on a solid ochre block over them, centred at the top. */
   .cover{position:relative;display:flex;flex-direction:column;height:calc(100svh - 70px);min-height:560px;background:var(--page);}
@@ -74,6 +74,28 @@
   .work .lede{margin:0;font-family:var(--body);font-weight:400;font-size:clamp(1.45rem,2.3vw,2.1rem);line-height:1.3;letter-spacing:-.01em;max-width:32ch;text-wrap:balance;}
   .work h2{margin-top:clamp(3.5rem,6vw,5.5rem);font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.1;letter-spacing:-.01em;}
 
+  /* Scroll (Dec 18 2026, Alex): under the split, each field gets a full-screen photograph of its own,
+     with its name, one sentence and a link on a solid block at the bottom left. Follows Gehl and Azul, who give
+     each photograph the whole screen, without a slider that hides two fields at a time. */
+  .field{position:relative;height:calc(100svh - 70px);min-height:520px;overflow:hidden;background:var(--ink);}
+  .field + .field{border-top:3px solid var(--page);}
+  .field > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .field .fblock{position:absolute;left:var(--edge);bottom:clamp(1.5rem,4vw,3.5rem);max-width:min(36rem,calc(100% - 2 * var(--edge)));padding:clamp(1.25rem,2.4vw,2.25rem);}
+  .field.ink .fblock{background:var(--ink);color:var(--page);}
+  .field.warm .fblock{background:var(--page);color:var(--ink);}
+  .field.ink .label{color:var(--ochre);}
+  .fblock h2{margin-top:.5rem;font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.05;letter-spacing:-.01em;}
+  .fblock p.say{margin-top:.9rem;font-size:clamp(1rem,1.15vw,1.15rem);line-height:1.5;}
+  .fblock a{display:inline-block;margin-top:1.1rem;color:inherit;text-decoration:none;font-family:var(--label);font-weight:500;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;border-bottom:1.5px solid var(--ochre);padding-bottom:.2em;}
+  .fblock a:hover,.fblock a:focus-visible{border-bottom-color:currentColor;}
+  .field-fnb > img{object-position:50% 55%;}
+  .field-hc > img{object-position:45% 40%;}
+  .field-env > img{object-position:50% 50%;}
+  @media (max-width:640px){
+    .field{height:auto;min-height:0;background:none;}
+    .field > img{position:static;display:block;height:auto;aspect-ratio:4/5;}
+    .field .fblock{position:static;max-width:none;}
+  }
 
   @media (max-width:640px){
     .cover .media.trio{aspect-ratio:auto;flex-direction:column;}
@@ -100,7 +122,8 @@
         <button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-practices">What we do</button>
         <ul class="sub" id="sub-practices">
           <li><a href="food-and-beverage.html">Food and Beverage</a></li>
-          <li><a href="health-and-environment.html">Health and Environment</a></li>
+          <li><a href="healthcare.html">Healthcare</a></li>
+          <li><a href="environment.html">Environment</a></li>
         </ul>
       </li>
       <li><a href="about.html">About</a></li>
@@ -112,18 +135,18 @@
 <main id="top">
   <section class="cover" aria-labelledby="q">
     <!-- Three-door cover: one still photograph per field. Food and Beverage (Boise rooftop), Healthcare
-         (health check, Piura, Peru; Pexels, Manuel Camacho-Navarro, free license), Environment (Belize aerial).
-         Healthcare and Environment both open health-and-environment.html until those pages are split. Phones stack the three. -->
+         (placeholder: a clinic blood pressure check, Pexels 8248433, to be replaced by a photo from Alex's US work), Environment (Alex's own map workshop photo).
+         Each pane opens its field's page. Phones stack the three. -->
     <div class="media trio">
       <a class="pane pane-fnb" href="food-and-beverage.html">
         <span class="photo"><img src="video/fnb-hero.jpg" width="1600" height="900" alt="The Boise Post rooftop over downtown Boise" fetchpriority="high"></span>
         <span class="door"><span class="go">Explore</span><span class="name">Food and Beverage</span></span>
       </a>
-      <a class="pane pane-hc" href="health-and-environment.html">
+      <a class="pane pane-hc" href="healthcare.html">
         <span class="photo"><img src="photos/home-healthcare-clinic.jpg" width="1222" height="813" alt="A health worker checks a woman's blood pressure at a community clinic"></span>
         <span class="door"><span class="go">Explore</span><span class="name">Healthcare</span></span>
       </a>
-      <a class="pane pane-env" href="health-and-environment.html">
+      <a class="pane pane-env" href="environment.html">
         <span class="photo"><img src="photos/home-environment-mapping.jpg" width="1920" height="1080" alt="Workshop participants mark up a coastal map by hand"></span>
         <span class="door"><span class="go">Explore</span><span class="name">Environment</span></span>
       </a>
@@ -131,6 +154,35 @@
     <div class="block">
       <h1 id="q">ask good questions</h1>
       <p>research and strategy for better decisions</p>
+    </div>
+  </section>
+
+  <!-- Scroll: one full-screen photograph per field. Copy is each field page's own title and the first line of its lede. -->
+  <section class="field field-fnb ink" aria-labelledby="f-fnb">
+    <img src="video/fnb-hero.jpg" width="1600" height="900" alt="" loading="lazy">
+    <div class="fblock">
+      <p class="label">Food and Beverage</p>
+      <h2 id="f-fnb">Turning Hotel Restaurants into Neighborhood Spots</h2>
+      <p class="say">Hotel restaurants serve two crowds, travelers and locals. We like setting the table for both.</p>
+      <a href="food-and-beverage.html">Explore food and beverage</a>
+    </div>
+  </section>
+  <section class="field field-hc warm" aria-labelledby="f-hc">
+    <img src="photos/home-healthcare-clinic.jpg" width="1222" height="813" alt="" loading="lazy">
+    <div class="fblock">
+      <p class="label">Healthcare</p>
+      <h2 id="f-hc">Showing What Works in Healthcare</h2>
+      <p class="say">Funders want proof their programs work, and staff want to know how to make them better.</p>
+      <a href="healthcare.html">Explore healthcare</a>
+    </div>
+  </section>
+  <section class="field field-env ink" aria-labelledby="f-env">
+    <img src="photos/home-environment-mapping.jpg" width="1920" height="1080" alt="" loading="lazy">
+    <div class="fblock">
+      <p class="label">Environment</p>
+      <h2 id="f-env">Bringing Communities into Environmental Projects</h2>
+      <p class="say">We bring residents, agencies, engineers, and funders together early, while the design and the financing can still change.</p>
+      <a href="environment.html">Explore environment</a>
     </div>
   </section>
 
@@ -150,11 +202,16 @@
       <p><a href="sample-report.html">Sample report</a></p>
     </div>
     <div class="foot-col">
-      <p class="foot-head"><a href="health-and-environment.html">Health and Environment</a></p>
-      <p><a href="health-and-environment.html#shelf">Reports</a></p>
+      <p class="foot-head"><a href="healthcare.html">Healthcare</a></p>
+      <p><a href="healthcare.html#pubs">Publications</a></p>
+    </div>
+    <div class="foot-col">
+      <p class="foot-head"><a href="environment.html">Environment</a></p>
+      <p><a href="environment.html#shelf">Reports</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="about.html">About us</a></p>
+      <p><a href="publications.html">All publications</a></p>
     </div>
   </nav>
   <div class="foot-col contact">

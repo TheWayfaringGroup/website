@@ -14,7 +14,9 @@ PAGEFLIP = os.path.join(SRC, 'vendor', 'page-flip.browser.js')   # page-flip 2.0
 PAGES = {                      # source file -> live file
     'twg-site-v24.html': 'index.html',
     'two-food-and-beverage.html': 'food-and-beverage.html',
-    'two-health-and-communities.html': 'health-and-environment.html',
+    'two-healthcare.html': 'healthcare.html',
+    'two-environment.html': 'environment.html',
+    'two-publications.html': 'publications.html',
     'two-about.html': 'about.html',
     'two-sample-report.html': 'sample-report.html',
 }
@@ -27,23 +29,31 @@ for f in sorted(glob.glob(os.path.join(SRC, 'two-report-*.html'))):
     PAGES[os.path.basename(f)] = os.path.basename(f)[4:]
 SITE = 'https://thewayfaringgroup.com/'
 OG_IMAGE = {'index.html': 'home.jpg', 'about.html': 'home.jpg', 'food-and-beverage.html': 'food-and-beverage.jpg',
-            'health-and-environment.html': 'health-and-environment.jpg', 'sample-report.html': 'sample-report.jpg'}
+            'healthcare.html': 'health-and-environment.jpg', 'environment.html': 'health-and-environment.jpg',
+            'publications.html': 'home.jpg', 'sample-report.html': 'sample-report.jpg'}
 # Footer columns (Dec 17 2026): each practice with its samples underneath, then About us and Contact us.
-# Health and Environment links its Recent work panel until the report shelf (N4) is live, then the shelf.
-HE = open(os.path.join(SRC, 'two-health-and-communities.html'), encoding='utf-8').read()
-HE_SAMPLES = ('shelf', 'Reports') if 'id="shelf"' in HE else ('case', 'Recent work')
-assert f'id="{HE_SAMPLES[0]}"' in HE, 'footer: Health and Environment samples'
+# Three fields (Dec 18 2026): Healthcare links its publications, Environment its reports, About the full publications list.
+HCP = open(os.path.join(SRC, 'two-healthcare.html'), encoding='utf-8').read()
+ENV = open(os.path.join(SRC, 'two-environment.html'), encoding='utf-8').read()
+HC_SAMPLES = ('pubs', 'Publications') if 'id="pubs"' in HCP else ('case', 'Recent work')
+ENV_SAMPLES = ('shelf', 'Reports') if 'id="shelf"' in ENV else ('case', 'Recent work')
+assert f'id="{HC_SAMPLES[0]}"' in HCP and f'id="{ENV_SAMPLES[0]}"' in ENV, 'footer: field samples'
 FOOT_NAV = f"""  <nav class="foot-nav" aria-label="Footer">
     <div class="foot-col">
       <p class="foot-head"><a href="two-food-and-beverage.html">Food and Beverage</a></p>
       <p><a href="two-sample-report.html">Sample report</a></p>
     </div>
     <div class="foot-col">
-      <p class="foot-head"><a href="two-health-and-communities.html">Health and Environment</a></p>
-      <p><a href="two-health-and-communities.html#{HE_SAMPLES[0]}">{HE_SAMPLES[1]}</a></p>
+      <p class="foot-head"><a href="two-healthcare.html">Healthcare</a></p>
+      <p><a href="two-healthcare.html#{HC_SAMPLES[0]}">{HC_SAMPLES[1]}</a></p>
+    </div>
+    <div class="foot-col">
+      <p class="foot-head"><a href="two-environment.html">Environment</a></p>
+      <p><a href="two-environment.html#{ENV_SAMPLES[0]}">{ENV_SAMPLES[1]}</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-about.html">About us</a></p>
+      <p><a href="two-publications.html">All publications</a></p>
     </div>
   </nav>"""
 ICONS = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']   # from TWG_Mark.svg (Dec 2026)
@@ -124,7 +134,7 @@ open(os.path.join(OUT, 'CNAME'), 'w').write('thewayfaringgroup.com\n')
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 # Search Console: verified as a Domain property by the business Google account through DNS. No file needed.
 # The build itself, kept with the site (Dec 2026). Everything here is public: no source reports or client files.
-BUILD = {'build-practice-pages.py': 'build-practice-pages.py', 'build-two-door-pages.py': 'build-two-door-pages.py',
+BUILD = {'twg-site-v24.html': 'twg-site-v24.html', 'build-practice-pages.py': 'build-practice-pages.py', 'build-two-door-pages.py': 'build-two-door-pages.py',
          'package-site.py': 'package-site.py', 'build-README.md': 'README.md',
          'video/stock/build-loop-hospitality.sh': 'build-loop-hospitality.sh', 'video/stock/build-loop-people.sh': 'build-loop-people.sh'}
 os.makedirs(os.path.join(OUT, 'build'))
@@ -135,6 +145,26 @@ for a, b in BUILD.items():
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE if d == "index.html" else SITE + d}</loc></url>\n' for d in PAGES.values()) + '</urlset>\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+# The old Health and Environment address (Dec 18 2026): a short page pointing to the two pages that replaced it. Not in the sitemap.
+open(os.path.join(OUT, 'health-and-environment.html'), 'w', encoding='utf-8').write('''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare and Environment | The Wayfaring Group</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="twg.css">
+</head>
+<body>
+<main class="p-intro"><div class="text">
+  <p class="label">This page has moved</p>
+  <h1>Healthcare and Environment now have their own pages</h1>
+  <p class="lede"><a href="healthcare.html">Healthcare</a> &middot; <a href="environment.html">Environment</a> &middot; <a href="/">Home</a></p>
+</div></main>
+</body>
+</html>
+''')
 home = open(os.path.join(OUT, 'index.html'), encoding='utf-8').read()
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(home.replace('<head>', '<head>\n<base href="/">', 1))
 print('packaged', len(PAGES), 'pages and', len(FILES) + len(used), 'files into', os.path.normpath(OUT))
