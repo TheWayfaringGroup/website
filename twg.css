@@ -329,12 +329,12 @@ button{font:inherit;color:inherit;}
 }
 
 /* N3 (Dec 17 2026): practice pages open on a still at about half height, the title on a gold block at its bottom-left. */
-.p-hero{position:relative;margin:clamp(.75rem,1.5vw,1.25rem) var(--edge) 0;height:clamp(260px,26.4vw,380px);background:var(--teal);overflow:hidden;}
+.p-hero{position:relative;margin:0;height:clamp(420px,calc(100vh - 90px),780px);background:var(--teal);overflow:hidden;}
 .p-hero-img{position:absolute;inset:0;}
 .p-hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;}
 .p-hero.stills .p-hero-img img{opacity:0;transition:opacity 1.6s ease;}
 .p-hero.stills .p-hero-img img.on{opacity:1;}
-.p-hero-block{position:absolute;left:0;bottom:0;max-width:min(100%,44rem);box-sizing:border-box;background:var(--ochre);padding:clamp(1.25rem,2.4vw,2rem) clamp(1.5rem,3.2vw,3rem);}
+.p-hero-block{position:absolute;left:var(--edge);bottom:0;max-width:min(100%,44rem);box-sizing:border-box;background:var(--ochre);padding:clamp(1.25rem,2.4vw,2rem) clamp(1.5rem,3.2vw,3rem);}
 .p-hero-block .label{color:var(--ink);}
 .p-hero-block h1{margin:.5rem 0 0;font-size:clamp(1.9rem,3.4vw,3.1rem);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;}
 .p-hero .loop-toggle{position:absolute;right:1rem;top:1rem;z-index:2;width:40px;height:40px;border:0;border-radius:50%;padding:0;cursor:pointer;background:rgba(0,0,0,.42);}
