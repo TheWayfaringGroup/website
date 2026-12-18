@@ -7,12 +7,12 @@ These scripts make it. They run in the `claude-docs` folder of the TWG Website s
 | Script | What it does |
 |---|---|
 | `build-practice-pages.py` | The shared page template and the original practice-page copy. |
-| `build-two-door-pages.py` | The Food and Beverage, Health and Environment, About and sample report pages. Change copy on those pages here. |
+| `build-two-door-pages.py` | The Food and Beverage, Healthcare, Environment, Publications, About and sample report pages. Change copy, reports and publications here. |
 | `package-site.py` | Gives pages their live names, adds link-preview tags, canonical links and tab icons, writes `sitemap.xml`, `robots.txt` and `404.html`, and copies everything into `../site/`. |
 | `build-loop-hospitality.sh` | The Food and Beverage video loop, cut from the restaurants' own reels. |
 | `build-loop-people.sh` | The Health and Environment video loop, cut from licensed stock clips. |
 
-The home page (`twg-site-v24.html`, published as `index.html`) is written by hand. `404.html` is made from it automatically.
+The home page (`twg-site-v24.html`, published as `index.html`) is written by hand, and its source is kept here too. `404.html` is made from it automatically. The old `health-and-environment.html` address now points to the Healthcare and Environment pages.
 
 ## Rebuild and publish
 

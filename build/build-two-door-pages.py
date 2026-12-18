@@ -2,7 +2,9 @@
 """Two-door version of the site (Dec 2026): a home page split into two sides, each opening one main page.
   twg-site-v24.html                    home, written by hand
   two-food-and-beverage.html           the hospitality page under the Food and Beverage name
-  two-health-and-communities.html      healthcare and community engagement on one page
+  two-healthcare.html                  Healthcare (three fields, Dec 18 2026)
+  two-environment.html                 Environment (three fields, Dec 18 2026)
+  two-publications.html                every publication, grouped by field
   two-about.html                       about the firm: people-centered research for a people-centered world
 Copy is read from build-practice-pages.py, so the three-practice version (twg-site-v22.html and its pages) is untouched.
 Run:  python3 build-two-door-pages.py"""
@@ -14,7 +16,8 @@ bpp = importlib.util.module_from_spec(spec); spec.loader.exec_module(bpp)
 BY = {p['slug']: p for p in bpp.PAGES}
 HOME, MAIL = 'twg-site-v24.html', bpp.MAIL
 
-DOORS = [('two-food-and-beverage', 'Food and Beverage'), ('two-health-and-communities', 'Health and Environment')]
+# Three fields (Alex, Dec 18 2026): Healthcare and Environment get their own pages, each with its reports and publications.
+DOORS = [('two-food-and-beverage', 'Food and Beverage'), ('two-healthcare', 'Healthcare'), ('two-environment', 'Environment')]
 
 MENU = DOORS   # the sample report is linked from the home page, the Food and Beverage page and the footer, not this menu
 
@@ -244,7 +247,48 @@ REPORTS = [
     dict(slug='kane-county-2017', place='Kane County, Utah', year='2017', title='Kane County Tourism Development Survey',
          source='Community perspectives technical report'),
 ]
-PUBS = []       # dicts: authors, year, title, journal, url
+# Dec 18 2026: peer-reviewed publications copied from Alex's academic CV (Webb_CV_Academic_Full, April 2026), with plain doi.org links.
+# fields: which page lists the paper (hc = Healthcare, env = Environment). Alex to check the split.
+PUBS = [
+    dict(fields=('env',), authors='McAlister, M., E. Vicario, W.A. Webb, J. Walters, E. Nabong, Q. Zhang, K. Ghebremichael, Y. Gebrai, J. Mihelcic', year='2025',
+         title='Stakeholder Engagement in Socio-Environmental Systems Research: A Review of Practices and Pathways to Purposeful Integration',
+         journal='Environmental Science & Technology', url='https://doi.org/10.1021/acs.est.5c07977'),
+    dict(fields=('hc',), authors='Heuer, J.N., G. Lehigh, W.A. Webb, N. Romero-Daza, D. Himmelgreen', year='2025',
+         title='A Qualitative Evaluation of a Food Prescription Program during the COVID-19 Pandemic',
+         journal='Annals of Anthropological Practice', url='https://doi.org/10.1111/napa.70025'),
+    dict(fields=('env',), authors='Delgado, D., M. McAlister, W.A. Webb, C. Prouty, S. Ergas, M.A. Trotz', year='2025',
+         title='Using Systems Thinking to Manage Tourist-Based Nutrient Pollution in Belizean Cayes',
+         journal='Systems', url='https://doi.org/10.3390/systems13070544'),
+    dict(fields=('env',), authors='Webb, W.A., E.C. Wells, C. Prouty, R.K. Zarger, M.A. Trotz', year='2024',
+         title='Ethics and Ambiguity in Wastewater Development in Placencia, Belize',
+         journal='Annals of Anthropological Practice', url='https://doi.org/10.1111/napa.12215'),
+    dict(fields=('hc',), authors='Himmelgreen, D., W.A. Webb, J.N. Heuer, D. Gray, G.R. Lehigh', year='2024',
+         title='Implementing a Food Prescription Program During COVID-19: Benefits and Barriers',
+         journal='Healthcare', url='https://doi.org/10.3390/healthcare12020182'),
+    dict(fields=('env',), authors='Webb, W.A., D. Delgado', year='2023',
+         title='Working It Out Together: Toilets, Tourists, and an Interdisciplinary Experience',
+         journal='Practicing Anthropology', url='https://doi.org/10.17730/0888-4552.45.3.11'),
+    dict(fields=('hc', 'env'), authors='Wells, E.C., A.M. Vidmar, W.A. Webb, A.C. Ferguson, M.E. Verbyla', year='2022',
+         title='Meeting the Water and Sanitation Challenges of Underbounded Communities in the U.S.',
+         journal='Environmental Science & Technology', url='https://doi.org/10.1021/acs.est.2c03076'),
+    dict(fields=('env',), authors='Wells, E.C., M.J. Wakhungu, W.A. Webb', year='2021',
+         title='Water Infrastructures', journal='Oxford Research Encyclopedia of Anthropology',
+         url='https://doi.org/10.1093/acrefore/9780190854584.013.474'),
+    dict(fields=('hc',), authors='Villalona, S., C. Boxtha, W.A. Webb, C. Cervantes, J.W. Wilson', year='2020',
+         title='"If At Least the Patient Could Not Be Forgotten About": Communication in the Emergency Department as a Predictor of Patient Satisfaction',
+         journal='Journal of Patient Experience', url='https://doi.org/10.1177/2374373520957123'),
+    dict(fields=('hc',), authors='Villalona, S., C. Cervantes, C. Boxtha, W.A. Webb, J.W. Wilson', year='2020',
+         title='"I Felt Invisible Most of the Time": Communication and Satisfaction Among Patients Treated in Emergency Department Hallway Beds',
+         journal='The American Journal of Emergency Medicine', url='https://doi.org/10.1016/j.ajem.2020.04.059'),
+    dict(fields=('hc',), authors='Villalona, S., C. Jeannot, M. Yanez Yuncosa, W.A. Webb, C. Boxtha, J.W. Wilson', year='2020',
+         title='Minimizing Variability in Interpretation Modality Among Spanish-Speaking Patients with Limited English Proficiency',
+         journal='Hispanic Health Care International', url='https://doi.org/10.1177/1540415319856329'),
+    dict(fields=('env',), authors='Wells, E.C., W.A. Webb, C.M. Prouty, R.K. Zarger, M.A. Trotz, L.M. Whiteford, J.R. Mihelcic', year='2019',
+         title='Wastewater Technopolitics on the Southern Coast of Belize', journal='Economic Anthropology', url='https://doi.org/10.1002/sea2.12145'),
+    dict(fields=('env',), authors='Alexandridis, K., S. Takemura, W.A. Webb, B. Lausche, J. Culter, T. Sato', year='2018',
+         title='Semantic Knowledge Network Inference Across a Range of Stakeholders and Communities of Practice',
+         journal='Environmental Modelling and Software', url='https://doi.org/10.1016/j.envsoft.2018.08.026'),
+]
 PLACES = ['Kanab, Utah', 'Belize', 'Miami', 'U.S. Virgin Islands']
 # Empty for now; add a name only once it is cleared to print.
 FUNDERS = []
@@ -252,7 +296,7 @@ SHELF_MIN = 3
 if os.environ.get('TWG_SHELF_PREVIEW'):     # local layout check only: bracketed stand-ins, never packaged
     REPORTS = [dict(slug=f'demo{i}', place='[Place]', year='[Year]', title=f'[Report title {i}]', number='[00]', counts='[what the number counts]',
                     question='[What the client asked, in one sentence.]', changed='[What the client did differently because of the work.]') for i in range(1, 5)]
-    PUBS = [dict(authors='[Authors]', year='[Year]', title='[Paper title]', journal='[Journal]', url='#') for _ in range(3)]
+    PUBS = [dict(fields=('hc', 'env'), authors='[Authors]', year='[Year]', title='[Paper title]', journal='[Journal]', url='#') for _ in range(3)]
 
 # Drawn covers: flat shapes from the brand kit (mockup geometry). Coral is in the first motif only, so it shows once.
 MOTIFS = [
@@ -266,7 +310,11 @@ GROUNDS = ['gold', 'black', 'teal', 'gold', 'black']
 def report_href(r):
     return f'two-report-{r["slug"]}.html' if r.get('pages') else (r.get('pdf') or r.get('url') or '#')
 
-def shelf():
+def pub_items(pubs):
+    end = lambda t: t if t.endswith(('.', '?', '!')) else t + '.'
+    return ''.join(f'      <li><span>{e(p["authors"])}. {e(p["year"])}. {e(end(p["title"]))} <em>{e(p["journal"])}</em>.</span> <a href="{p["url"]}" target="_blank" rel="noopener">Read the paper</a></li>\n' for p in pubs)
+
+def shelf(reports, pubs, places, all_link=True):
     def one(i, r):
         g = GROUNDS[i % len(GROUNDS)]
         motif = MOTIFS[i] if i < len(MOTIFS) else MOTIFS[1 + (i - 1) % (len(MOTIFS) - 1)]
@@ -287,18 +335,20 @@ def shelf():
         if LINKS_LIVE:
             rows.append(f'<a class="more" href="{report_href(r)}">Open the report</a>')
         return '      <li>\n' + ''.join(f'        {x}\n' for x in rows) + '      </li>\n'
-    items = ''.join(one(i, r) for i, r in enumerate(REPORTS))
+    items = ''.join(one(i, r) for i, r in enumerate(reports))
+    publist = pubs
     pubs = ''
-    if PUBS:
-        rows = ''.join(f'      <li><span>{e(p["authors"])}. {e(p["year"])}. {e(p["title"])}. <em>{e(p["journal"])}</em>.</span> <a href="{p["url"]}" target="_blank" rel="noopener">Read the paper</a></li>\n' for p in PUBS)
+    if publist:
+        rows = pub_items(publist)
+        more = '    <p class="all"><a href="two-publications.html">All publications</a></p>\n' if all_link else ''
         pubs = f'''  <section class="p-sec pubs" aria-labelledby="pubs">
     <div><p class="label">Peer-reviewed</p><h2 id="pubs">Publications</h2></div>
     <ul>
 {rows}    </ul>
-  </section>
+{more}  </section>
 '''
     funded = f'    <div><p class="label">Funded by</p><p>{" &middot; ".join(e(x) for x in FUNDERS)}</p></div>\n' if FUNDERS else ''
-    return f'''  <section class="p-sec shelf-sec" aria-labelledby="shelf">
+    shelf_sec = '' if not reports else f'''  <section class="p-sec shelf-sec" aria-labelledby="shelf">
     <div class="shelf-head">
       <div><p class="label">{"Recent work" if LINKS_LIVE else "Selected work"}</p><h2 id="shelf">{"Reports you can open" if LINKS_LIVE else "Reports"}</h2></div>
       <p>{"We publish what clients and funders allow. Each cover opens the full report, page by page." if LINKS_LIVE else "Reports we wrote or co-wrote with research teams and community partners. We publish what clients and funders allow."}</p>
@@ -306,29 +356,72 @@ def shelf():
     <ul class="reports">
 {items}    </ul>
   </section>
-{pubs}  <section class="reach" aria-label="{"Places and funders" if FUNDERS else "Places"}">
-    <div><p class="label">Where we have worked</p><p>{" &middot; ".join(e(x) for x in PLACES)}</p></div>
+'''
+    return f'''{shelf_sec}{pubs}  <section class="reach" aria-label="{"Places and funders" if FUNDERS else "Places"}">
+    <div><p class="label">Where we have worked</p><p>{" &middot; ".join(e(x) for x in places)}</p></div>
 {funded}  </section>
 '''
 
-def recent():
-    if len(REPORTS) < SHELF_MIN:
-        return cases()
-    if LINKS_LIVE:
-        return shelf()
-    top, band = shelf().split('  <section class="reach"', 1)     # covers, then Recent work, then the places band
-    return top + cases() + '  <section class="reach"' + band
+def recent(f):
+    """Reports, the Recent work panel, publications, then places. The panel stays until the covers carry their own lines."""
+    out = shelf(f['reports'], f['pubs'], f['places'])
+    if LINKS_LIVE and f['reports']:
+        return out
+    if '  <section class="p-sec pubs"' in out:
+        top, rest = out.split('  <section class="p-sec pubs"', 1)
+        return top + case(f['case_from']) + '  <section class="p-sec pubs"' + rest
+    top, rest = out.split('  <section class="reach"', 1)
+    return top + case(f['case_from']) + '  <section class="reach"' + rest
+
+def case(p):
+    """One recent project in its own panel."""
+    return f'''  <section class="case" aria-labelledby="case">
+    <p class="label" id="case">Recent work</p>
+    <div class="one">
+      <p class="body">{e(p["case"])}</p>
+      <p class="note">{e(p["case_note"])}</p>
+    </div>
+  </section>
+'''
+
+def cards_for(names):
+    """The service cards for one field, by name."""
+    by = dict(CARDS)
+    items = ''.join(f'''      <li>
+        <h3>{e(h)}</h3>
+        <p class="what">{e(by[h])}</p>
+      </li>
+''' for h in names)
+    return f'''  <section class="p-sec" aria-labelledby="fields">
+    <h2 id="fields">What we do</h2>
+    <ul class="fields">
+{items}    </ul>
+  </section>
+'''
+
+# The two field pages (Dec 18 2026). Copy is the approved Health and Environment copy, divided by field.
+# Healthcare opens on type only until Alex picks a photo from his US work; Environment keeps his Belize aerial.
+FIELDS = [
+    dict(slug='two-healthcare', tag='Healthcare', title=H['title'], desc=H['desc'], lede=H['lede'], scene=H['scene'],
+         cards=['Program evaluation', 'Implementation planning'], reports=[],
+         pubs=[p for p in PUBS if 'hc' in p.get('fields', ())], places=['Tampa Bay, Florida'], case_from=H,
+         hero=[], subject='Healthcare', ask='Ask about healthcare'),
+    dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
+         cards=['Community engagement', 'Implementation planning'], reports=REPORTS,
+         pubs=[p for p in PUBS if 'env' in p.get('fields', ())], places=PLACES, case_from=C,
+         hero=HC_HERO, subject='Environment', ask='Ask about environmental projects'),
+]
 
 steps = ''.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>\n' for h, t in H['steps'])
 
-v = HC['video']
-page = f'''<!doctype html>
+def field_page(F):
+    page = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{HC["tag"]} | The Wayfaring Group</title>
-<meta name="description" content="{e(HC["desc"])}">
+<title>{F["tag"]} | The Wayfaring Group</title>
+<meta name="description" content="{e(F["desc"])}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Jost:wght@500&display=swap" rel="stylesheet">
@@ -344,7 +437,11 @@ page = f'''<!doctype html>
   .fields ul li{{padding:.5rem 0;border-top:1px solid rgba(0,0,0,.14);font-size:.98rem;}}
   .case .pair{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem clamp(1.5rem,4vw,3rem);}}
   .case .pair .label{{margin-bottom:.5rem;}}
-  .case .pair p.body{{font-size:1.05rem;}}
+  .case .pair p.body,.case .one p.body{{font-size:1.05rem;}}
+  .case .one{{max-width:60ch;}}
+  .pubs .all{{flex:1 1 100%;margin:0;text-align:right;}}
+  .pubs .all a{{font-family:var(--label);font-weight:500;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ochre);padding:.4rem 0;}}
+  .pubs h2 a{{color:inherit;text-decoration:none;}}
   @media (max-width:640px){{ .fields,.case .pair{{grid-template-columns:1fr;}} }}
 </style>
 </head>
@@ -353,25 +450,25 @@ page = f'''<!doctype html>
 
 <header class="head">
   <a href="{HOME}" aria-label="The Wayfaring Group, home"><img class="logo" src="logo/TWG_Logo_B.svg" alt="The Wayfaring Group" width="288" height="120"></a>
-{nav(HC["slug"])}
+{nav(F["slug"])}
 </header>
 
 <main>
   <section class="p-intro" aria-labelledby="title">
     <div class="text">
-      <p class="label">{HC["tag"]}</p>
-      <h1 id="title">{e(HC["title"])}</h1>
-      <p class="lede">{e(HC["lede"])}</p>
+      <p class="label">{F["tag"]}</p>
+      <h1 id="title">{e(F["title"])}</h1>
+      <p class="lede">{e(F["lede"])}</p>
     </div>
   </section>
-{cards()}
-{recent()}
+{cards_for(F["cards"])}
+{recent(F)}
   <section class="p-close" aria-labelledby="close">
     <div class="close-text">
       <h2 id="close">How can we help?</h2>
-      <a class="btn" href="mailto:{MAIL}?subject=Health%20and%20environment">Ask about health and environment</a>
+      <a class="btn" href="mailto:{MAIL}?subject={F["subject"]}">{F["ask"]}</a>
     </div>
-{bpp.panel(HC["scene"])}
+{bpp.panel(F["scene"])}
   </section>
 </main>
 
@@ -386,8 +483,12 @@ page = f'''<!doctype html>
 </body>
 </html>
 '''
-page = still_hero(page, HC_HERO)
-open('two-health-and-communities.html', 'w').write(page)
+    if F['hero']:
+        page = still_hero(page, F['hero'])
+    open(F['slug'] + '.html', 'w').write(page)
+
+for F in FIELDS:
+    field_page(F)
 fb = still_hero(open('two-food-and-beverage.html').read(), FNB_HERO)
 open('two-food-and-beverage.html', 'w').write(fb)
 # 3. About: why the firm starts with people, then the two doors.
@@ -403,7 +504,7 @@ ABOUT = dict(
 )
 paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
 doors = ''.join(f'      <li><a href="{s}.html"><h3>{t}</h3><p>{d}</p></a></li>\n' for (s, t), d in zip(DOORS, [
-    e(fnb['desc']), e(HC['desc'])]))
+    e(fnb['desc']), e(H['desc']), e(C['desc'])]))
 about_page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -417,12 +518,12 @@ about_page = f"""<!doctype html>
 <link rel="stylesheet" href="twg.css?v=16">
 <style>
   .p-intro h1{{max-width:20ch;}}
-  .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
+  .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
   .doors a{{display:block;border-top:1.5px solid var(--ink);padding-top:1rem;text-decoration:none;color:inherit;}}
   .doors h3{{display:inline;font-size:clamp(1.3rem,1.7vw,1.55rem);line-height:1.15;background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;transition:background-size .25s ease;}}
   .doors a:hover h3,.doors a:focus-visible h3{{background-size:100% 2px;}}
   .doors p{{margin-top:.5rem;font-size:1rem;line-height:1.55;max-width:44ch;}}
-  @media (max-width:640px){{ .doors{{grid-template-columns:1fr;}} }}
+  @media (max-width:900px){{ .doors{{grid-template-columns:1fr;}} }}
 </style>
 </head>
 <body>
@@ -475,7 +576,7 @@ about_page = f"""<!doctype html>
 </html>
 """
 open('two-about.html', 'w').write(about_page)
-print('wrote two-food-and-beverage.html, two-health-and-communities.html, two-about.html')
+print('wrote two-food-and-beverage.html, two-healthcare.html, two-environment.html, two-about.html')
 
 # 4. Food and Beverage: the Recent work panel is dropped (the open outlets stand in for case studies).
 fb = open('two-food-and-beverage.html').read()
@@ -483,8 +584,8 @@ fb, n = re.subn(r'  <section class="case".*?</section>\n', lambda m: '', fb, fla
 assert n == 1
 open('two-food-and-beverage.html', 'w').write(fb)
 
-# Shell for pages that reuse the Health and Environment head, header and footer.
-shell = open('two-health-and-communities.html').read()
+# Shell for pages that reuse a field page's head, header and footer.
+shell = open('two-environment.html').read()
 shell = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-sample-report'), shell, flags=re.S)
 
 # 5. Sample report (Dec 2026): the whole de-identified Three-Outlet Hotel Operating Review as a flip-through book.
@@ -563,16 +664,16 @@ for r in REPORTS:
                     for i, q in enumerate(rp, 1))
     pdf = f'\n      <a class="btn" href="{r["pdf"]}" download>Download the PDF</a>' if r.get('pdf') else ''
     rmain = sample_main.replace('<p class="label"><a href="two-food-and-beverage.html">Food and Beverage</a> &middot; Sample report</p>',
-                                f'<p class="label"><a href="two-health-and-communities.html">Health and Environment</a> &middot; {e(r["place"])}, {e(r["year"])}</p>')
+                                f'<p class="label"><a href="two-environment.html">Environment</a> &middot; {e(r["place"])}, {e(r["year"])}</p>')
     rmain = re.sub(r'<h1 id="title">.*?</h1>', f'<h1 id="title">{e(r["title"])}</h1>', rmain)
     rmain = re.sub(r'<p class="lede">.*?</p>', f'<p class="lede">{e(r["question"])}</p>', rmain)
     rmain = re.sub(r'(<div class="book" id="book">\n).*?(      </div>\n    </div>)', lambda m: m.group(1) + rimgs + m.group(2), rmain, flags=re.S)
     rmain = rmain.replace(f'aria-label="Sample report, {len(pages)} pages"', f'aria-label="{e(r["title"])}, {len(rp)} pages"')
     rmain = rmain.replace('<span class="book-count" aria-live="polite"></span>', '<span class="book-count" aria-live="polite"></span>' + pdf)
     rmain = rmain.replace('<h2 id="close">Want one for your property?</h2>', '<h2 id="close">How can we help?</h2>')
-    rmain = rmain.replace('?subject=Food%20and%20beverage">Ask about food and beverage', '?subject=Health%20and%20environment">Ask about health and environment')
+    rmain = rmain.replace('?subject=Food%20and%20beverage">Ask about food and beverage', '?subject=Environment">Ask about environment')
     rout = re.sub(r'<main>.*</main>', lambda m: rmain, shell, flags=re.S)
-    rout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-health-and-communities'), rout, flags=re.S)
+    rout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-environment'), rout, flags=re.S)
     rout = re.sub(r'<title>.*?</title>', f'<title>{e(r["title"])} | The Wayfaring Group</title>', rout)
     rout = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(r["title"])}: a report by The Wayfaring Group.">', rout)
     rout = re.sub(r'<style>.*?</style>\n', '', rout, flags=re.S)
@@ -592,3 +693,38 @@ fb, n = re.subn(r'  <section class="sample".*?</section>\n', '''  <section class
 assert n == 1
 open('two-food-and-beverage.html', 'w').write(fb)
 print('wrote two-sample-report.html with', len(pages), 'pages')
+
+# Publications (Dec 18 2026): every paper on one page, grouped by field, linked from each field page and the footer.
+GROUPS = [('hc', 'Healthcare', 'two-healthcare'), ('env', 'Environment', 'two-environment')]
+blocks = ''
+for key, name, slug in GROUPS:
+    ps = [p for p in PUBS if key in p.get('fields', ())]
+    if ps:
+        blocks += f'''  <section class="p-sec pubs" aria-labelledby="pubs-{key}">
+    <div><p class="label">Peer-reviewed</p><h2 id="pubs-{key}"><a href="{slug}.html">{name}</a></h2></div>
+    <ul>
+{pub_items(ps)}    </ul>
+  </section>
+'''
+pmain = f'''<main>
+  <section class="p-intro" aria-labelledby="title">
+    <div class="text">
+      <p class="label">Publications</p>
+      <h1 id="title">Peer-Reviewed Publications</h1>
+      <p class="lede">Papers we wrote or co-wrote with research teams, grouped by field.</p>
+    </div>
+  </section>
+{blocks}  <section class="p-close" aria-labelledby="close">
+    <div class="close-text">
+      <h2 id="close">How can we help?</h2>
+      <a class="btn" href="mailto:{MAIL}?subject=How%20can%20we%20help%3F">Start a conversation</a>
+    </div>
+{bpp.panel('steps')}
+  </section>
+</main>'''
+pout = re.sub(r'<main>.*</main>', lambda m: pmain, shell, flags=re.S)
+pout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-publications'), pout, flags=re.S)
+pout = re.sub(r'<title>.*?</title>', '<title>Publications | The Wayfaring Group</title>', pout)
+pout = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Peer-reviewed publications by The Wayfaring Group, in healthcare and the environment.">', pout)
+open('two-publications.html', 'w').write(pout)
+print('wrote two-publications.html with', len(PUBS), 'papers')
