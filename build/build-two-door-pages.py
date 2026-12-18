@@ -16,7 +16,7 @@ HOME, MAIL = 'twg-site-v24.html', bpp.MAIL
 
 DOORS = [('two-food-and-beverage', 'Food and Beverage'), ('two-health-and-communities', 'Health and Environment')]
 
-MENU = DOORS + [('two-sample-report', 'Sample report')]   # sample report added to What we do, Dec 17 2026
+MENU = DOORS   # the sample report is linked from the home page, the Food and Beverage page and the footer, not this menu
 
 def nav(current):
     cur = ' aria-current="page"'
