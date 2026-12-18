@@ -35,7 +35,7 @@ OG_IMAGE = {'index.html': 'home.jpg', 'about.html': 'home.jpg', 'food-and-bevera
 # Three fields (Dec 18 2026): Healthcare links its publications, Environment its reports, About the full publications list.
 HCP = open(os.path.join(SRC, 'two-healthcare.html'), encoding='utf-8').read()
 ENV = open(os.path.join(SRC, 'two-environment.html'), encoding='utf-8').read()
-HC_SAMPLES = ('pubs', 'Publications') if 'id="pubs"' in HCP else ('case', 'Recent work')
+HC_SAMPLES = ('pubs', 'Publications') if 'id="pubs"' in HCP else ('shelf', 'Reports') if 'id="shelf"' in HCP else ('case', 'Recent work')
 ENV_SAMPLES = ('shelf', 'Reports') if 'id="shelf"' in ENV else ('case', 'Recent work')
 assert f'id="{HC_SAMPLES[0]}"' in HCP and f'id="{ENV_SAMPLES[0]}"' in ENV, 'footer: field samples'
 # Dec 18 2026 (Alex): under each field, the kinds of case studies, from each field page's "What we do".
