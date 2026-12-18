@@ -402,7 +402,8 @@ def recent(f):
     return top + case(f['case_from']) + '  <section class="reach"' + rest
 
 def case(p):
-    """One recent project in its own panel."""
+    """One recent project in its own panel. Alex, Dec 18 2026: dropped from field pages; the reports shelf covers it."""
+    return ''
     return f'''  <section class="case" aria-labelledby="case">
     <p class="label" id="case">Recent work</p>
     <div class="one">
