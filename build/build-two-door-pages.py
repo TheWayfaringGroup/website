@@ -255,9 +255,9 @@ def shelf():
         g = GROUNDS[i % len(GROUNDS)]
         motif = MOTIFS[i] if i < len(MOTIFS) else MOTIFS[1 + (i - 1) % (len(MOTIFS) - 1)]
         face = (f'<img src="{r["art"]}" alt="" loading="lazy">' if r.get('art') else
-                f'<span class="label">{e(r["place"])} &middot; {e(r["year"])}</span><span class="cover-title">{e(r["title"])}</span>{motif}')
+                f'<span class="label">{e(r["place"])} &middot; {e(r["year"])}</span><span class="report-cover-title">{e(r["title"])}</span>{motif}')
         return f'''      <li>
-        <a class="cover cover-{g}{" has-art" if r.get("art") else ""}" href="{report_href(r)}" aria-label="Open the report: {e(r["title"])}">{face}</a>
+        <a class="report-cover report-cover-{g}{" has-art" if r.get("art") else ""}" href="{report_href(r)}" aria-label="Open the report: {e(r["title"])}">{face}</a>
         <p class="fig"><span class="n">{e(r["number"])}</span><span class="what">{e(r["counts"])}</span></p>
         <div><p class="label">The question</p><p>{e(r["question"])}</p></div>
         <div><p class="label">What changed</p><p>{e(r["changed"])}</p></div>
