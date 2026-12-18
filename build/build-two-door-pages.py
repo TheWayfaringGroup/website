@@ -137,12 +137,11 @@ HC = dict(
     lede='Health programs and public projects involve a lot of people, often with different points of view. We like that part. We bring those perspectives together with data to help clients make critical decisions.',
     video='people-loop',
     video_label='A plan marked up, sticky notes sorted, hands across an outdoor table, interview notes, a hand on a pie chart, and notes placed on a board',
-    credit='Photograph from Pexels stock footage.',
 )
 # N3 (Dec 17 2026): each practice page opens on a still at about half height, the title on a gold block at its
 # bottom-left; the home page doors keep the video. One still shows on its own; two or more crossfade slowly (twg-nav.js).
 # Health and Environment: a frame from the stock loop (writing on a plan) until Alex's fieldwork photograph arrives.
-# Only work and places, no patients and no identifiable person who has not agreed. Change HC['credit'] when it does.
+# Only work and places, no patients and no identifiable person who has not agreed.
 HC_HERO = [('video/he-hero.jpg', 'Hands marking up a site plan with pens')]
 FNB_HERO = [('video/fnb-hero.jpg', 'The Boise Post rooftop over downtown Boise')]
 
@@ -352,7 +351,6 @@ page = f'''<!doctype html>
     <a href="{HOME}" aria-label="The Wayfaring Group, home"><img class="name" src="logo/TWG_Logo_B_Compact.svg" alt="The Wayfaring Group" width="218" height="120"></a>
   </div>
   <p class="contact"><a href="mailto:{MAIL}">contact@TheWayfaringGroup.com</a><br>Salt Lake City, Utah</p>
-  <p class="credit">{e(HC["credit"])}</p>
 </footer>
 
 <script src="twg-nav.js?v=6"></script>
@@ -459,7 +457,6 @@ open('two-food-and-beverage.html', 'w').write(fb)
 # Shell for pages that reuse the Health and Environment head, header and footer.
 shell = open('two-health-and-communities.html').read()
 shell = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-sample-report'), shell, flags=re.S)
-shell = re.sub(r'  <p class="credit">.*?</p>\n', '', shell)   # the footage credit belongs to the Health and Environment page only
 
 # 5. Sample report (Dec 2026): the whole de-identified Three-Outlet Hotel Operating Review as a flip-through book.
 # Pages are rendered from ../TWG_Sample_Three-Outlet Hotel Operating Review (De-identified).pdf into sample-report/
