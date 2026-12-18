@@ -35,52 +35,64 @@
 <link rel="stylesheet" href="twg.css">
 <style>
   /* Home page only. Shared colours, type, header, menu, and footer are in twg.css.
-     Order: white header, "ask good questions" on its own, then one full-screen photograph per field,
-     then the contact line and the footer. */
-  /* Intro: the ochre title block alone, centred on the page colour. It stops short of a full screen so the
-     first field photograph shows below it. The healthcare block sits on the right for variety down the page. */
-  .cover{position:relative;display:flex;align-items:center;justify-content:center;height:calc(82svh - 70px);min-height:420px;background:var(--page);}
-  .work .btn{margin-top:clamp(1.75rem,3vw,2.5rem);}
+     Order: a gold intro band with the title set large, one half-photo, half-text row per field (the photo
+     switches sides each row), the venues we opened, then the contact button. Three colours: ochre, ink, warm white. */
+
+  /* Intro: full-width ochre band, title set large in ink, left on the shared edge. No box. */
+  .intro{background:var(--ochre);color:var(--ink);padding:clamp(4rem,9vw,8rem) var(--edge) clamp(2.5rem,4vw,3.5rem);min-height:calc(70svh - 70px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3rem,6vw,5rem);}
+  .intro h1{font-size:clamp(3.4rem,9.5vw,9.5rem);line-height:.92;letter-spacing:-.025em;}
+  .intro .sub{margin-top:clamp(1rem,1.6vw,1.5rem);font-size:clamp(1.15rem,1.6vw,1.5rem);line-height:1.4;max-width:34rem;}
+  .intro .fields{display:flex;flex-wrap:wrap;gap:.6rem 2.5rem;border-top:1.5px solid var(--ink);padding-top:1rem;margin:0;list-style:none;}
+  .intro .fields li{border:0;padding:0;margin:0;}
+  .intro .fields a{color:var(--ink);text-decoration:none;font-family:var(--label);font-weight:500;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;}
+  .intro .fields a:hover,.intro .fields a:focus-visible{text-decoration:underline;text-underline-offset:.3em;}
+
+  /* Field rows: photo on one half, text on a solid panel on the other. The photo switches sides each row. */
+  .row{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(460px,68svh,720px);}
+  .row .pic{position:relative;overflow:hidden;min-height:320px;}
+  .row .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .row .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(2rem,5vw,5rem) clamp(1.5rem,5vw,5rem);}
+  .row.flip .pic{order:2;}
+  .row.flip .txt{padding-left:var(--edge);}
+  .row.ink .txt{background:var(--ink);color:var(--page);}
+  .row.ink .label{color:var(--ochre);}
+  .row.warm .txt{background:var(--page);color:var(--ink);}
+  .row.warm .label{color:var(--ink);}
+  .row h2{margin-top:.8rem;font-size:clamp(2rem,3.4vw,3.3rem);line-height:1.04;letter-spacing:-.01em;max-width:16ch;}
+  .row .say{margin-top:1.1rem;font-size:clamp(1.02rem,1.2vw,1.18rem);line-height:1.55;max-width:30rem;}
+  .row .go{align-self:flex-start;margin-top:1.6rem;color:inherit;text-decoration:none;font-family:var(--label);font-weight:500;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;border-bottom:1.5px solid var(--ochre);padding-bottom:.25em;}
+  .row .go:hover,.row .go:focus-visible{border-bottom-color:currentColor;}
+  .row-fnb .pic img{object-position:50% 55%;}
+  .row-hc .pic img{object-position:45% 40%;}
+  .row-env .pic img{object-position:50% 50%;}
+
+  /* Selected work: the venues, as on the Food and Beverage page. */
+  .proof{padding:clamp(4rem,7vw,6rem) var(--edge) 0;}
+  .proof h2{margin-top:.6rem;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.08;}
+  .venues{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:clamp(1.5rem,3vw,2.25rem) 0 0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;}
+  .venues li{display:flex;flex-direction:column;gap:.7rem;}
+  .venues .mark{height:76px;display:flex;align-items:center;}
+  .venues .mark img{max-height:64px;max-width:min(200px,90%);width:auto;height:auto;object-fit:contain;}
+  .venues .where{font-size:.95rem;line-height:1.4;}
+  .also{margin-top:clamp(2rem,4vw,3rem);font-size:1.05rem;line-height:1.55;}
+  .also a{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--ochre);}
+  .also a:hover,.also a:focus-visible{border-bottom-color:var(--ink);}
+
+  /* Contact */
+  .work{padding:clamp(2rem,3vw,2.5rem) var(--edge) clamp(4rem,7vw,6rem);}
   .work .more{margin:1.25rem 0 0;font-size:1rem;}
-  .work .more a{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--ochre);transition:border-color .2s;}
+  .work .more a{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--ochre);}
   .work .more a:hover,.work .more a:focus-visible{border-bottom-color:var(--ink);}
-  .block{position:relative;width:max-content;max-width:calc(100% - 2 * var(--gut));background:var(--ochre);color:var(--ink);text-align:center;padding:clamp(1rem,1.8vw,1.6rem) clamp(1.4rem,2.6vw,2.4rem) clamp(.9rem,1.6vw,1.4rem);}
-  .block h1{font-size:clamp(2.8rem,6vw,6rem);line-height:1;letter-spacing:-.015em;}
-  .block p{margin-top:.6rem;font-size:clamp(1rem,1.1vw,1.125rem);line-height:1.45;}
 
-  /* The one statement under the cover, and a way to get in touch */
-  .work{padding:clamp(3.5rem,6.5vw,5.5rem) var(--edge) clamp(3.5rem,6.5vw,5.5rem);container-type:inline-size;}
-  /* The one statement under "ask good questions": what the firm does, at reading size. */
-  .work .lede{margin:0;font-family:var(--body);font-weight:400;font-size:clamp(1.45rem,2.3vw,2.1rem);line-height:1.3;letter-spacing:-.01em;max-width:32ch;text-wrap:balance;}
-  .work h2{margin-top:clamp(3.5rem,6vw,5.5rem);font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.1;letter-spacing:-.01em;}
-
-  /* Scroll (Dec 18 2026, Alex): under the split, each field gets a full-screen photograph of its own,
-     with its name, one sentence and a link on a solid block at the bottom left. Follows Gehl and Azul, who give
-     each photograph the whole screen, without a slider that hides two fields at a time. */
-  .field{position:relative;height:calc(100svh - 70px);min-height:520px;overflow:hidden;background:var(--ink);}
-  .field + .field{border-top:3px solid var(--page);}
-  .field > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .field .fblock{position:absolute;left:var(--edge);bottom:clamp(1.5rem,4vw,3.5rem);max-width:min(36rem,calc(100% - 2 * var(--edge)));padding:clamp(1.25rem,2.4vw,2.25rem);}
-  .field.ink .fblock{background:var(--ink);color:var(--page);}
-  .field.warm .fblock{background:var(--page);color:var(--ink);}
-  .field.ink .label{color:var(--ochre);}
-  .fblock h2{margin-top:.5rem;font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.05;letter-spacing:-.01em;}
-  .fblock p.say{margin-top:.9rem;font-size:clamp(1rem,1.15vw,1.15rem);line-height:1.5;}
-  .fblock a{display:inline-block;margin-top:1.1rem;color:inherit;text-decoration:none;font-family:var(--label);font-weight:500;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;border-bottom:1.5px solid var(--ochre);padding-bottom:.2em;}
-  .fblock a:hover,.fblock a:focus-visible{border-bottom-color:currentColor;}
-  .field-fnb > img{object-position:50% 55%;}
-  .field-hc > img{object-position:45% 40%;}
-  .field-hc .fblock{left:auto;right:var(--edge);bottom:auto;top:50%;transform:translateY(-50%);}
-  .field-env > img{object-position:50% 50%;}
-  @media (max-width:640px){
-    .field{height:auto;min-height:0;background:none;}
-    .field > img{position:static;display:block;height:auto;aspect-ratio:4/5;}
-    .field .fblock,.field-hc .fblock{position:static;max-width:none;transform:none;}
+  @media (max-width:820px){
+    .row{grid-template-columns:1fr;min-height:0;}
+    .row .pic{aspect-ratio:4/3;min-height:0;}
+    .row.flip .pic{order:0;}
+    .row.flip .txt{padding-left:clamp(1.5rem,5vw,5rem);}
+    .venues{grid-template-columns:repeat(2,1fr);}
   }
-
   @media (max-width:640px){
-    .cover{height:auto;min-height:0;padding:2.5rem var(--gut);}
-    .block{width:100%;max-width:none;text-align:left;}
+    .intro{min-height:0;}
   }
 </style>
 </head>
@@ -106,45 +118,60 @@
 </header>
 
 <main id="top">
-  <section class="cover" aria-labelledby="q">
-    <!-- Intro: the title block alone on the page colour. The screen stops short of full height so the first
-         photograph shows below it, and each field gets its own full-screen photograph as you scroll. -->
-    <div class="block">
+  <section class="intro" aria-labelledby="q">
+    <div>
       <h1 id="q">ask good questions</h1>
-      <p>research and strategy for better decisions</p>
+      <p class="sub">research and strategy for better decisions</p>
     </div>
+    <ul class="fields" aria-label="Our fields">
+      <li><a href="#fnb">Food and Beverage</a></li>
+      <li><a href="#hc">Healthcare</a></li>
+      <li><a href="#env">Environment</a></li>
+    </ul>
   </section>
 
-  <!-- Scroll: one full-screen photograph per field. Copy is each field page's own title and the first line of its lede. -->
-  <section class="field field-fnb ink" aria-labelledby="f-fnb">
-    <img src="video/fnb-hero.jpg" width="1600" height="900" alt="The Boise Post rooftop over downtown Boise" fetchpriority="high">
-    <div class="fblock">
-      <p class="label">Food and Beverage</p>
+  <!-- One row per field. Healthcare photo is a placeholder (Pexels 8248433) until Alex has a photo from his US work. -->
+  <section class="row row-fnb ink" id="fnb" aria-labelledby="f-fnb">
+    <div class="pic"><img src="video/fnb-hero.jpg" width="1600" height="900" alt="The Boise Post rooftop over downtown Boise"></div>
+    <div class="txt">
+      <p class="label">01 &middot; Food and Beverage</p>
       <h2 id="f-fnb">Turning Hotel Restaurants into Neighborhood Spots</h2>
       <p class="say">Hotel restaurants serve two crowds, travelers and locals. We like setting the table for both.</p>
-      <a href="food-and-beverage.html">Explore food and beverage</a>
+      <a class="go" href="food-and-beverage.html">Explore food and beverage</a>
     </div>
   </section>
-  <section class="field field-hc warm" aria-labelledby="f-hc">
-    <img src="photos/home-healthcare-clinic.jpg" width="1222" height="813" alt="" loading="lazy">
-    <div class="fblock">
-      <p class="label">Healthcare</p>
+  <section class="row row-hc warm flip" id="hc" aria-labelledby="f-hc">
+    <div class="pic"><img src="photos/home-healthcare-clinic.jpg" width="1222" height="813" alt="A health worker checks a woman&#39;s blood pressure at a community clinic" loading="lazy"></div>
+    <div class="txt">
+      <p class="label">02 &middot; Healthcare</p>
       <h2 id="f-hc">Showing What Works in Healthcare</h2>
       <p class="say">Funders want proof their programs work, and staff want to know how to make them better.</p>
-      <a href="healthcare.html">Explore healthcare</a>
+      <a class="go" href="healthcare.html">Explore healthcare</a>
     </div>
   </section>
-  <section class="field field-env ink" aria-labelledby="f-env">
-    <img src="photos/home-environment-mapping.jpg" width="1920" height="1080" alt="" loading="lazy">
-    <div class="fblock">
-      <p class="label">Environment</p>
+  <section class="row row-env ink" id="env" aria-labelledby="f-env">
+    <div class="pic"><img src="photos/home-environment-mapping.jpg" width="1920" height="1080" alt="Workshop participants mark up a coastal map by hand" loading="lazy"></div>
+    <div class="txt">
+      <p class="label">03 &middot; Environment</p>
       <h2 id="f-env">Bringing Communities into Environmental Projects</h2>
       <p class="say">We bring residents, agencies, engineers, and funders together early, while the design and the financing can still change.</p>
-      <a href="environment.html">Explore environment</a>
+      <a class="go" href="environment.html">Explore environment</a>
     </div>
   </section>
 
-  <section class="work" aria-label="About the firm">
+  <section class="proof" aria-labelledby="proof-h">
+    <p class="label">Selected work</p>
+    <h2 id="proof-h">Restaurants we took from concept through opening</h2>
+    <ul class="venues">
+      <li><span class="mark"><img src="photos/concepts/logo-cielito.png" alt="Cielito" loading="lazy"></span><p class="label">Scottsdale, Arizona</p><p class="where">AC Hotel Scottsdale Old Town</p></li>
+      <li><span class="mark"><img src="photos/concepts/logo-boise-post.png" alt="The Boise Post" loading="lazy"></span><p class="label">Boise, Idaho</p><p class="where">AC Hotel and Element by Marriott Boise Downtown</p></li>
+      <li><span class="mark"><img src="photos/concepts/logo-anthera.png" alt="Anthera" loading="lazy"></span><p class="label">Springdale, Utah</p><p class="where">Cliffrose Springdale, Curio Collection by Hilton</p></li>
+      <li><span class="mark"><img src="photos/concepts/logo-anu.png" alt="A&ntilde;u" loading="lazy"></span><p class="label">Springdale, Utah</p><p class="where">Hotel De Novo, Tapestry Collection by Hilton</p></li>
+    </ul>
+    <p class="also">In healthcare and environment, see our <a href="environment.html#shelf">reports</a> and <a href="publications.html">peer-reviewed publications</a>.</p>
+  </section>
+
+  <section class="work" aria-label="Get in touch">
     <a class="btn" href="mailto:contact@thewayfaringgroup.com?subject=How%20can%20we%20help%3F">How can we help?</a>
     <p class="more"><a href="sample-report.html">See a sample of the research.</a></p>
   </section>
