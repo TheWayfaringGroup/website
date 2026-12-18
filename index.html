@@ -67,7 +67,7 @@
 
   /* Selected work: one piece from each field, on panels in the three page colours. */
   .proof{padding:clamp(4rem,7vw,6rem) var(--edge) 0;}
-  .proof h2{margin-top:.6rem;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.08;}
+  .proof h2{margin-top:0;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.08;}
   .pieces{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,2.5vw,2.5rem);}
   .pieces li{display:flex;flex-direction:column;}
   .pieces .panel{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.25rem,2vw,1.75rem);text-decoration:none;color:inherit;transition:transform .2s ease;}
@@ -80,8 +80,9 @@
   .pieces .p-ink .label{color:var(--ochre);}
   .pieces .ptitle{font-family:var(--display);font-weight:500;font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.12;}
   .pieces .field-l{margin-top:1.1rem;}
-  .pieces h3{margin-top:.45rem;font-family:var(--body);font-weight:600;font-size:1.08rem;line-height:1.35;}
-  .pieces .src{margin-top:.35rem;font-size:.95rem;line-height:1.45;}
+  .pieces h3{margin-top:.5rem;font-family:var(--display);font-weight:500;font-size:clamp(1.45rem,2vw,1.85rem);line-height:1.12;max-width:none;}
+  .pieces .src{margin-top:.6rem;}
+  .pieces .src{font-size:.95rem;line-height:1.45;}
   .pieces .go{align-self:flex-start;margin-top:.9rem;color:var(--ink);text-decoration:none;font-family:var(--label);font-weight:500;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;border-bottom:1.5px solid var(--ochre);padding-bottom:.2em;}
 
   /* Contact */
@@ -166,28 +167,27 @@
   </section>
 
   <section class="proof" aria-labelledby="proof-h">
-    <p class="label">Selected work</p>
-    <h2 id="proof-h">Recent work from each field</h2>
+    <h2 id="proof-h">Recent work</h2>
     <ul class="pieces">
       <li>
         <a class="panel p-mist" href="food-and-beverage.html"><img src="photos/concepts/logo-boise-post.png" alt="The Boise Post" loading="lazy"></a>
         <p class="label field-l">Food and Beverage</p>
-        <h3>The Boise Post</h3>
-        <p class="src">AC Hotel and Element by Marriott Boise Downtown. Opened 2026.</p>
+        <h3>One restaurant for two downtown Boise hotels</h3>
+        <p class="src">The Boise Post, at the AC Hotel and Element by Marriott Boise Downtown. Opened 2026.</p>
         <a class="go" href="food-and-beverage.html">See the openings</a>
       </li>
       <li>
         <a class="panel p-gold" href="https://doi.org/10.1111/napa.70025"><span class="label">Annals of Anthropological Practice &middot; 2025</span><span class="ptitle">A Qualitative Evaluation of a Food Prescription Program during the COVID-19 Pandemic</span></a>
         <p class="label field-l">Healthcare</p>
-        <h3>Food prescription program evaluation</h3>
+        <h3>What patients said about food on prescription</h3>
         <p class="src">Peer-reviewed paper, co-written with a university research team.</p>
         <a class="go" href="publications.html">All publications</a>
       </li>
       <li>
         <a class="panel p-ink" href="environment.html#shelf"><span class="label">Belize City, Belize &middot; 2024</span><span class="ptitle">Exploring Sites and Scenarios for NbS in Belize</span></a>
         <p class="label field-l">Environment</p>
-        <h3>Strong Coasts report no. 4</h3>
-        <p class="src">Workshop report for the NSF-funded Strong Coasts project.</p>
+        <h3>Where Belize City could build with nature</h3>
+        <p class="src">Strong Coasts report no. 4, from the NSF-funded coastal project.</p>
         <a class="go" href="environment.html#shelf">See the reports</a>
       </li>
     </ul>
