@@ -243,11 +243,11 @@ def cases():
 # To turn the links on: add pages or pdf (or keep url) for each report, then set LINKS_LIVE = True.
 LINKS_LIVE = False
 REPORTS = [
-    dict(slug='placencia-2023', place='Placencia, Belize', year='2023', title='Nature-Based Solutions Workshop Report',
+    dict(cover_label='', slug='placencia-2023', place='Placencia, Belize', year='2023', title='Nature-Based Solutions Workshop Report',
          source='Strong Coasts report no. 3', url='https://doi.org/10.5038/LEEY7236'),
-    dict(slug='belize-city-2024', place='Belize City, Belize', year='2024', title='Exploring Sites and Scenarios for NbS in Belize',
+    dict(cover_label='', slug='belize-city-2024', place='Belize City, Belize', year='2024', title='Exploring Sites and Scenarios for NbS in Belize',
          source='Strong Coasts report no. 4', url='https://doi.org/10.5038/KDCR4393'),
-    dict(slug='kane-county-2017', place='Kane County, Utah', year='2017', title='Kane County Tourism Development Survey',
+    dict(cover_label='', slug='kane-county-2017', place='Kane County, Utah', year='2017', title='Kane County Tourism Development Survey',
          source='Community perspectives technical report'),
 ]
 # Dec 18 2026: Healthcare covers. TWG reports drawn from Alex's published papers, with his analysis as the product.
@@ -353,12 +353,13 @@ def cover_item(i, r):
         g = GROUNDS[i % len(GROUNDS)]
         motif = MOTIFS[i] if i < len(MOTIFS) else MOTIFS[1 + (i - 1) % (len(MOTIFS) - 1)]
         face = (f'<img src="{r["art"]}" alt="{"" if LINKS_LIVE else e(r["title"])}" loading="lazy">' if r.get('art') else
-                (f'<span class="label">{e(r["place"])}</span>' if r.get("place") else '') + f'<span class="report-cover-title">{e(r["title"])}</span>{motif}')
+                (f'<span class="label">{e(r.get("cover_label", r.get("place")))}</span>' if r.get("cover_label", r.get("place")) else '') + f'<span class="report-cover-title">{e(r["title"])}</span>{motif}')
         cls = f'report-cover report-cover-{g}{" has-art" if r.get("art") else ""}'
         cover = (f'<a class="{cls}" href="{report_href(r)}" aria-label="Open the report: {e(r["title"])}">{face}</a>' if LINKS_LIVE else
                  f'<div class="{cls}">{face}</div>')
         rows = [cover]
-        if r.get('source'):
+        # Alex, Dec 18 2026: no line under the covers.
+        if r.get('source') and LINKS_LIVE:
             rows.append(f'<p class="src">{e(r["source"])}</p>')
         if r.get('number'):
             rows.append(f'<p class="fig"><span class="n">{e(r["number"])}</span><span class="what">{e(r["counts"])}</span></p>')
