@@ -69,3 +69,17 @@
   function wait() { evts.forEach(function (e) { document.addEventListener(e, start, { capture: true, passive: true }); }); }
   vids.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(wait); });
 })();
+
+// Practice-page hero stills (N3): a slow crossfade every 7 s,
+// with the same pause control, and no motion for people who ask for less of it.
+(function () {
+  var box = document.querySelector('.p-hero.stills'); if (!box) return;
+  var imgs = box.querySelectorAll('img'), b = box.querySelector('.loop-toggle'); if (imgs.length < 2 || !b) return;
+  var i = 0, timer = null;
+  function set(paused) { b.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow'); b.setAttribute('aria-pressed', paused ? 'true' : 'false'); }
+  function next() { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }
+  function play() { timer = setInterval(next, 7000); set(false); }
+  function stop() { clearInterval(timer); timer = null; set(true); }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) set(true); else play();
+  b.addEventListener('click', function () { timer ? stop() : play(); });
+})();

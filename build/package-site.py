@@ -5,7 +5,7 @@ Writes ../site/, the folder published to GitHub Pages (see build-README.md).
 Pages get clean names; cache-busting ?v= numbers are dropped; the page-turn
 library is served from js/ instead of a public CDN.
 """
-import datetime, os, re, shutil
+import datetime, glob, os, re, shutil
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(SRC, '..', 'site')
@@ -19,9 +19,12 @@ PAGES = {                      # source file -> live file
     'two-sample-report.html': 'sample-report.html',
 }
 FILES = ['twg.css', 'twg-nav.js', 'fonts/TWGBodoni-Medium.ttf',
-         'logo/TWG_Logo_B.svg', 'logo/TWG_Logo_B_Compact.svg']
+         'logo/TWG_Logo_B.svg', 'logo/TWG_Logo_B_Compact.svg', 'logo/TWG_Logo_400.png']
 DIRS = ['sample-report', 'og']
 
+# N4 report pages (two-report-<slug>.html, built only for finished reports) go live as report-<slug>.html.
+for f in sorted(glob.glob(os.path.join(SRC, 'two-report-*.html'))):
+    PAGES[os.path.basename(f)] = os.path.basename(f)[4:]
 SITE = 'https://thewayfaringgroup.com/'
 OG_IMAGE = {'index.html': 'home.jpg', 'about.html': 'home.jpg', 'food-and-beverage.html': 'food-and-beverage.jpg',
             'health-and-environment.html': 'health-and-environment.jpg', 'sample-report.html': 'sample-report.jpg'}
@@ -48,11 +51,22 @@ def head_tags(html, dst):
         f'<meta property="og:title" content="{title}">',
         f'<meta property="og:description" content="{desc}">',
         f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:image" content="{SITE}og/{OG_IMAGE[dst]}">',
+        f'<meta property="og:image" content="{SITE}og/{OG_IMAGE.get(dst, "health-and-environment.jpg")}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
     ])
+    if dst == 'index.html':
+        # Structured data (Dec 17 2026): tells search engines the firm's name, logo, email and city. Nothing here shows on the page.
+        # Add the LinkedIn company page URL to sameAs once it exists. No phone or street address: the site shows neither.
+        tags += '\n' + '''<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"The Wayfaring Group","url":"https://thewayfaringgroup.com/",
+"logo":"https://thewayfaringgroup.com/logo/TWG_Logo_400.png","image":"https://thewayfaringgroup.com/og/home.jpg",
+"description":"Research and strategy for better decisions in food and beverage, health, and the environment.",
+"email":"contact@thewayfaringgroup.com",
+"address":{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"},
+"sameAs":[]}
+</script>'''
     html, n = re.subn(r'(<meta name="description" content="[^"]*">)', lambda m: m.group(1) + '\n' + tags, html, count=1)
     assert n == 1, dst
     return html
@@ -77,7 +91,7 @@ for src, dst in PAGES.items():
     assert not left, (dst, left)
     html = html.replace('href="index.html"', 'href="/"')
     html = head_tags(html, dst)
-    used.update(re.findall(r'(?:src|href|poster)="((?:video|photos)/[^"]+)"', html))
+    used.update(re.findall(r'(?:src|href|poster)="((?:video|photos|reports)/[^"]+)"', html))
     open(os.path.join(OUT, dst), 'w', encoding='utf-8').write(html)
 
 for f in FILES + sorted(used):
