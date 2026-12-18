@@ -35,7 +35,7 @@
 <style>
   /* Home page only. Shared colours, type, header, menu, and footer are in twg.css.
      Order: a gold intro band with the title set large, one half-photo, half-text row per field (the photo
-     switches sides each row), the venues we opened, then the contact button. Three colours: ochre, ink, warm white. */
+     switches sides each row), one piece of recent work from each field, then the contact button. Three colours: ochre, ink, warm white. */
 
   /* Intro: full-width ochre band, title set large in ink, left on the shared edge. No box. */
   .intro{background:var(--ochre);color:var(--ink);padding:clamp(4rem,9vw,8rem) var(--edge) clamp(2.5rem,4vw,3.5rem);min-height:calc(70svh - 70px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3rem,6vw,5rem);}
@@ -65,20 +65,27 @@
   .row-hc .pic img{object-position:45% 40%;}
   .row-env .pic img{object-position:50% 50%;}
 
-  /* Selected work: the venues, as on the Food and Beverage page. */
+  /* Selected work: one piece from each field, on panels in the three page colours. */
   .proof{padding:clamp(4rem,7vw,6rem) var(--edge) 0;}
   .proof h2{margin-top:.6rem;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.08;}
-  .venues{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:clamp(1.5rem,3vw,2.25rem) 0 0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;}
-  .venues li{display:flex;flex-direction:column;gap:.7rem;}
-  .venues .mark{height:76px;display:flex;align-items:center;}
-  .venues .mark img{max-height:64px;max-width:min(200px,90%);width:auto;height:auto;object-fit:contain;}
-  .venues .where{font-size:.95rem;line-height:1.4;}
-  .also{margin-top:clamp(2rem,4vw,3rem);font-size:1.05rem;line-height:1.55;}
-  .also a{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--ochre);}
-  .also a:hover,.also a:focus-visible{border-bottom-color:var(--ink);}
+  .pieces{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,2.5vw,2.5rem);}
+  .pieces li{display:flex;flex-direction:column;}
+  .pieces .panel{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.25rem,2vw,1.75rem);text-decoration:none;color:inherit;transition:transform .2s ease;}
+  .pieces a.panel:hover,.pieces a.panel:focus-visible{transform:translateY(-2px);}
+  .pieces .panel .label{color:inherit;}
+  .pieces .p-mist{background:var(--mist);color:var(--ink);align-items:center;justify-content:center;}
+  .pieces .p-mist img{max-width:62%;max-height:55%;width:auto;height:auto;object-fit:contain;}
+  .pieces .p-gold{background:var(--ochre);color:var(--ink);}
+  .pieces .p-ink{background:var(--ink);color:var(--page);}
+  .pieces .p-ink .label{color:var(--ochre);}
+  .pieces .ptitle{font-family:var(--display);font-weight:500;font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.12;}
+  .pieces .field-l{margin-top:1.1rem;}
+  .pieces h3{margin-top:.45rem;font-family:var(--body);font-weight:600;font-size:1.08rem;line-height:1.35;}
+  .pieces .src{margin-top:.35rem;font-size:.95rem;line-height:1.45;}
+  .pieces .go{align-self:flex-start;margin-top:.9rem;color:var(--ink);text-decoration:none;font-family:var(--label);font-weight:500;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;border-bottom:1.5px solid var(--ochre);padding-bottom:.2em;}
 
   /* Contact */
-  .work{padding:clamp(2rem,3vw,2.5rem) var(--edge) clamp(4rem,7vw,6rem);}
+  .work{padding:clamp(3rem,5vw,4.5rem) var(--edge) clamp(4rem,7vw,6rem);}
   .work .more{margin:1.25rem 0 0;font-size:1rem;}
   .work .more a{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--ochre);}
   .work .more a:hover,.work .more a:focus-visible{border-bottom-color:var(--ink);}
@@ -88,7 +95,7 @@
     .row .pic{aspect-ratio:4/3;min-height:0;}
     .row.flip .pic{order:0;}
     .row.flip .txt{padding-left:clamp(1.5rem,5vw,5rem);}
-    .venues{grid-template-columns:repeat(2,1fr);}
+    .pieces{grid-template-columns:1fr;}
   }
   @media (max-width:640px){
     .intro{min-height:0;}
@@ -160,14 +167,30 @@
 
   <section class="proof" aria-labelledby="proof-h">
     <p class="label">Selected work</p>
-    <h2 id="proof-h">Restaurants we took from concept through opening</h2>
-    <ul class="venues">
-      <li><span class="mark"><img src="photos/concepts/logo-cielito.png" alt="Cielito" loading="lazy"></span><p class="label">Scottsdale, Arizona</p><p class="where">AC Hotel Scottsdale Old Town</p></li>
-      <li><span class="mark"><img src="photos/concepts/logo-boise-post.png" alt="The Boise Post" loading="lazy"></span><p class="label">Boise, Idaho</p><p class="where">AC Hotel and Element by Marriott Boise Downtown</p></li>
-      <li><span class="mark"><img src="photos/concepts/logo-anthera.png" alt="Anthera" loading="lazy"></span><p class="label">Springdale, Utah</p><p class="where">Cliffrose Springdale, Curio Collection by Hilton</p></li>
-      <li><span class="mark"><img src="photos/concepts/logo-anu.png" alt="A&ntilde;u" loading="lazy"></span><p class="label">Springdale, Utah</p><p class="where">Hotel De Novo, Tapestry Collection by Hilton</p></li>
+    <h2 id="proof-h">Recent work from each field</h2>
+    <ul class="pieces">
+      <li>
+        <a class="panel p-mist" href="food-and-beverage.html"><img src="photos/concepts/logo-boise-post.png" alt="The Boise Post" loading="lazy"></a>
+        <p class="label field-l">Food and Beverage</p>
+        <h3>The Boise Post</h3>
+        <p class="src">AC Hotel and Element by Marriott Boise Downtown. Opened 2026.</p>
+        <a class="go" href="food-and-beverage.html">See the openings</a>
+      </li>
+      <li>
+        <a class="panel p-gold" href="https://doi.org/10.1111/napa.70025"><span class="label">Annals of Anthropological Practice &middot; 2025</span><span class="ptitle">A Qualitative Evaluation of a Food Prescription Program during the COVID-19 Pandemic</span></a>
+        <p class="label field-l">Healthcare</p>
+        <h3>Food prescription program evaluation</h3>
+        <p class="src">Peer-reviewed paper, co-written with a university research team.</p>
+        <a class="go" href="publications.html">All publications</a>
+      </li>
+      <li>
+        <a class="panel p-ink" href="environment.html#shelf"><span class="label">Belize City, Belize &middot; 2024</span><span class="ptitle">Exploring Sites and Scenarios for NbS in Belize</span></a>
+        <p class="label field-l">Environment</p>
+        <h3>Strong Coasts report no. 4</h3>
+        <p class="src">Workshop report for the NSF-funded Strong Coasts project.</p>
+        <a class="go" href="environment.html#shelf">See the reports</a>
+      </li>
     </ul>
-    <p class="also">In healthcare and environment, see our <a href="environment.html#shelf">reports</a> and <a href="publications.html">peer-reviewed publications</a>.</p>
   </section>
 
   <section class="work" aria-label="Get in touch">
