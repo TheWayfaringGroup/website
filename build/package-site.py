@@ -38,18 +38,24 @@ ENV = open(os.path.join(SRC, 'two-environment.html'), encoding='utf-8').read()
 HC_SAMPLES = ('pubs', 'Publications') if 'id="pubs"' in HCP else ('case', 'Recent work')
 ENV_SAMPLES = ('shelf', 'Reports') if 'id="shelf"' in ENV else ('case', 'Recent work')
 assert f'id="{HC_SAMPLES[0]}"' in HCP and f'id="{ENV_SAMPLES[0]}"' in ENV, 'footer: field samples'
-FOOT_NAV = f"""  <nav class="foot-nav" aria-label="Footer">
+# Dec 18 2026 (Alex): under each field, the kinds of case studies, from each field page's "What we do".
+# They point at case-studies.html, which is not built yet, so for now these links go nowhere.
+FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
     <div class="foot-col">
       <p class="foot-head"><a href="two-food-and-beverage.html">Food and Beverage</a></p>
-      <p><a href="two-sample-report.html">Sample report</a></p>
+      <p><a href="case-studies.html#concept-and-underwriting">Concept and underwriting</a></p>
+      <p><a href="case-studies.html#design-and-opening">Design and opening</a></p>
+      <p><a href="case-studies.html#fb-asset-management">F&amp;B asset management</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-healthcare.html">Healthcare</a></p>
-      <p><a href="two-healthcare.html#{HC_SAMPLES[0]}">{HC_SAMPLES[1]}</a></p>
+      <p><a href="case-studies.html#program-evaluation">Program evaluation</a></p>
+      <p><a href="case-studies.html#healthcare-implementation-planning">Implementation planning</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-environment.html">Environment</a></p>
-      <p><a href="two-environment.html#{ENV_SAMPLES[0]}">{ENV_SAMPLES[1]}</a></p>
+      <p><a href="case-studies.html#community-engagement">Community engagement</a></p>
+      <p><a href="case-studies.html#environment-implementation-planning">Implementation planning</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-about.html">About us</a></p>
