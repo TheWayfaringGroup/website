@@ -733,6 +733,20 @@ fb, n = re.subn(r'  <section class="sample".*?</section>\n', '''  <section class
   </section>
 ''', fb, flags=re.S)
 assert n == 1
+# Alex, Dec 18 2026: give Chef Shon more prominence, with his photo, under the F&B intro (replaces the one-line credit).
+SHON = """
+  <section class="shon" aria-labelledby="shon">
+    <div class="shon-img"><img src="photos/shon-dunes.jpg" alt="Chef Shon Foster in his apron on the red sand dunes near Kanab, Utah" width="1500" height="844" loading="lazy"></div>
+    <div class="shon-text">
+      <p class="label">Creative director</p>
+      <h2 id="shon"><a href="https://www.chefshon.com/" target="_blank" rel="noopener">Chef Shon Foster</a></h2>
+      <p>The Utah Restaurant Association named Shon its 2023 Chef of the Year and gave him its Golden Spoon, the Restaurateur of the Year award, in 2026. He owns and operates three restaurants in Southern Utah and leads menu development, kitchen flow, and service standards on our projects.</p>
+    </div>
+  </section>"""
+fb, n = re.subn(r'\s*<p class="lead-by">.*?</p>', '', fb, count=1, flags=re.S)
+assert n == 1
+fb, n = re.subn(r'(  <section class="p-intro".*?</section>)', lambda m: m.group(1) + SHON, fb, count=1, flags=re.S)
+assert n == 1
 open('two-food-and-beverage.html', 'w').write(fb)
 print('wrote two-sample-report.html with', len(pages), 'pages')
 
