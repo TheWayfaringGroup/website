@@ -400,3 +400,13 @@ a.report-cover:hover,a.report-cover:focus-visible{transform:translateY(-2px);}
   .foot > div:first-child{grid-column:1/-1;}
 }
 @media (max-width:640px){ .foot .contact{grid-column:1/-1;} }
+
+/* Dec 18 2026: Chef Shon section on the F&B page. */
+.shon{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding:clamp(1rem,3vw,2rem) var(--edge) clamp(2.5rem,5vw,4.5rem);}
+.shon-img{position:relative;padding-top:66.6667%;overflow:hidden;}
+.shon-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 40%;}
+.shon-text{border-top:4px solid var(--ochre);padding-top:1.1rem;}
+.shon-text h2{margin:.5rem 0 0;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.05;}
+.shon-text h2 a{color:inherit;text-decoration:none;}
+.shon-text p:last-child{margin-top:1rem;font-size:1.05rem;line-height:1.55;max-width:46ch;}
+@media (max-width:760px){.shon{grid-template-columns:1fr;}}
