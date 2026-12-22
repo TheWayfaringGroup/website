@@ -275,7 +275,7 @@ FNB_REPORTS = [
     # because their Canva first pages show an empty photo panel. Full PDFs go up later (LINKS_LIVE off), and never into this public repo.
     dict(slug='rooftop-strategy', art='photos/covers/rooftop.jpg', place='De-identified sample', title='Rooftop F&B Strategy Report', source='For a hotel in development'),
     dict(slug='rooftop-scenarios', art='photos/covers/scenarios.jpg', place='De-identified sample', title='Two Positioning Scenarios for a Rooftop Restaurant', source='For a hotel rooftop'),
-    dict(slug='beacon-strategy', art='photos/covers/three-outlet.jpg', place='De-identified sample', title='The Beacon Hotel F&B Strategy Report', source='For a three-outlet hotel'),
+    dict(slug='beacon-strategy', art='photos/covers/three-outlet.jpg', link='two-sample-report.html', place='De-identified sample', title='The Beacon Hotel F&B Strategy Report', source='For a three-outlet hotel'),
 ]
 # Dec 18 2026: peer-reviewed publications copied from Alex's academic CV (Webb_CV_Academic_Full, April 2026), with plain doi.org links.
 # fields: which page lists the paper (hc = Healthcare, env = Environment). Alex to check the split.
@@ -365,7 +365,9 @@ def cover_item(i, r):
         face = (f'<img src="{r["art"]}" alt="{"" if LINKS_LIVE else e(r["title"])}" loading="lazy">' if r.get('art') else
                 (f'<span class="label">{e(r.get("cover_label", r.get("place")))}</span>' if r.get("cover_label", r.get("place")) else '') + f'<span class="report-cover-title">{e(r["title"])}</span>{motif}')
         cls = f'report-cover report-cover-{g}{" has-art" if r.get("art") else ""}'
-        cover = (f'<a class="{cls}" href="{report_href(r)}" aria-label="Open the report: {e(r["title"])}">{face}</a>' if LINKS_LIVE else
+        # Dec 22 2026: a report with its own 'link' (an F&B flip-through) opens even while LINKS_LIVE is off.
+        href = r.get('link') or (report_href(r) if LINKS_LIVE else None)
+        cover = (f'<a class="{cls}" href="{href}" aria-label="Open the report: {e(r["title"])}">{face}</a>' if href else
                  f'<div class="{cls}">{face}</div>')
         rows = [cover]
         # Alex, Dec 18 2026: no line under the covers.
