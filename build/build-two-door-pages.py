@@ -261,7 +261,7 @@ REPORTS = [
 # Dec 18 2026: Healthcare covers. TWG reports drawn from Alex's published papers, with his analysis as the product.
 # Places and years come from the papers; titles are plain descriptions for Alex to edit.
 HC_REPORTS = [
-    dict(slug='food-rx-2024', art='photos/covers/food-rx.jpg', place='', year='2024', title='Food Prescription Program Evaluation',
+    dict(slug='food-rx-2024', art='photos/covers/food-rx-dec22.jpg', place='', year='2024', title='Food Prescription Program Evaluation',
          source='With USF'),
     dict(slug='ed-communication-2020', art='photos/covers/ed-communication.jpg', place='', year='2020', title='Communication and Patient Satisfaction in the Emergency Department',
          source='With Tampa General Hospital'),
