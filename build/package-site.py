@@ -39,24 +39,24 @@ HC_SAMPLES = ('pubs', 'Publications') if 'id="pubs"' in HCP else ('shelf', 'Repo
 ENV_SAMPLES = ('shelf', 'Reports') if 'id="shelf"' in ENV else ('case', 'Recent work')
 assert f'id="{HC_SAMPLES[0]}"' in HCP and f'id="{ENV_SAMPLES[0]}"' in ENV, 'footer: field samples'
 # Dec 18 2026 (Alex): under each field, the kinds of case studies, from each field page's "What we do".
-# They point at case-studies.html, which is not built yet, so for now these links go nowhere.
+# Dec 22 2026: Alex said to fix these before going live, so each points at its field page's What we do section until case-studies.html exists.
 FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
     <div class="foot-col">
       <p class="foot-head"><a href="two-food-and-beverage.html">Food and Beverage</a></p>
-      <p><a href="case-studies.html#underwriting-and-concept">Underwriting and concept</a></p>
-      <p><a href="case-studies.html#design-and-opening">Design and opening</a></p>
-      <p><a href="case-studies.html#fb-asset-management">F&amp;B asset management</a></p>
+      <p><a href="food-and-beverage.html#services">Underwriting and concept</a></p>
+      <p><a href="food-and-beverage.html#services">Design and opening</a></p>
+      <p><a href="food-and-beverage.html#services">F&amp;B asset management</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-healthcare.html">Healthcare</a></p>
-      <p><a href="case-studies.html#program-evaluation">Program evaluation</a></p>
-      <p><a href="case-studies.html#healthcare-implementation-planning">Implementation planning</a></p>
+      <p><a href="healthcare.html#fields">Program evaluation</a></p>
+      <p><a href="healthcare.html#fields">Implementation planning</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-environment.html">Environment</a></p>
-      <p><a href="case-studies.html#listening">Listening</a></p>
-      <p><a href="case-studies.html#co-design-workshops">Co-design workshops</a></p>
-      <p><a href="case-studies.html#implementation-strategy">Implementation strategy</a></p>
+      <p><a href="environment.html#fields">Listening</a></p>
+      <p><a href="environment.html#fields">Co-design workshops</a></p>
+      <p><a href="environment.html#fields">Implementation strategy</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-about.html">About us</a></p>
