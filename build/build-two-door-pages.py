@@ -251,28 +251,30 @@ def cases():
 LINKS_LIVE = False
 REPORTS = [
     # Alex, Dec 18 2026: St. Thomas first, then the scenarios and Kanab reports (Placencia report off the shelf).
-    dict(cover_label='', slug='st-thomas-visions', place='St. Thomas, USVI', year='', title='Visions of Sustainability in St. Thomas, USVI'),
-    dict(cover_label='', slug='belize-city-2024', place='Belize City, Belize', year='2024', title='Exploring Sites and Scenarios for NbS in Belize',
+    dict(cover_label='', slug='st-thomas-visions', art='photos/covers/st-thomas.jpg', place='St. Thomas, USVI', year='', title='Visions of Sustainability in St. Thomas, USVI'),
+    dict(cover_label='', slug='belize-city-2024', art='photos/covers/belize.jpg', place='Belize City, Belize', year='2024', title='Stakeholder Preferences for Nature-Based Solutions in Belize',
          source='Strong Coasts report no. 4', url='https://doi.org/10.5038/KDCR4393'),
-    dict(cover_label='', slug='kane-county-2017', place='Kane County, Utah', year='2017', title='Kane County Tourism Development Survey',
+    dict(cover_label='', slug='kane-county-2017', art='photos/covers/kane.jpg', place='Kane County, Utah', year='2017', title='Kane County Tourism Development Survey',
          source='Community perspectives technical report'),
 ]
 # Dec 18 2026: Healthcare covers. TWG reports drawn from Alex's published papers, with his analysis as the product.
 # Places and years come from the papers; titles are plain descriptions for Alex to edit.
 HC_REPORTS = [
-    dict(slug='food-rx-2024', place='', year='2024', title='Food Prescription Program Evaluation',
+    dict(slug='food-rx-2024', art='photos/covers/food-rx.jpg', place='', year='2024', title='Food Prescription Program Evaluation',
          source='With USF'),
-    dict(slug='ed-communication-2020', place='', year='2020', title='Communication and Patient Satisfaction in the Emergency Department',
+    dict(slug='ed-communication-2020', art='photos/covers/ed-communication.jpg', place='', year='2020', title='Communication and Patient Satisfaction in the Emergency Department',
          source='With Tampa General Hospital'),
-    dict(slug='ed-interpretation-2020', place='', year='2020', title='Interpretation for Spanish-Speaking Patients in the Emergency Department',
+    dict(slug='ed-interpretation-2020', art='photos/covers/ed-interpretation.jpg', place='', year='2020', title='Interpretation for Spanish-Speaking Patients',
          source='With Tampa General Hospital'),
 ]
 # Dec 18 2026: F&B market strategy reports. Titles from each report's cover with the client's name left off.
 FNB_REPORTS = [
     # Alex, Dec 18 2026: all F&B samples are de-identified. No places, clients or hotels.
-    dict(slug='rooftop-strategy', place='De-identified sample', title='Rooftop F&B Strategy Report', source='For a hotel in development'),
-    dict(slug='hotel-strategy', place='De-identified sample', title='Hotel F&B Strategy Report', source='For hotel ownership'),
-    dict(slug='sample-review', place='De-identified sample', title='Three-Outlet Hotel Operating Review', source='For a downtown hotel'),
+    # Dec 22 2026: covers from Alex's Canva versions of the nine sample reports (first page). Scenarios and Beacon use the saved web covers,
+    # because their Canva first pages show an empty photo panel. Full PDFs go up later (LINKS_LIVE off), and never into this public repo.
+    dict(slug='rooftop-strategy', art='photos/covers/rooftop.jpg', place='De-identified sample', title='Rooftop F&B Strategy Report', source='For a hotel in development'),
+    dict(slug='rooftop-scenarios', art='photos/covers/scenarios.jpg', place='De-identified sample', title='Two Positioning Scenarios for a Rooftop Restaurant', source='For a hotel rooftop'),
+    dict(slug='beacon-strategy', art='photos/covers/three-outlet.jpg', place='De-identified sample', title='The Beacon Hotel F&B Strategy Report', source='For a three-outlet hotel'),
 ]
 # Dec 18 2026: peer-reviewed publications copied from Alex's academic CV (Webb_CV_Academic_Full, April 2026), with plain doi.org links.
 # fields: which page lists the paper (hc = Healthcare, env = Environment). Alex to check the split.
