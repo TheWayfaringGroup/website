@@ -249,7 +249,7 @@ def page(p):
     <div class="close-text">
       <h2 id="close">Bring us a question.</h2>
       <p class="others"><span>Also:</span> {others}</p>
-      <a class="btn" href="mailto:{MAIL}?subject={subj}">Ask about {e(p["tag"].lower())}</a>
+      <a class="btn" href="mailto:{MAIL}?subject={subj}">Tell us about your project</a>
     </div>
 {panel(p["scene"])}
   </section>

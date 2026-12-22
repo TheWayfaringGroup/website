@@ -444,12 +444,12 @@ FIELDS = [
          cards=['Program evaluation', 'Implementation planning'], reports=HC_REPORTS,
          # Alex, Dec 18 2026: no places, no shelf line, no publications list on Healthcare.
          pubs=[], places=[], shelf_lede='', case_from=H,
-         hero=HC_PH_HERO, subject='Healthcare', ask='Ask about healthcare'),
+         hero=HC_PH_HERO, subject='Healthcare', ask='Tell us about your project'),
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
          cards=['Listening', 'Co-design workshops', 'Implementation strategy'], cards_heading='From Listening to Implementation', reports=REPORTS,
          # Alex, Dec 18 2026: publications stay off the field pages; the reports carry the work.
          pubs=[], places=[], shelf_lede='', case_from=C,
-         hero=HC_HERO, subject='Environment', ask='Ask about environmental projects'),
+         hero=HC_HERO, subject='Environment', ask='Tell us about your project'),
 ]
 
 steps = ''.join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>\n' for h, t in H['steps'])
