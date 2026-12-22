@@ -146,9 +146,10 @@ HC = dict(
 # Health and Environment (Dec 18 2026): Alex's own aerial photograph of the Belize coast, in place of the stock frame.
 # Only work and places, no patients and no identifiable person who has not agreed.
 HC_HERO = [('photos/he-hero-belize-aerial.jpg', 'Coastal wetland and a town in Belize, seen from the air')]
-# Placeholder until a US emergency department or public health photo is found (Dec 18 2026).
-HC_PH_HERO = [('photos/home-food-rx-hands.jpg', 'Hands holding fresh tomatoes')]
-FNB_HERO = [('video/fnb-hero.jpg', 'The Boise Post rooftop over downtown Boise')]
+# Dec 22 2026: Alex picked these two free Unsplash photos so the field pages no longer repeat home page photos.
+# Healthcare: Joel Muniz, Los Angeles (unsplash.com/photos/3k3l2brxmwQ). F&B: Lens Fables (unsplash.com/photos/c2MwVAFeBcQ).
+HC_PH_HERO = [('photos/hc-hero-food-distribution.jpg', 'Volunteers pass canned food and bananas along a table at a food distribution in Los Angeles')]
+FNB_HERO = [('photos/fnb-hero-bartender.jpg', 'A bartender works behind a bar with beer taps and two poured beers')]
 
 def still_hero(html, stills):
     """Swap the page's opening (title block, then video) for a full photo with the title set over it, then the lede."""
