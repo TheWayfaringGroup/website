@@ -748,7 +748,7 @@ SHON = """
       <p class="label">Creative director</p>
       <h2 id="shon"><a href="https://www.chefshon.com/" target="_blank" rel="noopener">Chef Shon Foster</a></h2>
       <p>The Utah Restaurant Association named Shon its 2023 Chef of the Year and gave him its Golden Spoon, the Restaurateur of the Year award, in 2026. He owns and operates three restaurants in Southern Utah and leads menu development, kitchen flow, and service standards on our projects.</p>
-      <p>He serves on the board of the Red Acre Center for Food and Agriculture in Cedar City. He is also the chef for Gather farm dinners and Outstanding in the Field events at farms across Utah, where he works with the farmers to cook their food.</p>
+      <p>He serves on the board of the Red Acre Center for Food and Agriculture in Cedar City. He is also the chef for Gather farm dinners and Outstanding in the Field events across Utah, where he plans a one-time menu with each farmer.</p>
       <p class="shon-links"><a href="https://www.instagram.com/chefshon/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/pub/shon-foster/1b/464/27a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.chefshon.com/" target="_blank" rel="noopener">chefshon.com</a></p>
     </div>
   </section>"""
