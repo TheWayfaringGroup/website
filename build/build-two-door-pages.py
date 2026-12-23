@@ -660,7 +660,7 @@ sample_main = f'''<main>
   <section class="p-close" aria-labelledby="close">
     <div class="close-text">
       <h2 id="close">Want one for your property?</h2>
-      <a class="btn" href="mailto:{MAIL}?subject=Food%20and%20beverage">Ask about food and beverage</a>
+      <a class="btn" href="mailto:{MAIL}?subject=Food%20and%20beverage">Tell us about your project</a>
     </div>
   </section>
 </main>'''
@@ -713,7 +713,7 @@ for r in REPORTS:
     rmain = rmain.replace(f'aria-label="Sample report, {len(pages)} pages"', f'aria-label="{e(r["title"])}, {len(rp)} pages"')
     rmain = rmain.replace('<span class="book-count" aria-live="polite"></span>', '<span class="book-count" aria-live="polite"></span>' + pdf)
     rmain = rmain.replace('<h2 id="close">Want one for your property?</h2>', '<h2 id="close">How can we help?</h2>')
-    rmain = rmain.replace('?subject=Food%20and%20beverage">Ask about food and beverage', '?subject=Environment">Ask about environment')
+    rmain = rmain.replace('?subject=Food%20and%20beverage">Tell us about your project', '?subject=Environment">Tell us about your project')
     rout = re.sub(r'<main>.*</main>', lambda m: rmain, shell, flags=re.S)
     rout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-environment'), rout, flags=re.S)
     rout = re.sub(r'<title>.*?</title>', f'<title>{e(r["title"])} | The Wayfaring Group</title>', rout)
