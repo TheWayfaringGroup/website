@@ -749,7 +749,7 @@ SHON = """
       <p class="label">Creative director</p>
       <h2 id="shon"><a href="https://www.chefshon.com/" target="_blank" rel="noopener">Chef Shon Foster</a></h2>
       <p>A good restaurant makes its choices on purpose: leather chairs or velvet, a wood fire or a flat top. At The Wayfaring Group, our creative director, Chef Shon Foster, makes those calls.</p>
-      <p>Shon grew up in Kanab, Utah. He was the executive chef at Amangiri, the Aman luxury resort in the canyons near the Arizona border, before he came home to open Sego. The Utah Restaurant Association named him Chef of the Year in 2023 and Restaurateur of the Year in 2026. He starts each menu with what local farmers grow, then builds the kitchen and team to cook it every night.</p>
+      <p>Shon grew up in Kanab, Utah. He was the executive chef at Amangiri, the Aman resort in southern Utah, when Travel &amp; Leisure named it one of America's Best Hotels for Foodies. Then he came home to open Sego. The Utah Restaurant Association named him Chef of the Year in 2023 and Restaurateur of the Year in 2026. He starts each menu with what local farmers grow, then builds the kitchen and team to cook it every night.</p>
       <p>He serves on the board of the Red Acre Center for Food and Agriculture in Cedar City, and is the chef for Gather farm dinners and Outstanding in the Field events across Utah.</p>
       <p class="shon-links"><a href="https://www.instagram.com/chefshon/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/pub/shon-foster/1b/464/27a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.chefshon.com/" target="_blank" rel="noopener">chefshon.com</a></p>
     </div>
