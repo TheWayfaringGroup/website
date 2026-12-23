@@ -97,7 +97,7 @@ VENUES = {
     'Anthera': ('https://www.anthera.co/', 'Cliffrose Springdale, Curio Collection by Hilton', 'New concept, 2025', []),
     'Añu': ('https://www.exploretock.com/au-restaurant-springdale/', 'Hotel De Novo, Tapestry Collection by Hilton', 'Opened 2025', []),
     'Sego': ('https://www.segokanab.com/', 'Canyons Boutique Hotel', 'Opened 2015',
-             ['Best New Concept, Fine Dining, Utah Restaurant Association, 2018', 'Featured on Taste Utah, 2018']),
+             ['Best New Concept, Fine Dining, Utah Restaurant Association, 2018']),
     'Wood.Ash.Rye': ('https://www.marriott.com/en-us/hotels/sguak-the-advenire-autograph-collection/dining/', 'The Advenire, Autograph Collection', 'Opened 2020',
                      ['Concept of the Year, Utah Restaurant Association, 2021', 'Best of State, American Artisan, 2023 and 2026']),
 }
@@ -748,7 +748,7 @@ SHON = """
       <p class="label">Creative director</p>
       <h2 id="shon"><a href="https://www.chefshon.com/" target="_blank" rel="noopener">Chef Shon Foster</a></h2>
       <p>The Utah Restaurant Association named Shon its 2023 Chef of the Year and gave him its Golden Spoon, the Restaurateur of the Year award, in 2026. He owns and operates three restaurants in Southern Utah and leads menu development, kitchen flow, and service standards on our projects.</p>
-      <p>He serves on the board of the Red Acre Center for Food and Agriculture in Cedar City, and has cooked its Gather farm dinners and an Outstanding in the Field dinner at Red Acre Farm.</p>
+      <p>He serves on the board of the Red Acre Center for Food and Agriculture in Cedar City. He is also the chef for Gather farm dinners and Outstanding in the Field events at farms across Utah, where he works with the farmers to cook their food.</p>
       <p class="shon-links"><a href="https://www.instagram.com/chefshon/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/pub/shon-foster/1b/464/27a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.chefshon.com/" target="_blank" rel="noopener">chefshon.com</a></p>
     </div>
   </section>"""
