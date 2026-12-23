@@ -275,7 +275,7 @@ FNB_REPORTS = [
     # because their Canva first pages show an empty photo panel. Full PDFs go up later (LINKS_LIVE off), and never into this public repo.
     dict(slug='rooftop-strategy', art='photos/covers/rooftop.jpg', place='De-identified sample', title='Rooftop F&B Strategy Report', source='For a hotel in development'),
     dict(slug='rooftop-scenarios', art='photos/covers/scenarios.jpg', place='De-identified sample', title='Two Positioning Scenarios for a Rooftop Restaurant', source='For a hotel rooftop'),
-    dict(slug='beacon-strategy', art='photos/covers/three-outlet.jpg', link='two-sample-report.html', place='De-identified sample', title='The Beacon Hotel F&B Strategy Report', source='For a three-outlet hotel'),
+    dict(slug='beacon-strategy', art='photos/covers/three-outlet-dec23.jpg', link='two-sample-report.html', place='De-identified sample', title='The Beacon Hotel F&B Strategy Report', source='For a three-outlet hotel'),
 ]
 # Dec 18 2026: peer-reviewed publications copied from Alex's academic CV (Webb_CV_Academic_Full, April 2026), with plain doi.org links.
 # fields: which page lists the paper (hc = Healthcare, env = Environment). Alex to check the split.
