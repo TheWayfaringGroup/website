@@ -635,7 +635,7 @@ shell = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-sample-report
 # (pdftoppm -scale-to 1400 -jpeg). The flip uses StPageFlip (page-flip 2.0.7) from jsDelivr; without it the pages
 # simply stack and scroll.
 import glob
-pages = sorted(glob.glob('sample-report/p-*.jpg'))
+pages = sorted(glob.glob('sample-report/q-*.jpg'))
 imgs = ''.join(f'      <div class="pg"><img src="{p}" alt="Sample report, page {i}" width="1400" height="788"{' loading="lazy" decoding="async"' if i > 2 else ''}></div>\n'
                for i, p in enumerate(pages, 1))
 sample_main = f'''<main>
