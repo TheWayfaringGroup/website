@@ -543,12 +543,12 @@ open('two-food-and-beverage.html', 'w').write(fb)
 ABOUT = dict(
     title='See your project the way the people who use it do',
     tagline='People-centered research for a people-centered world',
-    lede='The people who use your project already know a great deal about what works. We spend time with them, set what they tell us beside the numbers, and work out the next step with you.',
-    turn_h='At the end of the day, a person',
+    # Dec 24 2026: philosophy section, a draft Alex has not approved yet. Edit the words here.
+    turn_h='Finding the way on foot',
     turn=[
-        'Data and technology make that scale possible, and we use both. They can show what happened across a system, often in a great deal of detail.',
-        'What they rarely show is how it felt to the one person on the other end: the patient working out a health system, the business owner weighing an economic incentive, the guest deciding whether a dinner was worth coming back for. That experience decides whether the system, the incentive, or the restaurant works.',
-        'So we start there. Interviews, fieldwork, and working sessions sit beside the numbers in every project.',
+        'People make sense of the world as they move through it. They learn which table is out of the wind, which nurse will explain the chart twice, and which road floods first. Most of them would be surprised to hear it called knowledge.',
+        'Anthropologists have a habit of going to find out. We sit in the dining room, walk the shoreline, and wait in the waiting room. We ask people what they are doing and why. Then we watch, because what people do is often more interesting than what they say.',
+        'We named the firm for that habit. Wayfarers travel on foot and find their way by paying attention to where they are. Our clients know where they want to go. We walk the ground with them and help them find the way there.',
     ],
 )
 paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
@@ -576,7 +576,7 @@ about_page = f"""<!doctype html>
 <link rel="stylesheet" href="twg.css?v=16">
 <style>
   .p-intro h1{{max-width:20ch;text-wrap:balance;}}
-  .p-intro .tagline{{margin:clamp(.75rem,1.5vw,1.1rem) 0 0;font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2;text-wrap:balance;}}
+  .p-intro .tagline{{margin:clamp(1.25rem,2.5vw,2rem) 0 clamp(.5rem,1.5vw,1.25rem);font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2;text-wrap:balance;}}
   .nw{{white-space:nowrap;}}
   .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
   .doors a{{display:block;border-top:1.5px solid var(--ink);padding-top:1rem;text-decoration:none;color:inherit;}}
@@ -584,10 +584,12 @@ about_page = f"""<!doctype html>
   .doors a:hover h3,.doors a:focus-visible h3{{background-size:100% 2px;}}
   .doors p{{margin-top:.5rem;font-size:1rem;line-height:1.55;max-width:44ch;}}
   @media (max-width:900px){{ .doors{{grid-template-columns:1fr;}} }}
-  .qs{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;max-width:52rem;}}
+  .qs{{list-style:none;margin:0;padding:0;max-width:40rem;}}
   .qs li{{border-top:1px solid var(--clay);}}
+  .qs li:first-child{{border-top:0;}}
+  .qs li:first-child a{{padding-top:0;}}
   .qs li:last-child{{border-bottom:1px solid var(--clay);}}
-  .qs a{{display:block;padding:clamp(1rem,2vw,1.5rem) 0;font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.2;color:inherit;text-decoration:none;text-wrap:balance;}}
+  .qs a{{display:block;padding:clamp(.85rem,1.5vw,1.1rem) 0;font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.3;color:inherit;text-decoration:none;text-wrap:balance;}}
   .qs a span{{background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;transition:background-size .25s ease;}}
   .qs a:hover span,.qs a:focus-visible span{{background-size:100% 2px;}}
 </style>
@@ -606,11 +608,16 @@ about_page = f"""<!doctype html>
       <p class="label">About</p>
       <h1 id="title">{e(ABOUT['title'])}</h1>
       <p class="tagline">{e(ABOUT['tagline']).replace('people-centered', '<span class="nw">people-centered</span>').replace('People-centered', '<span class="nw">People-centered</span>')}</p>
-      <p class="lede">{e(ABOUT['lede'])}</p>
     </div>
   </section>
 
-  <section class="p-sec" aria-labelledby="ask">
+  <section class="p-sec split" aria-labelledby="turn">
+    <h2 id="turn">{e(ABOUT['turn_h'])}</h2>
+    <div class="prose">
+{paras}    </div>
+  </section>
+
+  <section class="p-sec split" aria-labelledby="ask">
     <h2 id="ask">Good projects start with a good question</h2>
     <ul class="qs">
 {qs}    </ul>
