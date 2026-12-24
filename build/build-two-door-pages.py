@@ -51,7 +51,7 @@ def retarget(html, slug, other_slug, other_name):
 # Chef Shon Foster. Tools: interviews, surveys, visits, the financial model, the report.
 bpp.SCENES['table'] = '<div class="tbl-top"></div><div class="tbl-leg"></div><div class="ball b2"><div class="ball-i"></div></div>'
 fnb = dict(BY['hospitality'], slug='two-food-and-beverage', tag='Food and Beverage', subject='Food and beverage', scene='table',
-    desc='Underwriting, branding, and F&B asset management for hotel restaurants.',
+    desc='Hotel restaurants serve two crowds, guests and locals. We set the table for both, from market strategy and underwriting through opening and F&B asset management.',
     services_h='From Concept to F&B Asset Management',
     lede='Hotel restaurants serve two crowds, guests and locals. We design each outlet for both, from underwriting and concept through opening and asset management.',
     process=[
@@ -97,9 +97,9 @@ VENUES = {
     'Anthera': ('https://www.anthera.co/', 'Cliffrose Springdale, Curio Collection by Hilton', 'New concept, 2025', []),
     'Añu': ('https://www.exploretock.com/au-restaurant-springdale/', 'Hotel De Novo, Tapestry Collection by Hilton', 'Opened 2025', []),
     'Sego': ('https://www.segokanab.com/', 'Canyons Boutique Hotel', 'Opened 2015',
-             ['Best New Concept, Fine Dining, Utah Restaurant Association, 2018']),
+             ['Best New Concept, Utah Restaurant Association, 2018']),
     'Wood.Ash.Rye': ('https://www.marriott.com/en-us/hotels/sguak-the-advenire-autograph-collection/dining/', 'The Advenire, Autograph Collection', 'Opened 2020',
-                     ['Concept of the Year, Utah Restaurant Association, 2021', 'Best of State, American Artisan, 2023 and 2026']),
+                     ['Concept of the Year, Utah Restaurant Association, 2021']),
 }
 for name, (url, hotel, year, awards) in VENUES.items():
     pat = re.compile(r'(<h3 class="mark">)(<img [^>]*alt="' + re.escape(e(name)) + r'"[^>]*>)(</h3><p class="label">[^<]*</p>)')
@@ -739,25 +739,78 @@ fb, n = re.subn(r'  <section class="sample".*?</section>\n', '''  <section class
   </section>
 ''', fb, flags=re.S)
 assert n == 1
-# Dec 23 2026, 2:20 PM: Shon bio rewritten from Alex's draft (preview only until Alex's yes).
-# Dec 23 2026: Sego award, Shon's board line and links, on Alex's ask (Sego's and Shon's own sites list these links).
-# Alex, Dec 18 2026: give Chef Shon more prominence, with his photo, under the F&B intro (replaces the one-line credit).
-SHON = """
-  <section class="shon" aria-labelledby="shon">
-    <div class="shon-img"><img src="photos/shon-dunes.jpg" alt="Chef Shon Foster in his apron on the red sand dunes near Kanab, Utah" width="1500" height="844" loading="lazy"></div>
-    <div class="shon-text">
-      <p class="label">Creative director</p>
-      <h2 id="shon"><a href="https://www.chefshon.com/" target="_blank" rel="noopener">Chef Shon Foster</a></h2>
-      <p>A good restaurant makes its choices on purpose: leather chairs or velvet, a wood fire or a flat top. At The Wayfaring Group, our creative director, Chef Shon Foster, makes those calls.</p>
-      <p>Shon grew up in Kanab, Utah. He was the executive chef at Amangiri, the Aman resort in southern Utah, when Travel &amp; Leisure named it one of America's Best Hotels for Foodies. Then he came home to open Sego. The Utah Restaurant Association named him Chef of the Year in 2023 and Restaurateur of the Year in 2026. He starts each menu with what local farmers grow, then builds the kitchen and team to cook it every night.</p>
-      <p>He serves on the board of the Red Acre Center for Food and Agriculture in Cedar City, and is the chef for Gather farm dinners and Outstanding in the Field events across Utah.</p>
-      <p class="shon-links"><a href="https://www.instagram.com/chefshon/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/pub/shon-foster/1b/464/27a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.chefshon.com/" target="_blank" rel="noopener">chefshon.com</a></p>
-    </div>
-  </section>"""
+# Dec 23 2026, evening: Alex's edit notes. The page is organized around three numbered steps. Copy is Alex's, pasted exactly.
 fb, n = re.subn(r'\s*<p class="lead-by">.*?</p>', '', fb, count=1, flags=re.S)
 assert n == 1
-fb, n = re.subn(r'(  <section class="p-intro".*?</section>)', lambda m: m.group(1) + SHON, fb, count=1, flags=re.S)
+def cut(pat):
+    global fb
+    m = re.search(pat, fb, flags=re.S); assert m, pat
+    fb = fb[:m.start()] + fb[m.end():]
+    return m.group(0)
+services_sec = cut(r'  <section class="p-sec" aria-labelledby="services">.*?</section>\n')
+market_sec = cut(r'  <section class="p-sec" aria-labelledby="market">.*?</section>\n')
+shelf_sec = cut(r'  <section class="p-sec shelf-sec" aria-labelledby="strategy">.*?</section>\n')
+# moved blocks: outer section becomes a div inside its step, heading demoted to H3
+market_blk = (market_sec.replace('<section class="p-sec" aria-labelledby="market">', '<div class="step-sub" aria-labelledby="market">')
+              .replace('</section>', '</div>').replace('<h2 id="market">Open and operating</h2>', '<h3 id="market">Open and operating</h3>')
+              .replace('<h3 class="mark">', '<h4 class="mark">').replace('</a></h3>', '</a></h4>'))
+shelf_blk = (shelf_sec.replace('<section class="p-sec shelf-sec" aria-labelledby="strategy">', '<div class="step-sub shelf-sec" aria-labelledby="strategy">')
+             .replace('</section>', '</div>').replace('<h2 id="strategy">Market Strategy Reports</h2>', '<h3 id="strategy">Market Strategy Reports</h3>'))
+assert '<h3 id="market">' in market_blk and '<h3 id="strategy">' in shelf_blk
+INTRO = """  <section class="p-intro" aria-label="Introduction">
+    <div class="text">
+      <p class="lede">Hotel restaurants serve two crowds, guests and locals. We set the table for both.</p>
+      <p class="lede">Creating a new restaurant is a balancing act. You are joining a community and need to fit in, while also bringing a new point of view. Get both right and the locals and the hotel guests end up at the same place. That's our goal. We work through it in three steps.</p>
+    </div>
+    <ul class="fields three step-row">
+      <li><p class="label">Step 1</p><p class="step-go"><a href="#market-strategy">Market strategy and underwriting</a></p></li>
+      <li><p class="label">Step 2</p><p class="step-go"><a href="#concept">Concept and opening</a></p></li>
+      <li><p class="label">Step 3</p><p class="step-go"><a href="#asset-management">F&amp;B asset management</a></p></li>
+    </ul>
+  </section>
+"""
+STEPS = """  <div id="services">
+  <section class="p-sec step" id="market-strategy" aria-labelledby="market-strategy-h">
+    <p class="label">Step 1</p>
+    <h2 id="market-strategy-h">Market strategy and underwriting</h2>
+    <div class="step-copy">
+      <p>Restaurants are cultural places of belonging and identity. Fine dining in a Midwest suburb is a different dinner from fine dining in SoHo.</p>
+      <p>So we go and eat. We spend time in the restaurants your guests will choose between, with the people who run them and the people who fill them.</p>
+      <p>You get a market strategy and a pro forma built on what we find. It takes about two months.</p>
+    </div>
+""" + shelf_blk + """  </section>
+
+  <section class="p-sec step" id="concept" aria-labelledby="concept-h">
+    <p class="label">Step 2</p>
+    <h2 id="concept-h">Concept and opening</h2>
+    <div class="step-copy">
+      <p>Restaurants worth mentioning have a point of view. It shows in the brand, the space, the recipes and service ware, and the training. We build them in that order, tip to tail, and check each decision against the pro forma as we go.</p>
+    </div>
+    <div class="shon">
+      <div class="shon-img"><img src="photos/shon-dunes.jpg" alt="Chef Shon Foster in his apron on the red sand dunes near Kanab, Utah" width="1500" height="844" loading="lazy"></div>
+      <div class="shon-text">
+        <p class="label">Creative director</p>
+        <h3 id="shon"><a href="https://www.chefshon.com/" target="_blank" rel="noopener">Chef Shon Foster</a></h3>
+        <p>Award-winning chef Shon Foster,<a class="fn-ref" href="#shon-note" aria-describedby="shon-note">*</a> our creative director, provides that point of view. Shon owns and operates three restaurants in southern Utah and has made these decisions many times, with his own money. The result is a brand that resonates with the community and is manageable for your staff.</p>
+        <p class="shon-links"><a href="https://www.instagram.com/chefshon/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/pub/shon-foster/1b/464/27a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.chefshon.com/" target="_blank" rel="noopener">chefshon.com</a></p>
+      </div>
+    </div>
+    <p class="step-note" id="shon-note">*Golden Spoon Award (Restaurateur of the Year), Utah Restaurant Association, 2026. Chef of the Year, 2023. Executive chef at Amangiri when Travel &amp; Leisure named it one of America's Best Hotels for Foodies.</p>
+  </section>
+
+  <section class="p-sec step" id="asset-management" aria-labelledby="asset-management-h">
+    <p class="label">Step 3</p>
+    <h2 id="asset-management-h">F&amp;B asset management</h2>
+    <div class="step-copy">
+      <p>A restaurant keeps changing after it opens. Staff turn over, costs move and a new place opens down the street.</p>
+      <p>We stay on. As your F&amp;B asset manager we work alongside your operator, review performance against the pro forma and steward the brand as things change. That is how the asset continues to develop and appreciate.</p>
+    </div>
+""" + market_blk + """  </section>
+  </div>
+"""
+fb, n = re.subn(r'  <section class="p-intro".*?</section>\n', lambda m: INTRO + STEPS, fb, count=1, flags=re.S)
 assert n == 1
+assert 'makes those calls' not in fb and 'From Concept to F&amp;B Asset Management' not in fb
 open('two-food-and-beverage.html', 'w').write(fb)
 print('wrote two-sample-report.html with', len(pages), 'pages')
 
