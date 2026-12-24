@@ -99,7 +99,7 @@ VENUES = {
     'Sego': ('https://www.segokanab.com/', 'Canyons Boutique Hotel', 'Opened 2015',
              ['Best New Concept, Utah Restaurant Association, 2018']),
     'Wood.Ash.Rye': ('https://www.marriott.com/en-us/hotels/sguak-the-advenire-autograph-collection/dining/', 'The Advenire, Autograph Collection', 'Opened 2020',
-                     ['Concept of the Year, Utah Restaurant Association, 2021']),
+                     ['Concept of the Year, Utah Restaurant Association, 2021', 'Best of State, American Artisan, 2023 and 2026']),
 }
 for name, (url, hotel, year, awards) in VENUES.items():
     pat = re.compile(r'(<h3 class="mark">)(<img [^>]*alt="' + re.escape(e(name)) + r'"[^>]*>)(</h3><p class="label">[^<]*</p>)')
@@ -751,6 +751,11 @@ services_sec = cut(r'  <section class="p-sec" aria-labelledby="services">.*?</se
 market_sec = cut(r'  <section class="p-sec" aria-labelledby="market">.*?</section>\n')
 shelf_sec = cut(r'  <section class="p-sec shelf-sec" aria-labelledby="strategy">.*?</section>\n')
 # moved blocks: outer section becomes a div inside its step, heading demoted to H3
+market_sec = market_sec.replace('<p class="sec-lede">Concepts we have opened with Chef Shon Foster.</p>', '<p class="sec-lede">Chef Shon Foster\'s concepts currently in market.</p>')
+assert 'currently in market' in market_sec
+# Alex, Dec 23 evening: the shelf's intro line read oddly, and Step 1's copy already says what the reports hold, so it is dropped.
+shelf_sec, n = re.subn(r'\s*<p>Our strategy reports cover the market.*?</p>', '', shelf_sec, flags=re.S)
+assert n == 1
 market_blk = (market_sec.replace('<section class="p-sec" aria-labelledby="market">', '<div class="step-sub" aria-labelledby="market">')
               .replace('</section>', '</div>').replace('<h2 id="market">Open and operating</h2>', '<h3 id="market">Open and operating</h3>')
               .replace('<h3 class="mark">', '<h4 class="mark">').replace('</a></h3>', '</a></h4>'))
