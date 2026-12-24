@@ -16,7 +16,7 @@ PAGES = {                      # source file -> live file
     'two-food-and-beverage.html': 'food-and-beverage.html',
     'two-healthcare.html': 'healthcare.html',
     'two-environment.html': 'environment.html',
-    'two-publications.html': 'publications.html',
+    # Dec 24 2026, Alex: publications page and its links removed (page source still built in build-two-door-pages.py, not packaged).
     'two-about.html': 'about.html',
     'two-sample-report.html': 'sample-report.html',
 }
@@ -60,7 +60,6 @@ FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-about.html">About us</a></p>
-      <p><a href="two-publications.html">All publications</a></p>
     </div>
   </nav>"""
 ICONS = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']   # from TWG_Mark.svg (Dec 2026)
