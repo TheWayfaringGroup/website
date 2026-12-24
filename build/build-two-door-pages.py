@@ -542,7 +542,7 @@ open('two-food-and-beverage.html', 'w').write(fb)
 # 3. About: why the firm starts with people, then the two doors.
 ABOUT = dict(
     title='People-centered research for a people-centered world',
-    lede='Decisions now get made at scale. A health system serves millions of patients, an incentive program reaches a whole region, and a hotel brand can open the same restaurant in a dozen cities. We talk with the people those decisions affect.',
+    lede='Decisions now get made at scale. Health systems serve millions of patients, incentive programs reach whole regions, and hotel brands can open the same restaurant in a dozen cities. We talk with the people those decisions affect.',
     turn_h='At the end of the day, a person',
     turn=[
         'Data and technology make that scale possible, and we use both. They can show what happened across a system, often in a great deal of detail.',
