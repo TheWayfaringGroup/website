@@ -577,6 +577,7 @@ about_page = f"""<!doctype html>
 <link rel="stylesheet" href="twg.css?v=16">
 <style>
   .p-intro h1{{max-width:20ch;text-wrap:balance;}}
+  .p-intro .lede{{max-width:none;text-wrap:balance;}}
   .nw{{white-space:nowrap;}}
   .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
   .doors a{{display:block;border-top:1.5px solid var(--ink);padding-top:1rem;text-decoration:none;color:inherit;}}
