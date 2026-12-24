@@ -352,7 +352,7 @@ def pub_items(pubs):
 
 def shelf_section(items, label=None, heading=None, lede=None, sid='shelf'):
     """The report shelf: a head (label, heading, one line) over the drawn covers."""
-    label = label or ("Recent work" if LINKS_LIVE else "Selected work")
+    label = label or ("Recent work" if LINKS_LIVE else "Selected case studies")
     heading = heading or ("Reports you can open" if LINKS_LIVE else "Reports")
     lede = lede if lede is not None else ("We publish what clients and funders allow. Each cover opens the full report, page by page." if LINKS_LIVE else
                     "Reports we wrote or co-wrote with research teams and community partners. We publish what clients and funders allow.")
@@ -743,7 +743,7 @@ for r in REPORTS:
 
 # Food and Beverage: the sample band invites owners in and links to the book.
 fb = open('two-food-and-beverage.html').read()
-fnb_shelf = shelf_section(''.join(cover_item(i, r) for i, r in enumerate(FNB_REPORTS)), label='Selected work', heading='Market Strategy Reports',
+fnb_shelf = shelf_section(''.join(cover_item(i, r) for i, r in enumerate(FNB_REPORTS)), label='Selected case studies', heading='Market Strategy Reports',
                           lede='Our strategy reports cover the market, the competing restaurants, and the numbers owners need to decide.', sid='strategy')
 # Alex, Dec 18 2026: Open and operating comes first, then the strategy reports.
 fb, n = re.subn(r'(  <section class="sample")', lambda m: fnb_shelf + m.group(1), fb)
