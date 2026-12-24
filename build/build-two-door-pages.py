@@ -542,7 +542,7 @@ open('two-food-and-beverage.html', 'w').write(fb)
 # 3. About: why the firm starts with people, then the two doors.
 ABOUT = dict(
     title='People-centered research for a people-centered world',
-    lede='Decisions now get made at scale. A health system serves millions of patients, an incentive program reaches a whole region, and a hotel brand can open the same restaurant in a dozen cities. Each of those decisions still reaches one person at a time.',
+    lede='Decisions now get made at scale. A health system serves millions of patients, an incentive program reaches a whole region, and a hotel brand can open the same restaurant in a dozen cities. We talk with the people those decisions affect.',
     turn_h='At the end of the day, a person',
     turn=[
         'Data and technology make that scale possible, and we use both. They can show what happened across a system, often in a great deal of detail.',
@@ -567,7 +567,8 @@ about_page = f"""<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Jost:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="twg.css?v=16">
 <style>
-  .p-intro h1{{max-width:20ch;}}
+  .p-intro h1{{max-width:20ch;text-wrap:balance;}}
+  .nw{{white-space:nowrap;}}
   .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
   .doors a{{display:block;border-top:1.5px solid var(--ink);padding-top:1rem;text-decoration:none;color:inherit;}}
   .doors h3{{display:inline;font-size:clamp(1.3rem,1.7vw,1.55rem);line-height:1.15;background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;transition:background-size .25s ease;}}
@@ -588,7 +589,7 @@ about_page = f"""<!doctype html>
   <section class="p-intro" aria-labelledby="title">
     <div class="text">
       <p class="label">About</p>
-      <h1 id="title">{e(ABOUT['title'])}</h1>
+      <h1 id="title">{e(ABOUT['title']).replace('people-centered', '<span class="nw">people-centered</span>').replace('People-centered', '<span class="nw">People-centered</span>')}</h1>
       <p class="lede">{e(ABOUT['lede'])}</p>
     </div>
   </section>
