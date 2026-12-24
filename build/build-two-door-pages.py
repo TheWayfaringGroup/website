@@ -542,7 +542,8 @@ open('two-food-and-beverage.html', 'w').write(fb)
 # 3. About: why the firm starts with people, then the two doors.
 ABOUT = dict(
     title='See your project the way the people who use it do',
-    tagline='People-centered research for a people-centered world',
+    # Dec 24 2026, Alex: drop the tagline for now (he likes it; kept here). Set show_tagline=True to bring it back.
+    tagline='People-centered research for a people-centered world', show_tagline=False,
     # Dec 24 2026: philosophy section, a draft Alex has not approved yet. Edit the words here.
     turn_h='Finding the way',
     turn=[
@@ -562,13 +563,15 @@ doors = ''.join(f'      <li><a href="{s}.html"><h3>{t}</h3><p>{d}</p></a></li>\n
     # Dec 24 2026, Alex ("topics are off"): Healthcare and Environment lines now match those pages and the home page.
     e(fnb['desc']), e('We help clinic staff and funders better understand program impacts and the communities they serve.'),
     e('We bring residents, agencies, engineers, and funders together early, while the design and the financing can still change.')]))
+tagline_html = (f'      <p class="tagline">' + e(ABOUT['tagline']).replace('people-centered', '<span class="nw">people-centered</span>').replace('People-centered', '<span class="nw">People-centered</span>') + '</p>\n') if ABOUT.get('show_tagline') else ''
+about_desc = f"{ABOUT['title']}. {ABOUT['tagline']}." if ABOUT.get('show_tagline') else f"{ABOUT['title']}. Research and strategy from The Wayfaring Group."
 about_page = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | The Wayfaring Group</title>
-<meta name="description" content="{e(ABOUT['title'])}. {e(ABOUT['tagline'])}.">
+<meta name="description" content="{e(about_desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Jost:wght@500&display=swap" rel="stylesheet">
@@ -610,8 +613,7 @@ about_page = f"""<!doctype html>
     <div class="text">
       <p class="label">About</p>
       <h1 id="title">{e(ABOUT['title'])}</h1>
-      <p class="tagline">{e(ABOUT['tagline']).replace('people-centered', '<span class="nw">people-centered</span>').replace('People-centered', '<span class="nw">People-centered</span>')}</p>
-    </div>
+{tagline_html}    </div>
   </section>
 
   <section class="p-sec split phil" aria-labelledby="turn">
@@ -814,7 +816,8 @@ STEPS = """  <div id="services">
     <p class="label">Step 1</p>
     <h2 id="market-strategy-h">Market strategy and underwriting</h2>
     <div class="step-copy">
-      <p>Fine dining in a Midwest suburb is a different dinner from fine dining in SoHo. So we go and eat. We spend time in the restaurants your guests will choose between, with the people who run them and the people who fill them.</p>
+      <p>Restaurants are cultural places of belonging and identity. Fine dining in a Midwest suburb is a different dinner from fine dining in SoHo.</p>
+      <p>So we go and eat. We spend time in the restaurants your guests will choose between, with the people who run them and the people who fill them.</p>
       <p>You get a market strategy and a pro forma, the investment case for your hotel in its community. It takes about two months.</p>
     </div>
 """ + shelf_blk + """  </section>
