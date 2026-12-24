@@ -542,7 +542,7 @@ open('two-food-and-beverage.html', 'w').write(fb)
 # 3. About: why the firm starts with people, then the two doors.
 ABOUT = dict(
     title='People-centered research for a people-centered world',
-    lede='Decisions now get made at scale. Health systems serve millions of patients, incentive programs reach whole regions, and hotel brands can open the same restaurant in a dozen cities. We talk with the people those decisions affect.',
+    lede='See your project the way the people who use it do.',
     turn_h='At the end of the day, a person',
     turn=[
         'Data and technology make that scale possible, and we use both. They can show what happened across a system, often in a great deal of detail.',
@@ -551,6 +551,15 @@ ABOUT = dict(
     ],
 )
 paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
+# Dec 24 2026, Alex and the main chat: the About page asks the questions clients bring, each linked to the work behind it.
+QUESTIONS = [
+    ('How does prescribing fresh fruits and vegetables improve the health of our patients?', 'healthcare.html#shelf'),
+    ('What leads to better patient satisfaction in the ER?', 'healthcare.html#shelf'),
+    ('What makes a great restaurant great?', 'food-and-beverage.html'),
+    ('What do residents want their town to be known for?', 'report-kane-county.html'),
+    ('What makes a coastal restoration project last?', 'environment.html#shelf'),
+]
+qs = ''.join(f'      <li><a href="{h}"><span>{e(q)}</span></a></li>\n' for q, h in QUESTIONS)
 doors = ''.join(f'      <li><a href="{s}.html"><h3>{t}</h3><p>{d}</p></a></li>\n' for (s, t), d in zip(DOORS, [
     # Dec 24 2026, Alex ("topics are off"): Healthcare and Environment lines now match those pages and the home page.
     e(fnb['desc']), e('We help clinic staff and funders better understand program impacts and the communities they serve.'),
@@ -575,6 +584,12 @@ about_page = f"""<!doctype html>
   .doors a:hover h3,.doors a:focus-visible h3{{background-size:100% 2px;}}
   .doors p{{margin-top:.5rem;font-size:1rem;line-height:1.55;max-width:44ch;}}
   @media (max-width:900px){{ .doors{{grid-template-columns:1fr;}} }}
+  .qs{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;max-width:52rem;}}
+  .qs li{{border-top:1px solid var(--clay);}}
+  .qs li:last-child{{border-bottom:1px solid var(--clay);}}
+  .qs a{{display:block;padding:clamp(1rem,2vw,1.5rem) 0;font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.2;color:inherit;text-decoration:none;text-wrap:balance;}}
+  .qs a span{{background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;transition:background-size .25s ease;}}
+  .qs a:hover span,.qs a:focus-visible span{{background-size:100% 2px;}}
 </style>
 </head>
 <body>
@@ -594,16 +609,10 @@ about_page = f"""<!doctype html>
     </div>
   </section>
 
-  <section class="p-sec split" aria-labelledby="turn">
-    <h2 id="turn">{e(ABOUT['turn_h'])}</h2>
-    <div class="prose">
-{paras}    </div>
-  </section>
-
-  <section class="p-sec" aria-labelledby="where">
-    <h2 id="where">What we do</h2>
-    <ul class="doors">
-{doors}    </ul>
+  <section class="p-sec" aria-labelledby="ask">
+    <h2 id="ask">Ask good questions</h2>
+    <ul class="qs">
+{qs}    </ul>
   </section>
 
   <section class="p-close" aria-labelledby="close">

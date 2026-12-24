@@ -31,6 +31,12 @@
   .doors a:hover h3,.doors a:focus-visible h3{background-size:100% 2px;}
   .doors p{margin-top:.5rem;font-size:1rem;line-height:1.55;max-width:44ch;}
   @media (max-width:900px){ .doors{grid-template-columns:1fr;} }
+  .qs{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;max-width:52rem;}
+  .qs li{border-top:1px solid var(--clay);}
+  .qs li:last-child{border-bottom:1px solid var(--clay);}
+  .qs a{display:block;padding:clamp(1rem,2vw,1.5rem) 0;font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.2;color:inherit;text-decoration:none;text-wrap:balance;}
+  .qs a span{background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;transition:background-size .25s ease;}
+  .qs a:hover span,.qs a:focus-visible span{background-size:100% 2px;}
 </style>
 </head>
 <body>
@@ -60,25 +66,18 @@
     <div class="text">
       <p class="label">About</p>
       <h1 id="title"><span class="nw">People-centered</span> research for a <span class="nw">people-centered</span> world</h1>
-      <p class="lede">Decisions now get made at scale. Health systems serve millions of patients, incentive programs reach whole regions, and hotel brands can open the same restaurant in a dozen cities. We talk with the people those decisions affect.</p>
+      <p class="lede">See your project the way the people who use it do.</p>
     </div>
   </section>
 
-  <section class="p-sec split" aria-labelledby="turn">
-    <h2 id="turn">At the end of the day, a person</h2>
-    <div class="prose">
-        <p>Data and technology make that scale possible, and we use both. They can show what happened across a system, often in a great deal of detail.</p>
-        <p>What they rarely show is how it felt to the one person on the other end: the patient working out a health system, the business owner weighing an economic incentive, the guest deciding whether a dinner was worth coming back for. That experience decides whether the system, the incentive, or the restaurant works.</p>
-        <p>So we start there. Interviews, fieldwork, and working sessions sit beside the numbers in every project.</p>
-    </div>
-  </section>
-
-  <section class="p-sec" aria-labelledby="where">
-    <h2 id="where">What we do</h2>
-    <ul class="doors">
-      <li><a href="food-and-beverage.html"><h3>Food and Beverage</h3><p>Hotel restaurants serve two crowds, guests and locals. We set the table for both, from market strategy and underwriting through opening and F&amp;B asset management.</p></a></li>
-      <li><a href="healthcare.html"><h3>Healthcare</h3><p>We help clinic staff and funders better understand program impacts and the communities they serve.</p></a></li>
-      <li><a href="environment.html"><h3>Environment</h3><p>We bring residents, agencies, engineers, and funders together early, while the design and the financing can still change.</p></a></li>
+  <section class="p-sec" aria-labelledby="ask">
+    <h2 id="ask">Ask good questions</h2>
+    <ul class="qs">
+      <li><a href="healthcare.html#shelf"><span>How does prescribing fresh fruits and vegetables improve the health of our patients?</span></a></li>
+      <li><a href="healthcare.html#shelf"><span>What leads to better patient satisfaction in the ER?</span></a></li>
+      <li><a href="food-and-beverage.html"><span>What makes a great restaurant great?</span></a></li>
+      <li><a href="report-kane-county.html"><span>What do residents want their town to be known for?</span></a></li>
+      <li><a href="environment.html#shelf"><span>What makes a coastal restoration project last?</span></a></li>
     </ul>
   </section>
 
