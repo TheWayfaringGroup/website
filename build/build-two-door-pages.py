@@ -544,11 +544,11 @@ ABOUT = dict(
     title='See your project the way the people who use it do',
     tagline='People-centered research for a people-centered world',
     # Dec 24 2026: philosophy section, a draft Alex has not approved yet. Edit the words here.
-    turn_h='Finding the way on foot',
+    turn_h='Finding the way',
     turn=[
-        'People make sense of the world as they move through it. They learn which table is out of the wind, which nurse will explain the chart twice, and which road floods first. Most of them would be surprised to hear it called knowledge.',
-        'Anthropologists have a habit of going to find out. We sit in the dining room, walk the shoreline, and wait in the waiting room. We ask people what they are doing and why. Then we watch, because what people do is often more interesting than what they say.',
-        'We named the firm for that habit. Wayfarers travel on foot and find their way by paying attention to where they are. Our clients know where they want to go. We walk the ground with them and help them find the way there.',
+        'Anthropologists have long held that people come to know a place by living in it. They find their way as they go, and they learn things along the way that are hard to see on a map.',
+        'We took our name from that idea. Wayfarers have a destination in mind. They get there by paying attention to the ground under them, and they change course when they learn something new.',
+        'Plans are good guesses about how people will live with something. The people who use them find out how good. We go to those people early, while there is still time to make the plan better.',
     ],
 )
 paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
@@ -578,6 +578,10 @@ about_page = f"""<!doctype html>
   .p-intro h1{{max-width:20ch;text-wrap:balance;}}
   .p-intro .tagline{{margin:clamp(1.25rem,2.5vw,2rem) 0 clamp(.5rem,1.5vw,1.25rem);font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2;text-wrap:balance;}}
   .nw{{white-space:nowrap;}}
+  .phil{{padding-top:clamp(3rem,7vw,6rem);padding-bottom:clamp(3rem,7vw,6rem);}}
+  .phil .prose{{max-width:36em;}}
+  .phil .prose p{{font-size:clamp(1.15rem,1.55vw,1.4rem);line-height:1.6;}}
+  .phil .prose p + p{{margin-top:1.4em;}}
   .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
   .doors a{{display:block;border-top:1.5px solid var(--ink);padding-top:1rem;text-decoration:none;color:inherit;}}
   .doors h3{{display:inline;font-size:clamp(1.3rem,1.7vw,1.55rem);line-height:1.15;background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;transition:background-size .25s ease;}}
@@ -611,16 +615,10 @@ about_page = f"""<!doctype html>
     </div>
   </section>
 
-  <section class="p-sec split" aria-labelledby="turn">
+  <section class="p-sec split phil" aria-labelledby="turn">
     <h2 id="turn">{e(ABOUT['turn_h'])}</h2>
     <div class="prose">
 {paras}    </div>
-  </section>
-
-  <section class="p-sec split" aria-labelledby="ask">
-    <h2 id="ask">Good projects start with a good question</h2>
-    <ul class="qs">
-{qs}    </ul>
   </section>
 
   <section class="p-close" aria-labelledby="close">
