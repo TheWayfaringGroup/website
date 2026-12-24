@@ -55,7 +55,7 @@ PAGES = [
   ),
   dict(
     slug='healthcare', tag='Healthcare', subject='Healthcare', scene='funnel',
-    title='Showing What Works in Healthcare',
+    title='Finding What Works in Healthcare',
     desc='Program evaluation, stakeholder engagement, and health services research for health organizations.',
     lede='Funders want proof a program works, and staff want to know how to make it work better. The evidence for both comes from outcomes data and the people a program serves.',
     photo='hero-healthcare', alt='Patients waiting in a hospital waiting room, seen from behind',
