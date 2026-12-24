@@ -541,8 +541,9 @@ fb = still_hero(open('two-food-and-beverage.html').read(), FNB_HERO)
 open('two-food-and-beverage.html', 'w').write(fb)
 # 3. About: why the firm starts with people, then the two doors.
 ABOUT = dict(
-    title='People-centered research for a people-centered world',
-    lede='See your project the way the people who use it do.',
+    title='See your project the way the people who use it do',
+    tagline='People-centered research for a people-centered world',
+    lede='The people who use your project already know a great deal about what works. We spend time with them, set what they tell us beside the numbers, and work out the next step with you.',
     turn_h='At the end of the day, a person',
     turn=[
         'Data and technology make that scale possible, and we use both. They can show what happened across a system, often in a great deal of detail.',
@@ -554,10 +555,8 @@ paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
 # Dec 24 2026, Alex and the main chat: the About page asks the questions clients bring, each linked to the work behind it.
 QUESTIONS = [
     ('How does prescribing fresh fruits and vegetables improve the health of our patients?', 'healthcare.html#shelf'),
-    ('What leads to better patient satisfaction in the ER?', 'healthcare.html#shelf'),
     ('What makes a great restaurant great?', 'food-and-beverage.html'),
     ('What do residents want their town to be known for?', 'report-kane-county.html'),
-    ('What makes a coastal restoration project last?', 'environment.html#shelf'),
 ]
 qs = ''.join(f'      <li><a href="{h}"><span>{e(q)}</span></a></li>\n' for q, h in QUESTIONS)
 doors = ''.join(f'      <li><a href="{s}.html"><h3>{t}</h3><p>{d}</p></a></li>\n' for (s, t), d in zip(DOORS, [
@@ -570,14 +569,14 @@ about_page = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | The Wayfaring Group</title>
-<meta name="description" content="{e(ABOUT['title'])}.">
+<meta name="description" content="{e(ABOUT['title'])}. {e(ABOUT['tagline'])}.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Jost:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="twg.css?v=16">
 <style>
   .p-intro h1{{max-width:20ch;text-wrap:balance;}}
-  .p-intro .lede{{max-width:none;text-wrap:balance;}}
+  .p-intro .tagline{{margin:clamp(.75rem,1.5vw,1.1rem) 0 0;font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2;text-wrap:balance;}}
   .nw{{white-space:nowrap;}}
   .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
   .doors a{{display:block;border-top:1.5px solid var(--ink);padding-top:1rem;text-decoration:none;color:inherit;}}
@@ -605,13 +604,14 @@ about_page = f"""<!doctype html>
   <section class="p-intro" aria-labelledby="title">
     <div class="text">
       <p class="label">About</p>
-      <h1 id="title">{e(ABOUT['title']).replace('people-centered', '<span class="nw">people-centered</span>').replace('People-centered', '<span class="nw">People-centered</span>')}</h1>
+      <h1 id="title">{e(ABOUT['title'])}</h1>
+      <p class="tagline">{e(ABOUT['tagline']).replace('people-centered', '<span class="nw">people-centered</span>').replace('People-centered', '<span class="nw">People-centered</span>')}</p>
       <p class="lede">{e(ABOUT['lede'])}</p>
     </div>
   </section>
 
   <section class="p-sec" aria-labelledby="ask">
-    <h2 id="ask">Ask good questions</h2>
+    <h2 id="ask">Good projects start with a good question</h2>
     <ul class="qs">
 {qs}    </ul>
   </section>
