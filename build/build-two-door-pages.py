@@ -130,7 +130,7 @@ H = dict(BY['healthcare'],
 )
 C = dict(BY['community-engagement'],
     tag='Environment', title='Bringing Communities into Environmental Projects',
-    lede='Environmental projects need the support of the communities around them. We help clients find designs that meet their environmental goals and serve the people who live nearby, and we bring residents, agencies, and engineers in early, while those designs can still change.',
+    lede='Environmental projects need the support of the communities around them. We help clients find designs that meet their environmental goals and serve the people who live nearby.',
     services=[('Listening sessions and walking interviews', ''), ('Household and community surveys', ''), ('Participatory mapping', ''), ('Facilitated working sessions', ''), ('A public summary of what residents said and what changed', '')],
     case='Engineers on a coastal resilience project wanted community priorities in the design from the start. We ran participatory mapping and working sessions with residents, and translated the results into design criteria the engineers could use.',
 )
