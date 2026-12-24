@@ -252,8 +252,7 @@ def cases():
 # To turn the links on: add pages or pdf (or keep url) for each report, then set LINKS_LIVE = True.
 LINKS_LIVE = False
 REPORTS = [
-    # Alex, Dec 18 2026: St. Thomas first, then the scenarios and Kanab reports (Placencia report off the shelf).
-    dict(cover_label='', slug='st-thomas-visions', art='photos/covers/st-thomas.jpg', place='St. Thomas, USVI', year='', title='Visions of Sustainability in St. Thomas, USVI'),
+    # order set by Alex Dec 23 2026; see St. Thomas line
     dict(cover_label='', slug='belize-city-2024', art='photos/covers/belize.jpg', place='Belize City, Belize', year='2024', title='Stakeholder Preferences for Nature-Based Solutions in Belize',
          source='Strong Coasts report no. 4', url='https://doi.org/10.5038/KDCR4393'),
     # Dec 23 2026, on Alex's ask: his rewritten Kane County report replaces the 2017 entry, in full, as a flip-through with a PDF download.
@@ -262,6 +261,8 @@ REPORTS = [
          link='two-report-kane-county.html', pages='kane-county', pdf='reports/kane-county/TWG-Branding-a-Gateway-Town.pdf', portrait=True,
          lede='What residents of Kanab, Utah wanted their town to be known for. Prepared for the Kane County Commission.',
          source='Community perspectives technical report'),
+    # Alex, Dec 23 2026: Belize NbS first, then Kane County, then St. Thomas (Placencia report off the shelf).
+    dict(cover_label='', slug='st-thomas-visions', art='photos/covers/st-thomas.jpg', place='St. Thomas, USVI', year='', title='Visions of Sustainability in St. Thomas, USVI'),
 ]
 # Dec 18 2026: Healthcare covers. TWG reports drawn from Alex's published papers, with his analysis as the product.
 # Places and years come from the papers; titles are plain descriptions for Alex to edit.
