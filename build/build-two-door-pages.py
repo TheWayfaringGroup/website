@@ -256,7 +256,11 @@ REPORTS = [
     dict(cover_label='', slug='st-thomas-visions', art='photos/covers/st-thomas.jpg', place='St. Thomas, USVI', year='', title='Visions of Sustainability in St. Thomas, USVI'),
     dict(cover_label='', slug='belize-city-2024', art='photos/covers/belize.jpg', place='Belize City, Belize', year='2024', title='Stakeholder Preferences for Nature-Based Solutions in Belize',
          source='Strong Coasts report no. 4', url='https://doi.org/10.5038/KDCR4393'),
-    dict(cover_label='', slug='kane-county-2017', art='photos/covers/kane.jpg', place='Kane County, Utah', year='2017', title='Kane County Tourism Development Survey',
+    # Dec 23 2026, on Alex's ask: his rewritten Kane County report replaces the 2017 entry, in full, as a flip-through with a PDF download.
+    # The PDF is Alex's Canva export, re-saved with editing locked (printing allowed). Pages rendered with pdftoppm -scale-to-x 1100.
+    dict(cover_label='', slug='kane-county', art='photos/covers/kane-gateway.jpg', place='Kane County, Utah', year='', title='Branding a Gateway Town',
+         link='two-report-kane-county.html', pages='kane-county', pdf='reports/kane-county/TWG-Branding-a-Gateway-Town.pdf', portrait=True,
+         question='What residents of Kanab, Utah wanted their town to be known for. Prepared for the Kane County Commission.',
          source='Community perspectives technical report'),
 ]
 # Dec 18 2026: Healthcare covers. TWG reports drawn from Alex's published papers, with his analysis as the product.
@@ -690,6 +694,17 @@ book_js = '''<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/p
 })();
 </script>
 '''
+book_js_portrait = book_js.replace(
+    """  var cw = el.parentNode.clientWidth;
+  var pf = new St.PageFlip(el, {width: cw, height: Math.round(cw * 0.5625), size: 'stretch',
+    minWidth: Math.round(cw * 0.55), maxWidth: cw, minHeight: Math.round(cw * 0.3), maxHeight: Math.round(cw * 0.5625),
+    showCover: false,""",
+    """  // Letter pages: two side by side like a magazine on wide screens, one at a time on phones. The cover opens alone.
+  var cw = el.parentNode.clientWidth, pw = cw >= 720 ? Math.floor(cw / 2) : cw, ph = Math.round(pw * 792 / 612);
+  var pf = new St.PageFlip(el, {width: pw, height: ph, size: 'stretch',
+    minWidth: Math.round(pw * 0.6), maxWidth: pw, minHeight: Math.round(ph * 0.6), maxHeight: ph,
+    showCover: true,""")
+assert book_js_portrait != book_js
 out = re.sub(r'<main>.*</main>', lambda m: sample_main, shell, flags=re.S)
 out = re.sub(r'<title>.*?</title>', '<title>Sample Report | The Wayfaring Group</title>', out)
 out = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A de-identified hotel food and beverage operating review by The Wayfaring Group.">', out)
@@ -703,11 +718,12 @@ for r in REPORTS:
         continue
     rp = sorted(glob.glob(f'reports/{r["pages"]}/p-*.jpg'))
     assert rp, r['slug']
-    rimgs = ''.join(f'      <div class="pg"><img src="{q}" alt="{e(r["title"])}, page {i}" width="1400" height="788"{' loading="lazy" decoding="async"' if i > 2 else ''}></div>\n'
+    pw, ph = (1100, 1424) if r.get('portrait') else (1400, 788)
+    rimgs = ''.join(f'      <div class="pg"><img src="{q}" alt="{e(r["title"])}, page {i}" width="{pw}" height="{ph}"{' loading="lazy" decoding="async"' if i > 2 else ''}></div>\n'
                     for i, q in enumerate(rp, 1))
     pdf = f'\n      <a class="btn" href="{r["pdf"]}" download>Download the PDF</a>' if r.get('pdf') else ''
     rmain = sample_main.replace('<p class="label"><a href="two-food-and-beverage.html">Food and Beverage</a> &middot; Sample report</p>',
-                                f'<p class="label"><a href="two-environment.html">Environment</a> &middot; {e(r["place"])}, {e(r["year"])}</p>')
+                                f'<p class="label"><a href="two-environment.html">Environment</a> &middot; {e(r["place"])}{", " + e(r["year"]) if r.get("year") else ""}</p>')
     rmain = re.sub(r'<h1 id="title">.*?</h1>', f'<h1 id="title">{e(r["title"])}</h1>', rmain)
     rmain = re.sub(r'<p class="lede">.*?</p>', f'<p class="lede">{e(r["question"])}</p>', rmain)
     rmain = re.sub(r'(<div class="book" id="book">\n).*?(      </div>\n    </div>)', lambda m: m.group(1) + rimgs + m.group(2), rmain, flags=re.S)
@@ -720,7 +736,7 @@ for r in REPORTS:
     rout = re.sub(r'<title>.*?</title>', f'<title>{e(r["title"])} | The Wayfaring Group</title>', rout)
     rout = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(r["title"])}: a report by The Wayfaring Group.">', rout)
     rout = re.sub(r'<style>.*?</style>\n', '', rout, flags=re.S)
-    rout = rout.replace('</body>', book_js + '</body>')
+    rout = rout.replace('</body>', (book_js_portrait if r.get('portrait') else book_js) + '</body>')
     open(f'two-report-{r["slug"]}.html', 'w').write(rout)
 
 # Food and Beverage: the sample band invites owners in and links to the book.
