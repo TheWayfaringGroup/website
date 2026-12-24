@@ -542,7 +542,7 @@ open('two-food-and-beverage.html', 'w').write(fb)
 # 3. About: why the firm starts with people, then the two doors.
 ABOUT = dict(
     title='People-centered research for a people-centered world',
-    lede='Decisions now get made at scale. A health system serves millions of patients, an incentive program reaches a whole region, and a hotel brand can open the same restaurant in a dozen cities.',
+    lede='Decisions now get made at scale. A health system serves millions of patients, an incentive program reaches a whole region, and a hotel brand can open the same restaurant in a dozen cities. Each of those decisions still reaches one person at a time.',
     turn_h='At the end of the day, a person',
     turn=[
         'Data and technology make that scale possible, and we use both. They can show what happened across a system, often in a great deal of detail.',
@@ -552,7 +552,9 @@ ABOUT = dict(
 )
 paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
 doors = ''.join(f'      <li><a href="{s}.html"><h3>{t}</h3><p>{d}</p></a></li>\n' for (s, t), d in zip(DOORS, [
-    e(fnb['desc']), e(H['desc']), e(C['desc'])]))
+    # Dec 24 2026, Alex ("topics are off"): Healthcare and Environment lines now match those pages and the home page.
+    e(fnb['desc']), e('We help clinic staff and funders better understand program impacts and the communities they serve.'),
+    e('We bring residents, agencies, engineers, and funders together early, while the design and the financing can still change.')]))
 about_page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -598,7 +600,7 @@ about_page = f"""<!doctype html>
   </section>
 
   <section class="p-sec" aria-labelledby="where">
-    <h2 id="where">Where we work</h2>
+    <h2 id="where">What we do</h2>
     <ul class="doors">
 {doors}    </ul>
   </section>
