@@ -130,7 +130,7 @@ H = dict(BY['healthcare'],
 )
 C = dict(BY['community-engagement'],
     tag='Environment', title='Bringing Communities into Environmental Projects',
-    lede='Many projects need models that are both feasible and desirable to the communities they serve. That\'s often the hardest part, and the most interesting. We help clients and communities find them together.',
+    lede='A site that looks promising on a map may already be someone\'s fishing ground. We bring residents, agencies, and engineers together while they can still change the site, the design, or the financing.',
     services=[('Listening sessions and walking interviews', ''), ('Household and community surveys', ''), ('Participatory mapping', ''), ('Facilitated working sessions', ''), ('A public summary of what residents said and what changed', '')],
     case='Engineers on a coastal resilience project wanted community priorities in the design from the start. We ran participatory mapping and working sessions with residents, and translated the results into design criteria the engineers could use.',
 )
@@ -172,18 +172,18 @@ def still_hero(html, stills):
 
 CARDS = [
     ('Program evaluation',
-     'Evaluation asks two questions: is a program doing what it set out to do, and why? The first takes outcomes data. The second takes people. Funders see the results, and we sit down with staff to work out what to try next.'),
+     'We look at outcomes alongside what patients, families, and staff tell us about taking part. Then we work with the people running the program to understand what the results mean and what to try next.'),
     ('Community engagement',
      "Many projects need models that are both feasible and desirable to the communities they serve. That's often the hardest part, and the most interesting. We help clients and communities find them together."),
     ('Implementation planning',
-     'We help clients and their partners design an implementation plan they can carry out.'),
+     'Once staff decide what they want to change, we work with them on how it would fit into a clinic day. Who would do the work, and what would they need from their partners?'),
     # Alex, Dec 18 2026: Environment's What we do runs as a process, like F&B, and is not limited to coasts.
     ('Listening',
      'We start with interviews, surveys, and mapping sessions to learn how residents, businesses, and local organizations use a place and what they want from a project.'),
     ('Co-design workshops',
-     'Residents, agencies, and engineers then weigh sites and scenarios together and agree on the designs they can support.'),
+     'Residents, agencies, and engineers compare possible sites and designs. We write down which options people would support and on what terms, and where they still disagree.'),
     ('Implementation strategy',
-     'We help clients and their partners design an implementation strategy they can carry out.'),
+     'Who has the authority to move a proposal forward? Who would maintain it, and how would that work be paid for? We work through those questions with the people who would take it on.'),
 ]
 
 def cards():
@@ -814,8 +814,7 @@ STEPS = """  <div id="services">
     <p class="label">Step 1</p>
     <h2 id="market-strategy-h">Market strategy and underwriting</h2>
     <div class="step-copy">
-      <p>Restaurants are cultural places of belonging and identity. Fine dining in a Midwest suburb is a different dinner from fine dining in SoHo.</p>
-      <p>So we go and eat. We spend time in the restaurants your guests will choose between, with the people who run them and the people who fill them.</p>
+      <p>Fine dining in a Midwest suburb is a different dinner from fine dining in SoHo. So we go and eat. We spend time in the restaurants your guests will choose between, with the people who run them and the people who fill them.</p>
       <p>You get a market strategy and a pro forma, the investment case for your hotel in its community. It takes about two months.</p>
     </div>
 """ + shelf_blk + """  </section>
@@ -831,7 +830,7 @@ STEPS = """  <div id="services">
       <div class="shon-text">
         <p class="label">Creative director</p>
         <h3 id="shon"><a href="https://www.chefshon.com/" target="_blank" rel="noopener">Chef Shon Foster</a></h3>
-        <p>Award-winning chef Shon Foster,<a class="fn-ref" href="#shon-note" aria-describedby="shon-note">*</a> our creative director, provides that point of view. Shon owns and operates three restaurants in southern Utah and has made these decisions many times, with his own money. The result is a brand that resonates with the community and is manageable for your staff.</p>
+        <p>Shon owns and operates three restaurants in southern Utah and has made these decisions many times, with his own money. As our creative director,<a class="fn-ref" href="#shon-note" aria-describedby="shon-note">*</a> he develops the menu with your kitchen and staff in mind. A dish has to make sense on the menu and on a busy night.</p>
         <p class="shon-links"><a href="https://www.instagram.com/chefshon/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/pub/shon-foster/1b/464/27a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.chefshon.com/" target="_blank" rel="noopener">chefshon.com</a></p>
       </div>
     </div>
@@ -843,7 +842,7 @@ STEPS = """  <div id="services">
     <h2 id="asset-management-h">F&amp;B asset management</h2>
     <div class="step-copy">
       <p>A restaurant keeps changing after it opens. Staff turn over, costs move and a new place opens down the street.</p>
-      <p>We stay on. As your F&amp;B asset manager we work alongside your operator, review performance against the pro forma and steward the brand as things change. That is how the asset continues to develop and appreciate.</p>
+      <p>We stay on. As your F&amp;B asset manager we work alongside your operator and compare the restaurant&rsquo;s performance with the pro forma. When costs change or a dish sells differently than we expected, we help you decide what to adjust and what to keep.</p>
     </div>
 """ + market_blk + """  </section>
   </div>
