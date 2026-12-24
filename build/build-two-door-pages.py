@@ -546,8 +546,7 @@ ABOUT = dict(
     # Dec 24 2026: philosophy section, a draft Alex has not approved yet. Edit the words here.
     turn_h='Finding the way',
     turn=[
-        'Anthropologists have long held that people come to know a place by living in it. They find their way as they go, and they learn things along the way that are hard to see on a map.',
-        'We took our name from that idea. Wayfarers have a destination in mind. They get there by paying attention to the ground under them, and they change course when they learn something new.',
+        'Anthropologists have long held that people come to know a place by living in it. They find their way as they go, and they learn things along the way that are hard to see on a map. We took our name from that idea. Wayfarers have a destination in mind. They get there by paying attention to the ground under them, and they change course when they learn something new.',
         'Plans are good guesses about how people will live with something. The people who use them find out how good. We go to those people early, while there is still time to make the plan better.',
     ],
 )
