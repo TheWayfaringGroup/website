@@ -260,7 +260,7 @@ REPORTS = [
     # The PDF is Alex's Canva export, re-saved with editing locked (printing allowed). Pages rendered with pdftoppm -scale-to-x 1100.
     dict(cover_label='', slug='kane-county', art='photos/covers/kane-gateway.jpg', place='Kane County, Utah', year='', title='Branding a Gateway Town',
          link='two-report-kane-county.html', pages='kane-county', pdf='reports/kane-county/TWG-Branding-a-Gateway-Town.pdf', portrait=True,
-         question='What residents of Kanab, Utah wanted their town to be known for. Prepared for the Kane County Commission.',
+         lede='What residents of Kanab, Utah wanted their town to be known for. Prepared for the Kane County Commission.',
          source='Community perspectives technical report'),
 ]
 # Dec 18 2026: Healthcare covers. TWG reports drawn from Alex's published papers, with his analysis as the product.
@@ -725,7 +725,8 @@ for r in REPORTS:
     rmain = sample_main.replace('<p class="label"><a href="two-food-and-beverage.html">Food and Beverage</a> &middot; Sample report</p>',
                                 f'<p class="label"><a href="two-environment.html">Environment</a> &middot; {e(r["place"])}{", " + e(r["year"]) if r.get("year") else ""}</p>')
     rmain = re.sub(r'<h1 id="title">.*?</h1>', f'<h1 id="title">{e(r["title"])}</h1>', rmain)
-    rmain = re.sub(r'<p class="lede">.*?</p>', f'<p class="lede">{e(r["question"])}</p>', rmain)
+    # 'lede' shows only on the report page; 'question' would also print under the cover, which Alex turned off (Dec 18).
+    rmain = re.sub(r'<p class="lede">.*?</p>', f'<p class="lede">{e(r.get("lede") or r["question"])}</p>', rmain)
     rmain = re.sub(r'(<div class="book" id="book">\n).*?(      </div>\n    </div>)', lambda m: m.group(1) + rimgs + m.group(2), rmain, flags=re.S)
     rmain = rmain.replace(f'aria-label="Sample report, {len(pages)} pages"', f'aria-label="{e(r["title"])}, {len(rp)} pages"')
     rmain = rmain.replace('<span class="book-count" aria-live="polite"></span>', '<span class="book-count" aria-live="polite"></span>' + pdf)
