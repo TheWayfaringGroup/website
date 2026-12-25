@@ -121,7 +121,8 @@ H = dict(BY['healthcare'],
     # Alex: no example here, the reports below give them; a statement piece.
     # Alex: lead with improvement and evaluating new ideas, not a negative.
     # Alex: more confident while warm, his house style.
-    lede="Health programs depend on people with different needs and different ideas of good care. Patients and staff see the same program from different sides, and their views are often the best source of ideas for improving it. Bringing those views into an evaluation early, alongside the outcomes data, helps clinics and funders decide which new ideas to grow.",
+    # Alex: offense, not defense; say what clients already want.
+    lede="Clinics and funders want programs that patients use and staff believe in. As anthropologists, we learn why a program works for the people it serves. With that understanding, clinics and funders can grow their best ideas confidently.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
