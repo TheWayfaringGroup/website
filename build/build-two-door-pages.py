@@ -283,8 +283,11 @@ HC_REPORTS = [
          link='two-report-ed-communication.html', pages='ed-communication', pdf='reports/ed-communication/TWG-Communication-and-Patient-Satisfaction-in-the-ED.pdf', portrait=True,
          lede='Six years of patient surveys from two emergency departments, 2012 to 2017.',
          field=('two-healthcare', 'Healthcare'), source='With Tampa General Hospital'),
-    dict(slug='ed-interpretation-2020', art='photos/covers/ed-interpretation.jpg', place='', year='2020', title='Interpretation for Spanish-Speaking Patients',
-         source='With Tampa General Hospital'),
+    # Dec 24 2026, on Alex's ask: his ED interpretation report as a flip-through with a locked PDF download (printing allowed).
+    dict(slug='ed-interpretation', art='photos/covers/ed-interpretation-report.jpg', place='Emergency department', year='', title='Language Interpretation and Patient Satisfaction in the Emergency Department',
+         link='two-report-ed-interpretation.html', pages='ed-interpretation', pdf='reports/ed-interpretation/TWG-Language-Interpretation-and-Patient-Satisfaction-in-the-ED.pdf', portrait=True,
+         lede='How Spanish-speaking patients rated four methods of interpretation.',
+         field=('two-healthcare', 'Healthcare'), source='With Tampa General Hospital'),
 ]
 # Dec 18 2026: F&B market strategy reports. Titles from each report's cover with the client's name left off.
 FNB_REPORTS = [
