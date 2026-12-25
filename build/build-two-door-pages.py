@@ -130,7 +130,8 @@ H = dict(BY['healthcare'],
 )
 C = dict(BY['community-engagement'],
     tag='Environment', title='Bringing Communities into Environmental Projects',
-    lede='A community is made up of people who want different things from the places they share. Planning with them takes patience, clear communication, and a structured way to compare possible directions. Their disagreements are part of the design work.',
+    # Dec 24 2026: Alex's own wording.
+    lede='Communities are made up of people with different relationships to their environment and ideas of well-being. Those differences can often be sources of incredible creativity when co-designing projects to meet their environmental, financial, and social needs. We prefer to bring stakeholders together early in projects to make the most of that creative friction.',
     services=[('Listening sessions and walking interviews', ''), ('Household and community surveys', ''), ('Participatory mapping', ''), ('Facilitated working sessions', ''), ('A public summary of what residents said and what changed', '')],
     case='Engineers on a coastal resilience project wanted community priorities in the design from the start. We ran participatory mapping and working sessions with residents, and translated the results into design criteria the engineers could use.',
 )
