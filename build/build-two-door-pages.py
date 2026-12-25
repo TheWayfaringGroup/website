@@ -184,7 +184,7 @@ CARDS = [
     ('Working sessions',
      'All of those stakeholders meet together to compare possible directions for the project. Each session ends with a list of the options people support, the terms they attach, and where they still disagree. Follow-up meetings with each group work through those disagreements.'),
     ('Implementation strategy',
-     'The design process shows who has the authority to move a project forward, who would maintain it, and how it could be paid for. We help clients turn what they learn there into an implementation strategy.'),
+     'We help clients plan how to put a project into practice, based on what stakeholders said and agreed in the design process.'),
 ]
 
 def cards():
