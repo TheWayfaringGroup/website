@@ -180,11 +180,11 @@ CARDS = [
      'Once staff decide what they want to change, we work with them on how it would fit into a clinic day. Who would do the work, and what would they need from their partners?'),
     # Alex, Dec 18 2026: Environment's What we do runs as a process, like F&B, and is not limited to coasts.
     ('Listening first',
-     'Each stakeholder group sees a project from a different place. Interviews, surveys, and mapping sessions with residents, businesses, agencies, and funders show what each group hopes the project will do, before anyone is asked to agree.'),
+     'Residents, business owners, agency staff, and funders each hope for something different from a project. Interviews, surveys, and mapping sessions give each group room to say what that is.'),
     ('Working sessions',
-     'In working sessions, those groups compare directions for the project side by side. Their differences often lead to new options drawn from more than one group\'s ideas. Follow-up meetings with each group work through what is still unresolved.'),
+     'Then the groups sit down together to talk through directions for the project. Good ideas often come from the places where they disagree. Follow-up meetings with each group pick up where the sessions left off.'),
     ('Implementation strategy',
-     'Projects designed this way start with partners who already know the plan and have a stake in it. We help clients turn that agreement into an implementation strategy.'),
+     'Partners who helped plan a project are often the ones who see it through. We help clients write an implementation strategy around them.'),
 ]
 
 def cards():
