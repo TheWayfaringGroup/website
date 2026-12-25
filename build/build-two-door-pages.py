@@ -118,7 +118,8 @@ open('two-food-and-beverage.html', 'w').write(html)
 H = dict(BY['healthcare'],
     tag='Health',
     # Dec 24 2026, Alex: drop What we do on Healthcare and write a fuller statement at the top.
-    lede="Health programs succeed or struggle in the details of patients' lives. In one food prescription program we evaluated, some patients left because they worked during clinic hours or had trouble getting there. Outcomes data show whether a program is working, and patients and staff can usually explain why. We bring the two together and work with clinic staff on what to keep and what to change.",
+    # Alex: no example here, the reports below give them; a statement piece.
+    lede="Patients and staff often understand why a health program is working for them well before the outcomes data come in. Their experiences explain the numbers and suggest what to try next. Bringing the two together helps clinics and funders improve the programs their communities rely on.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
