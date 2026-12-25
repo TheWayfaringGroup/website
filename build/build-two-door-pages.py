@@ -72,7 +72,7 @@ html = html.replace('Built by build-practice-pages.py', 'Built by build-two-door
 # S4, Dec 17 2026: both awards confirmed by Alex (Chef of the Year from the Utah Restaurant Association, 2023; its Golden Spoon, 2026).
 html = html.replace('Led by award-winning chef Shon Foster.', 'Chef <a href="https://www.chefshon.com/" target="_blank" rel="noopener">Shon Foster</a>, our creative director, was named Utah\'s 2023 Chef of the Year by the Utah Restaurant Association and received its Golden Spoon, the Restaurateur of the Year award, in 2026.')
 assert 'chefshon.com' in html
-html = html.replace('twg.css?v=9', 'twg.css?v=16')
+html = html.replace('twg.css?v=9', 'twg.css?v=17')
 # The five-step process becomes three plain cards (Dec 2026), the same layout as Health and Environment.
 FNB_CARDS = [
     ('Underwriting and concept',
@@ -122,7 +122,8 @@ H = dict(BY['healthcare'],
     # Alex: lead with improvement and evaluating new ideas, not a negative.
     # Alex: more confident while warm, his house style.
     # Alex: offense, not defense; say what clients already want.
-    lede="Clinics and funders want programs that patients use and staff believe in. As anthropologists, we learn why a program works for the people it serves. With that understanding, clinics and funders can grow their best ideas confidently.",
+    # Alex: imagine the client and the problem they want solved; describe it confidently.
+    lede="Health leaders often reach the end of a pilot with mixed results and a board waiting for a decision. Some patients stayed with the program and some left, and the patients and staff can usually explain why. We spend time with them as anthropologists and bring back clear answers. You can then decide with confidence which parts to grow and how to strengthen the rest.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
@@ -297,6 +298,13 @@ FNB_REPORTS = [
     dict(slug='rooftop-strategy', art='photos/covers/rooftop.jpg', place='De-identified sample', title='Rooftop F&B Strategy Report', source='For a hotel in development'),
     dict(slug='rooftop-scenarios', art='photos/covers/scenarios.jpg', place='De-identified sample', title='Two Positioning Scenarios for a Rooftop Restaurant', source='For a hotel rooftop'),
     dict(slug='beacon-strategy', art='photos/covers/three-outlet-dec23.jpg', link='two-sample-report.html', place='De-identified sample', title='The Beacon Hotel F&B Strategy Report', source='For a three-outlet hotel'),
+]
+# Dec 24 2026, on Alex's ask: concept development reports under step 2 (Concept and opening), each a flip-through with a locked PDF.
+CONCEPT_REPORTS = [
+    dict(slug='boise-post', art='photos/covers/boise-post-report.jpg', place='Boise, Idaho', title='Developing The Boise Post',
+         link='two-report-boise-post.html', pages='boise-post', pdf='reports/boise-post/TWG-Developing-The-Boise-Post.pdf', landscape=True,
+         lede='A shared plates concept on the 16th floor of the AC Marriott in downtown Boise.',
+         field=('two-food-and-beverage', 'Food and Beverage')),
 ]
 # Dec 18 2026: peer-reviewed publications copied from Alex's academic CV (Webb_CV_Academic_Full, April 2026), with plain doi.org links.
 # fields: which page lists the paper (hc = Healthcare, env = Environment). Alex to check the split.
@@ -489,7 +497,7 @@ def field_page(F):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Jost:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="twg.css?v=16">
+<link rel="stylesheet" href="twg.css?v=17">
 <style>
   .fields{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem clamp(2rem,5vw,4.5rem);}}
   .fields > li{{border-top:1.5px solid var(--ink);padding-top:1rem;}}
@@ -591,7 +599,7 @@ about_page = f"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Jost:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="twg.css?v=16">
+<link rel="stylesheet" href="twg.css?v=17">
 <style>
   .p-intro h1{{max-width:20ch;text-wrap:balance;}}
   .p-intro .tagline{{margin:clamp(1.25rem,2.5vw,2rem) 0 clamp(.5rem,1.5vw,1.25rem);font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2;text-wrap:balance;}}
@@ -741,6 +749,9 @@ book_js_portrait = book_js.replace(
     minWidth: Math.round(pw * 0.6), maxWidth: pw, minHeight: Math.round(ph * 0.6), maxHeight: ph,
     showCover: true,""")
 assert book_js_portrait != book_js
+# Landscape letter pages (the concept reports): one page at a time, at the page's own proportions.
+book_js_letter = book_js.replace('0.5625', '0.7727')
+assert book_js_letter.count('0.7727') == 2
 out = re.sub(r'<main>.*</main>', lambda m: sample_main, shell, flags=re.S)
 out = re.sub(r'<title>.*?</title>', '<title>Sample Report | The Wayfaring Group</title>', out)
 out = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A de-identified hotel food and beverage operating review by The Wayfaring Group.">', out)
@@ -749,12 +760,12 @@ out = out.replace('</body>', book_js + '</body>')
 open('two-sample-report.html', 'w').write(out)
 
 # N4: each finished report gets its own flip-through page, built like the sample report, with a PDF download beside it.
-for r in REPORTS + HC_REPORTS:
+for r in REPORTS + HC_REPORTS + CONCEPT_REPORTS:
     if not r.get('pages'):
         continue
     rp = sorted(glob.glob(f'reports/{r["pages"]}/p-*.jpg'))
     assert rp, r['slug']
-    pw, ph = (1100, 1424) if r.get('portrait') else (1400, 788)
+    pw, ph = (1100, 1424) if r.get('portrait') else (1100, 850) if r.get('landscape') else (1400, 788)
     rimgs = ''.join(f'      <div class="pg"><img src="{q}" alt="{e(r["title"])}, page {i}" width="{pw}" height="{ph}"{' loading="lazy" decoding="async"' if i > 2 else ''}></div>\n'
                     for i, q in enumerate(rp, 1))
     pdf = f'\n      <a class="btn" href="{r["pdf"]}" download>Download the PDF</a>' if r.get('pdf') else ''
@@ -768,13 +779,13 @@ for r in REPORTS + HC_REPORTS:
     rmain = rmain.replace('<span class="book-count" aria-live="polite"></span>', '<span class="book-count" aria-live="polite"></span>' + pdf)
     rmain = rmain.replace('<h2 id="close">Want one for your property?</h2>', '<h2 id="close">How can we help?</h2>')
     fslug, fname = r.get('field', ('two-environment', 'Environment'))
-    rmain = rmain.replace('?subject=Food%20and%20beverage">Tell us about your project', f'?subject={fname}">Tell us about your project')
+    rmain = rmain.replace('?subject=Food%20and%20beverage">Tell us about your project', f'?subject={fname.replace(" ", "%20")}">Tell us about your project')
     rout = re.sub(r'<main>.*</main>', lambda m: rmain, shell, flags=re.S)
     rout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav(fslug), rout, flags=re.S)
     rout = re.sub(r'<title>.*?</title>', f'<title>{e(r["title"])} | The Wayfaring Group</title>', rout)
     rout = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(r["title"])}: a report by The Wayfaring Group.">', rout)
     rout = re.sub(r'<style>.*?</style>\n', '', rout, flags=re.S)
-    rout = rout.replace('</body>', (book_js_portrait if r.get('portrait') else book_js) + '</body>')
+    rout = rout.replace('</body>', (book_js_portrait if r.get('portrait') else book_js_letter if r.get('landscape') else book_js) + '</body>')
     open(f'two-report-{r["slug"]}.html', 'w').write(rout)
 
 # Food and Beverage: the sample band invites owners in and links to the book.
@@ -816,6 +827,10 @@ market_blk = (market_sec.replace('<section class="p-sec" aria-labelledby="market
 shelf_blk = (shelf_sec.replace('<section class="p-sec shelf-sec" aria-labelledby="strategy">', '<div class="step-sub shelf-sec" aria-labelledby="strategy">')
              .replace('</section>', '</div>').replace('<h2 id="strategy">Market Strategy Reports</h2>', '<h3 id="strategy">Market Strategy Reports</h3>'))
 assert '<h3 id="market">' in market_blk and '<h3 id="strategy">' in shelf_blk
+concept_blk = (shelf_section(''.join(cover_item(i, r) for i, r in enumerate(CONCEPT_REPORTS)), label='Selected case studies', heading='Concept Development', lede='', sid='concept-reports')
+               .replace('<section class="p-sec shelf-sec" aria-labelledby="concept-reports">', '<div class="step-sub shelf-sec" aria-labelledby="concept-reports">')
+               .replace('</section>', '</div>').replace('<h2 id="concept-reports">', '<h3 id="concept-reports">').replace('<ul class="reports">', '<ul class="reports reports-few">').replace('Concept Development</h2>', 'Concept Development</h3>'))
+assert '<h3 id="concept-reports">' in concept_blk
 INTRO = """  <section class="p-intro" aria-label="Introduction">
     <div class="text">
       <p class="lede">Hotel restaurants serve two crowds, guests and locals. We set the table for both.</p>
@@ -855,7 +870,7 @@ STEPS = """  <div id="services">
       </div>
     </div>
     <p class="step-note" id="shon-note">*Golden Spoon Award (Restaurateur of the Year), Utah Restaurant Association, 2026. Chef of the Year, 2023. Executive chef at Amangiri when Travel &amp; Leisure named it one of America's Best Hotels for Foodies.</p>
-  </section>
+""" + concept_blk + """  </section>
 
   <section class="p-sec step" id="asset-management" aria-labelledby="asset-management-h">
     <p class="label">Step 3</p>

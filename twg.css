@@ -435,3 +435,5 @@ a.report-cover:hover,a.report-cover:focus-visible{transform:translateY(-2px);}
   .book-count{min-width:0;}
   .book-nav a[download]{order:4;flex-basis:100%;text-align:center;}
 }
+.reports.reports-few{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));}
+@media (min-width:900px){.reports.reports-few{grid-template-columns:repeat(3,minmax(0,1fr));}}
