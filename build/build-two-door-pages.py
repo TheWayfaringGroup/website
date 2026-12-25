@@ -268,8 +268,11 @@ REPORTS = [
 # Dec 18 2026: Healthcare covers. TWG reports drawn from Alex's published papers, with his analysis as the product.
 # Places and years come from the papers; titles are plain descriptions for Alex to edit.
 HC_REPORTS = [
-    dict(slug='food-rx-2024', art='photos/covers/food-rx-dec22.jpg', place='', year='2024', title='Food Prescription Program Evaluation',
-         source='With USF'),
+    # Dec 24 2026, on Alex's ask: his updated Food Rx case study as a flip-through with a locked PDF download (printing allowed).
+    dict(slug='food-rx', art='photos/covers/food-rx-report.jpg', place='Two community health clinics', year='', title='Food Prescription Program Evaluation',
+         link='two-report-food-rx.html', pages='food-rx', pdf='reports/food-rx/TWG-Food-Prescription-Program-Evaluation.pdf', portrait=True,
+         lede='Clinical and psychosocial outcomes and patient experiences in a food prescription pilot, 2020 to 2022.',
+         field=('two-healthcare', 'Healthcare'), source='With USF'),
     dict(slug='ed-communication-2020', art='photos/covers/ed-communication.jpg', place='', year='2020', title='Communication and Patient Satisfaction in the Emergency Department',
          source='With Tampa General Hospital'),
     dict(slug='ed-interpretation-2020', art='photos/covers/ed-interpretation.jpg', place='', year='2020', title='Interpretation for Spanish-Speaking Patients',
@@ -455,7 +458,8 @@ FIELDS = [
          pubs=[], places=[], shelf_lede='', case_from=H,
          hero=HC_PH_HERO, subject='Healthcare', ask='Tell us about your project'),
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
-         cards=['Listening first', 'Working sessions', 'Implementation strategy'], cards_heading='Co-designing projects', reports=REPORTS,
+         # Dec 24 2026, Alex: leave the co-design section off for now (card texts kept in CARDS).
+         cards=[], cards_heading='Co-designing projects', reports=REPORTS,
          # Alex, Dec 18 2026: publications stay off the field pages; the reports carry the work.
          pubs=[], places=[], shelf_lede='', case_from=C,
          hero=HC_HERO, subject='Environment', ask='Tell us about your project'),
@@ -510,7 +514,7 @@ def field_page(F):
       <p class="lede">{e(F["lede"])}</p>
     </div>
   </section>
-{cards_for(F["cards"], F.get("cards_heading", "What we do"))}
+{cards_for(F["cards"], F.get("cards_heading", "What we do")) if F["cards"] else ""}
 {recent(F)}
   <section class="p-close" aria-labelledby="close">
     <div class="close-text">
@@ -734,7 +738,7 @@ out = out.replace('</body>', book_js + '</body>')
 open('two-sample-report.html', 'w').write(out)
 
 # N4: each finished report gets its own flip-through page, built like the sample report, with a PDF download beside it.
-for r in REPORTS:
+for r in REPORTS + HC_REPORTS:
     if not r.get('pages'):
         continue
     rp = sorted(glob.glob(f'reports/{r["pages"]}/p-*.jpg'))
@@ -744,7 +748,7 @@ for r in REPORTS:
                     for i, q in enumerate(rp, 1))
     pdf = f'\n      <a class="btn" href="{r["pdf"]}" download>Download the PDF</a>' if r.get('pdf') else ''
     rmain = sample_main.replace('<p class="label"><a href="two-food-and-beverage.html">Food and Beverage</a> &middot; Sample report</p>',
-                                f'<p class="label"><a href="two-environment.html">Environment</a> &middot; {e(r["place"])}{", " + e(r["year"]) if r.get("year") else ""}</p>')
+                                f'<p class="label"><a href="{r.get("field", ("two-environment", "Environment"))[0]}.html">{r.get("field", ("two-environment", "Environment"))[1]}</a> &middot; {e(r["place"])}{", " + e(r["year"]) if r.get("year") else ""}</p>')
     rmain = re.sub(r'<h1 id="title">.*?</h1>', f'<h1 id="title">{e(r["title"])}</h1>', rmain)
     # 'lede' shows only on the report page; 'question' would also print under the cover, which Alex turned off (Dec 18).
     rmain = re.sub(r'<p class="lede">.*?</p>', f'<p class="lede">{e(r.get("lede") or r["question"])}</p>', rmain)
@@ -752,9 +756,10 @@ for r in REPORTS:
     rmain = rmain.replace(f'aria-label="Sample report, {len(pages)} pages"', f'aria-label="{e(r["title"])}, {len(rp)} pages"')
     rmain = rmain.replace('<span class="book-count" aria-live="polite"></span>', '<span class="book-count" aria-live="polite"></span>' + pdf)
     rmain = rmain.replace('<h2 id="close">Want one for your property?</h2>', '<h2 id="close">How can we help?</h2>')
-    rmain = rmain.replace('?subject=Food%20and%20beverage">Tell us about your project', '?subject=Environment">Tell us about your project')
+    fslug, fname = r.get('field', ('two-environment', 'Environment'))
+    rmain = rmain.replace('?subject=Food%20and%20beverage">Tell us about your project', f'?subject={fname}">Tell us about your project')
     rout = re.sub(r'<main>.*</main>', lambda m: rmain, shell, flags=re.S)
-    rout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-environment'), rout, flags=re.S)
+    rout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav(fslug), rout, flags=re.S)
     rout = re.sub(r'<title>.*?</title>', f'<title>{e(r["title"])} | The Wayfaring Group</title>', rout)
     rout = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(r["title"])}: a report by The Wayfaring Group.">', rout)
     rout = re.sub(r'<style>.*?</style>\n', '', rout, flags=re.S)
