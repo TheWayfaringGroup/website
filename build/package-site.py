@@ -39,6 +39,7 @@ HC_SAMPLES = ('pubs', 'Publications') if 'id="pubs"' in HCP else ('shelf', 'Repo
 ENV_SAMPLES = ('shelf', 'Reports') if 'id="shelf"' in ENV else ('case', 'Recent work')
 assert f'id="{HC_SAMPLES[0]}"' in HCP and f'id="{ENV_SAMPLES[0]}"' in ENV, 'footer: field samples'
 # Dec 18 2026 (Alex): under each field, the kinds of case studies, from each field page's "What we do".
+# Dec 25 2026, on Alex's ask: Healthcare and Environment list their reports.
 # Dec 22 2026: Alex said to fix these before going live, so each points at its field page's What we do section until case-studies.html exists.
 FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
     <div class="foot-col">
@@ -49,9 +50,15 @@ FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-healthcare.html">Healthcare</a></p>
+      <p><a href="two-report-food-rx.html">Food Prescription Program Evaluation</a></p>
+      <p><a href="two-report-ed-communication.html">Communication and Patient Satisfaction in the ED</a></p>
+      <p><a href="two-report-ed-interpretation.html">Language Interpretation and Patient Satisfaction in the ED</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-environment.html">Environment</a></p>
+      <p><a href="two-report-belize-nbs.html">What Is a Nature-Based Solution in Belize?</a></p>
+      <p><a href="two-report-kane-county.html">Branding a Gateway Town</a></p>
+      <p><a href="two-report-st-thomas-visions.html">Visions of the Future in St. Thomas</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-about.html">About us</a></p>
