@@ -175,6 +175,9 @@
   if (!el || !window.St || !St.PageFlip) return;          // no library: pages stay stacked
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Slides are landscape, so show one page at a time: minWidth over half the column keeps the book in portrait mode.
+  // Alex, Dec 25 2026: a page has to fit the window's height, with the buttons under it, so nobody scrolls after a flip.
+  var vh = Math.max(360, window.innerHeight - 120), wrap = el.parentNode;
+  wrap.style.maxWidth = Math.floor(vh / 0.5625) + 'px';
   var cw = el.parentNode.clientWidth;
   var pf = new St.PageFlip(el, {width: cw, height: Math.round(cw * 0.5625), size: 'stretch',
     minWidth: Math.round(cw * 0.55), maxWidth: cw, minHeight: Math.round(cw * 0.3), maxHeight: Math.round(cw * 0.5625),
