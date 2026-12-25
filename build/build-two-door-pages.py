@@ -276,8 +276,11 @@ HC_REPORTS = [
          link='two-report-food-rx.html', pages='food-rx', pdf='reports/food-rx/TWG-Food-Prescription-Program-Evaluation.pdf', portrait=True,
          lede='Clinical and psychosocial outcomes and patient experiences in a food prescription pilot, 2020 to 2022.',
          field=('two-healthcare', 'Healthcare'), source='With USF'),
-    dict(slug='ed-communication-2020', art='photos/covers/ed-communication.jpg', place='', year='2020', title='Communication and Patient Satisfaction in the Emergency Department',
-         source='With Tampa General Hospital'),
+    # Dec 24 2026, on Alex's ask: his ED communication report as a flip-through with a locked PDF download (printing allowed).
+    dict(slug='ed-communication', art='photos/covers/ed-communication-report.jpg', place='Two emergency departments', year='', title='Communication and Patient Satisfaction in the Emergency Department',
+         link='two-report-ed-communication.html', pages='ed-communication', pdf='reports/ed-communication/TWG-Communication-and-Patient-Satisfaction-in-the-ED.pdf', portrait=True,
+         lede='Six years of patient surveys from two emergency departments, 2012 to 2017.',
+         field=('two-healthcare', 'Healthcare'), source='With Tampa General Hospital'),
     dict(slug='ed-interpretation-2020', art='photos/covers/ed-interpretation.jpg', place='', year='2020', title='Interpretation for Spanish-Speaking Patients',
          source='With Tampa General Hospital'),
 ]
