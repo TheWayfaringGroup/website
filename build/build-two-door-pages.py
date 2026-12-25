@@ -183,8 +183,8 @@ CARDS = [
      'Interviews, surveys, and mapping sessions with residents, businesses, agencies, and funders show what each group wants from a project and how they understand its goals.'),
     ('Working sessions',
      'All of those stakeholders meet together to compare possible directions for the project. Each session ends with a list of the options people support, the terms they attach, and where they still disagree. Follow-up meetings with each group work through those disagreements.'),
-    ('Implementation',
-     'Who has the authority to move a proposal forward? Who would maintain it, and how would that work be paid for? The people who would take the project on answer those questions before the plan is final.'),
+    ('Implementation strategy',
+     'The design process shows who has the authority to move a project forward, who would maintain it, and how it could be paid for. We help clients turn what they learn there into an implementation strategy.'),
 ]
 
 def cards():
@@ -455,7 +455,7 @@ FIELDS = [
          pubs=[], places=[], shelf_lede='', case_from=H,
          hero=HC_PH_HERO, subject='Healthcare', ask='Tell us about your project'),
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
-         cards=['Listening first', 'Working sessions', 'Implementation'], cards_heading='Co-designing projects', reports=REPORTS,
+         cards=['Listening first', 'Working sessions', 'Implementation strategy'], cards_heading='Co-designing projects', reports=REPORTS,
          # Alex, Dec 18 2026: publications stay off the field pages; the reports carry the work.
          pubs=[], places=[], shelf_lede='', case_from=C,
          hero=HC_HERO, subject='Environment', ask='Tell us about your project'),
