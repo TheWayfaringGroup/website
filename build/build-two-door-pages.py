@@ -182,7 +182,7 @@ CARDS = [
     ('Listening first',
      'Residents, business owners, agency staff, and funders each have different hopes for a project. Interviews, surveys, and mapping sessions give each group room to say what they are.'),
     ('Working sessions',
-     'Then the groups sit down together to talk through directions for the project. Good ideas often come from the places where they disagree. Follow-up meetings with each group pick up where the sessions left off.'),
+     'Those groups then meet to compare directions for the project. Some of the best ideas come out of their disagreements. We follow up with each group to work those ideas into the plan.'),
     ('Implementation strategy',
      'When your partners plan the project with you, they often stay to see it through. We help you write an implementation strategy around them.'),
 ]
