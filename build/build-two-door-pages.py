@@ -117,7 +117,8 @@ open('two-food-and-beverage.html', 'w').write(html)
 # Supporting: we, staff, funders, boards, agencies, engineers. Tools: outcomes data, interviews, surveys, maps, sessions.
 H = dict(BY['healthcare'],
     tag='Health',
-    lede='We help clinic staff and funders better understand program impacts and the communities they serve. Each evaluation combines outcomes data with interviews with patients, families, and staff.',
+    # Dec 24 2026, Alex: drop What we do on Healthcare and write a fuller statement at the top.
+    lede="Health programs succeed or struggle in the details of patients' lives. In one food prescription program we evaluated, some patients left because they worked during clinic hours or had trouble getting there. Outcomes data show whether a program is working, and patients and staff can usually explain why. We bring the two together and work with clinic staff on what to keep and what to change.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
@@ -453,7 +454,7 @@ def cards_for(names, heading='What we do'):
 # Healthcare opens on type only until Alex picks a photo from his US work; Environment keeps his Belize aerial.
 FIELDS = [
     dict(slug='two-healthcare', tag='Healthcare', title=H['title'], desc=H['desc'], lede=H['lede'], scene=H['scene'],
-         cards=['Program evaluation', 'Implementation planning'], reports=HC_REPORTS,
+         cards=[], reports=HC_REPORTS,  # card texts kept in CARDS
          # Alex, Dec 18 2026: no places, no shelf line, no publications list on Healthcare.
          pubs=[], places=[], shelf_lede='', case_from=H,
          hero=HC_PH_HERO, subject='Healthcare', ask='Tell us about your project'),

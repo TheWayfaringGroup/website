@@ -49,8 +49,6 @@ FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-healthcare.html">Healthcare</a></p>
-      <p><a href="healthcare.html#fields">Program evaluation</a></p>
-      <p><a href="healthcare.html#fields">Implementation planning</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-environment.html">Environment</a></p>
