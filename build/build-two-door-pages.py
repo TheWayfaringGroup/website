@@ -726,6 +726,9 @@ book_js = '''<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/p
   if (!el || !window.St || !St.PageFlip) return;          // no library: pages stay stacked
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Slides are landscape, so show one page at a time: minWidth over half the column keeps the book in portrait mode.
+  // Alex, Dec 25 2026: a page has to fit the window's height, with the buttons under it, so nobody scrolls after a flip.
+  var vh = Math.max(360, window.innerHeight - 120), wrap = el.parentNode;
+  wrap.style.maxWidth = Math.floor(vh / 0.5625) + 'px';
   var cw = el.parentNode.clientWidth;
   var pf = new St.PageFlip(el, {width: cw, height: Math.round(cw * 0.5625), size: 'stretch',
     minWidth: Math.round(cw * 0.55), maxWidth: cw, minHeight: Math.round(cw * 0.3), maxHeight: Math.round(cw * 0.5625),
@@ -750,14 +753,18 @@ book_js_portrait = book_js.replace(
     minWidth: Math.round(cw * 0.55), maxWidth: cw, minHeight: Math.round(cw * 0.3), maxHeight: Math.round(cw * 0.5625),
     showCover: false,""",
     """  // Letter pages: two side by side like a magazine on wide screens, one at a time on phones. The cover opens alone.
-  var cw = el.parentNode.clientWidth, pw = cw >= 720 ? Math.floor(cw / 2) : cw, ph = Math.round(pw * 792 / 612);
+  wrap.style.maxWidth = '';
+  var cw = el.parentNode.clientWidth, two = cw >= 720, pw = two ? Math.floor(cw / 2) : cw;
+  pw = Math.min(pw, Math.floor(vh * 612 / 792));
+  var ph = Math.round(pw * 792 / 612);
+  wrap.style.maxWidth = (two ? 2 * pw : pw) + 'px';
   var pf = new St.PageFlip(el, {width: pw, height: ph, size: 'stretch',
     minWidth: Math.round(pw * 0.6), maxWidth: pw, minHeight: Math.round(ph * 0.6), maxHeight: ph,
     showCover: true,""")
 assert book_js_portrait != book_js
 # Landscape letter pages (the concept reports): one page at a time, at the page's own proportions.
 book_js_letter = book_js.replace('0.5625', '0.7727')
-assert book_js_letter.count('0.7727') == 2
+assert book_js_letter.count('0.7727') == 3
 out = re.sub(r'<main>.*</main>', lambda m: sample_main, shell, flags=re.S)
 out = re.sub(r'<title>.*?</title>', '<title>Sample Report | The Wayfaring Group</title>', out)
 out = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A de-identified hotel food and beverage operating review by The Wayfaring Group.">', out)
