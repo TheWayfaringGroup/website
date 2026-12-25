@@ -21,7 +21,7 @@ PAGES = {                      # source file -> live file
     'two-sample-report.html': 'sample-report.html',
 }
 FILES = ['twg.css', 'twg-nav.js', 'fonts/TWGBodoni-Medium.ttf',
-         'logo/TWG_Logo_B.svg', 'logo/TWG_Logo_B_Compact.svg', 'logo/TWG_Logo_400.png']
+         'logo/TWG_Logo_B.svg', 'logo/TWG_Logo_B_White.svg', 'logo/TWG_Logo_B_Compact.svg', 'logo/TWG_Logo_400.png']
 DIRS = ['sample-report', 'og']
 
 # N4 report pages (two-report-<slug>.html, built only for finished reports) go live as report-<slug>.html.

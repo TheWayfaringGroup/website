@@ -105,12 +105,15 @@
   @media (max-width:640px){
     .intro{min-height:0;}
   }
+  /* Alex, Dec 25 2026: on the home page the yellow runs to the top, with the white-squiggle logo. */
+  .head{background:var(--ochre);}
+  .head .site a,.head .site .sub-btn{background-image:linear-gradient(var(--ink),var(--ink));}
 </style>
 </head>
 <body>
 
 <header class="head">
-  <a href="#top" aria-label="The Wayfaring Group, home"><img class="logo" src="logo/TWG_Logo_B.svg" alt="The Wayfaring Group" width="288" height="120"></a>
+  <a href="#top" aria-label="The Wayfaring Group, home"><img class="logo" src="logo/TWG_Logo_B_White.svg" alt="The Wayfaring Group" width="288" height="120"></a>
   <nav class="site" aria-label="Site">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span>Menu</button>
     <ul class="menu" id="site-menu">
