@@ -765,6 +765,11 @@ assert book_js_portrait != book_js
 # Landscape letter pages (the concept reports): one page at a time, at the page's own proportions.
 book_js_letter = book_js.replace('0.5625', '0.7727')
 assert book_js_letter.count('0.7727') == 3
+# Alex, Dec 25 2026: the Boise Post pages looked bigger than the other reports. A landscape page now stands no taller
+# than a letter page in the two-page view of the other reports.
+book_js_letter = book_js_letter.replace("wrap.style.maxWidth = Math.floor(vh / 0.7727) + 'px';",
+    "wrap.style.maxWidth = Math.floor(Math.min(vh, Math.floor(wrap.clientWidth / 2) * 792 / 612) / 0.7727) + 'px';")
+assert 'wrap.clientWidth / 2' in book_js_letter
 out = re.sub(r'<main>.*</main>', lambda m: sample_main, shell, flags=re.S)
 out = re.sub(r'<title>.*?</title>', '<title>Sample Report | The Wayfaring Group</title>', out)
 out = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A de-identified hotel food and beverage operating review by The Wayfaring Group.">', out)
