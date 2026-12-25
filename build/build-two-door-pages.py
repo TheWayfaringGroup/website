@@ -179,11 +179,11 @@ CARDS = [
     ('Implementation planning',
      'Once staff decide what they want to change, we work with them on how it would fit into a clinic day. Who would do the work, and what would they need from their partners?'),
     # Alex, Dec 18 2026: Environment's What we do runs as a process, like F&B, and is not limited to coasts.
-    ('Listening',
-     'We start with interviews, surveys, and mapping sessions to learn how residents, businesses, and local organizations use a place and what they want from a project.'),
-    ('Co-design workshops',
+    ('Listening first',
+     'We use interviews, surveys, and mapping sessions to learn how residents, businesses, and local organizations use a place and what they want from a project.'),
+    ('Working sessions',
      'Residents, agencies, and engineers compare possible sites and designs. We write down which options people would support and on what terms, and where they still disagree.'),
-    ('Implementation strategy',
+    ('Implementation',
      'Who has the authority to move a proposal forward? Who would maintain it, and how would that work be paid for? We work through those questions with the people who would take it on.'),
 ]
 
@@ -455,7 +455,7 @@ FIELDS = [
          pubs=[], places=[], shelf_lede='', case_from=H,
          hero=HC_PH_HERO, subject='Healthcare', ask='Tell us about your project'),
     dict(slug='two-environment', tag='Environment', title=C['title'], desc=C['desc'], lede=C['lede'], scene=C['scene'],
-         cards=['Listening', 'Co-design workshops', 'Implementation strategy'], cards_heading='From Listening to Implementation', reports=REPORTS,
+         cards=['Listening first', 'Working sessions', 'Implementation'], cards_heading='Co-designing projects', reports=REPORTS,
          # Alex, Dec 18 2026: publications stay off the field pages; the reports carry the work.
          pubs=[], places=[], shelf_lede='', case_from=C,
          hero=HC_HERO, subject='Environment', ask='Tell us about your project'),
