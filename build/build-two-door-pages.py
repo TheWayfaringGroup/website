@@ -119,7 +119,8 @@ H = dict(BY['healthcare'],
     tag='Health',
     # Dec 24 2026, Alex: drop What we do on Healthcare and write a fuller statement at the top.
     # Alex: no example here, the reports below give them; a statement piece.
-    lede="Patients and staff often understand why a health program is working for them well before the outcomes data come in. Their experiences explain the numbers and suggest what to try next. Bringing the two together helps clinics and funders improve the programs their communities rely on.",
+    # Alex: lead with improvement and evaluating new ideas, not a negative.
+    lede="Health organizations regularly try new ideas to improve care. Patients and staff are often the first to see what a new program changes, and their experiences help explain what the outcomes data show. Bringing the two together helps clinics and funders decide which ideas to grow and how to improve the programs they already run.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
