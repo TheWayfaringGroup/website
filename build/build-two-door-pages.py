@@ -180,9 +180,9 @@ CARDS = [
      'Once staff decide what they want to change, we work with them on how it would fit into a clinic day. Who would do the work, and what would they need from their partners?'),
     # Alex, Dec 18 2026: Environment's What we do runs as a process, like F&B, and is not limited to coasts.
     ('Listening first',
-     'Interviews, surveys, and mapping sessions show how residents, businesses, and local organizations use a place and what they want from a project.'),
+     'Interviews, surveys, and mapping sessions with residents, businesses, agencies, and funders show what each group wants from a project and how they understand the place.'),
     ('Working sessions',
-     'Residents, agencies, and engineers compare possible sites and designs. Each session ends with a list of the options people support, the terms they attach, and where they still disagree.'),
+     'All of those stakeholders meet together with the engineers to compare possible sites and designs. Each session ends with a list of the options people support, the terms they attach, and where they still disagree. Follow-up meetings with each group work through those disagreements.'),
     ('Implementation',
      'Who has the authority to move a proposal forward? Who would maintain it, and how would that work be paid for? The people who would take the project on answer those questions before the plan is final.'),
 ]
