@@ -122,8 +122,8 @@ H = dict(BY['healthcare'],
     # Alex: lead with improvement and evaluating new ideas, not a negative.
     # Alex: more confident while warm, his house style.
     # Alex: offense, not defense; say what clients already want.
-    # Alex: imagine the client and the problem they want solved; describe it confidently.
-    lede="Health leaders often reach the end of a pilot with mixed results and a board waiting for a decision. Some patients stayed with the program and some left, and the patients and staff can usually explain why. We spend time with them as anthropologists and bring back clear answers. You can then decide with confidence which parts to grow and how to strengthen the rest.",
+    # Alex: imagine the client and the problems they want solved, broad enough for any healthcare problem.
+    lede="Health systems and their funders face hard questions about how care reaches people. Why do some patients thrive in a program while others drift away? Why does a service that works on paper struggle on a busy shift? As anthropologists, we answer those questions with patients and staff, and give you clear recommendations to act on.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
