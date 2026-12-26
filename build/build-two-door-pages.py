@@ -867,7 +867,7 @@ STEPS = """  <div id="services">
     <div class="step-copy">
       <p>Restaurants are cultural places of belonging and identity. Fine dining in a Midwest suburb is a different experience from fine dining in SoHo.</p>
       <p>So we go and eat. We spend time in the restaurants your guests will choose between, with the people who run them and the people who fill them.</p>
-      <p>Our market strategy reports lay out the investment case for a hotel in its community, with a pro forma behind it. Each takes about two months, and a few are below.</p>
+      <p>Our market strategy reports lay out the investment case for a hotel in its community, with a pro forma behind it. Each takes about two months. You can look through a few below.</p>
     </div>
 """ + shelf_blk + """  </section>
 
