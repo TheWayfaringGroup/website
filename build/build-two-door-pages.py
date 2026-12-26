@@ -851,7 +851,6 @@ concept_blk = (shelf_section(''.join(cover_item(i, r) for i, r in enumerate(CONC
 assert '<h3 id="concept-reports">' in concept_blk
 INTRO = """  <section class="p-intro" aria-label="Introduction">
     <div class="text">
-      <p class="lede">Hotel restaurants serve two crowds, guests and locals. We set the table for both.</p>
       <p class="lede">Creating a new restaurant is a balancing act. You are joining a community and need to fit in, while also bringing something new. Get both right and the locals and the hotel guests end up at the same place. That's our goal. We work through it in three steps.</p>
     </div>
     <ul class="fields three step-row">
