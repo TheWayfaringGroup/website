@@ -123,7 +123,7 @@ H = dict(BY['healthcare'],
     # Alex: more confident while warm, his house style.
     # Alex: offense, not defense; say what clients already want.
     # Alex: imagine the client and the problems they want solved, broad enough for any healthcare problem.
-    lede="Health systems and their funders face hard questions about how care reaches people. Why do some patients thrive in a program while others drift away? Why does a service that works on paper struggle on a busy shift? The people closest to the care usually know. Their answers become clear recommendations you can act on.",
+    lede="Health systems and their funders face hard questions about how care reaches people. Why do some patients thrive in a program while others drift away? Why does a service that works on paper struggle on a busy shift? We answer those questions with patients and staff, and give you clear recommendations to act on.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
@@ -577,7 +577,7 @@ ABOUT = dict(
     # Dec 24 2026: philosophy section, a draft Alex has not approved yet. Edit the words here.
     turn_h='Finding the way',
     turn=[
-        'You learn a city by walking it. You find your way as you go and notice things no map shows. The Wayfaring Group is named for that idea. Wayfarers know where they’re headed. They watch the ground and change course when they learn something new.',
+        'Wayfarers learn a city by walking it. They find their way as they go and notice things no map shows. They know where they’re headed, and they change course when they learn something new. The Wayfaring Group is named for that idea.',
         'Every plan is a guess about how people will live with it. The people who use it find out how good the guess was. Talk to them early, while there’s still time to make the plan better.',
     ],
 )
@@ -851,7 +851,7 @@ concept_blk = (shelf_section(''.join(cover_item(i, r) for i, r in enumerate(CONC
 assert '<h3 id="concept-reports">' in concept_blk
 INTRO = """  <section class="p-intro" aria-label="Introduction">
     <div class="text">
-      <p class="lede">Creating a new restaurant is a balancing act. You are joining a community and need to fit in, while also bringing something new. Get both right and the locals and the hotel guests end up at the same bar. It takes three steps.</p>
+      <p class="lede">Creating a new restaurant is a balancing act. You are joining a community and need to fit in, while also bringing something new. Get both right and the locals and the hotel guests end up at the same table. It takes three steps.</p>
     </div>
     <ul class="fields three step-row">
       <li><p class="label">Step 1</p><p class="step-go"><a href="#market-strategy">Market strategy and underwriting</a></p></li>
@@ -866,7 +866,7 @@ STEPS = """  <div id="services">
     <h2 id="market-strategy-h">Market strategy and underwriting</h2>
     <div class="step-copy">
       <p>Restaurants are cultural places of belonging and identity. Fine dining in a Midwest suburb is a different experience from fine dining in SoHo.</p>
-      <p>The best way to learn the difference is to go eat, and to talk with the people who run those restaurants and the people who fill them.</p>
+      <p>The best way to learn the difference is to go eat, and to talk with the people who run those restaurants and the people who frequent them.</p>
       <p>Market strategy reports lay out the investment case based on a specific market and restaurant layout. Each takes about two months.</p>
     </div>
 """ + shelf_blk + """  </section>
@@ -894,7 +894,7 @@ STEPS = """  <div id="services">
     <h2 id="asset-management-h">F&amp;B asset management</h2>
     <div class="step-copy">
       <p>A restaurant keeps changing after it opens. Staff turn over, costs move and a new place opens down the street.</p>
-      <p>We stay on. Your F&amp;B asset manager works alongside your operator and checks the restaurant against the pro forma. When costs move or a dish doesn&rsquo;t sell, you see it early and can adjust.</p>
+      <p>We stay on as your F&amp;B asset manager, working alongside your operator and checking the restaurant against the pro forma. When costs move or a dish doesn&rsquo;t sell, we catch it early and help you adjust.</p>
     </div>
 """ + market_blk + """  </section>
   </div>
