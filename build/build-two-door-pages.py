@@ -123,7 +123,7 @@ H = dict(BY['healthcare'],
     # Alex: more confident while warm, his house style.
     # Alex: offense, not defense; say what clients already want.
     # Alex: imagine the client and the problems they want solved, broad enough for any healthcare problem.
-    lede="Health systems and their funders face hard questions about how care reaches people. Why do some patients thrive in a program while others drift away? Why does a service that works on paper struggle on a busy shift? We answer those questions with patients and staff, and give you clear recommendations to act on.",
+    lede="Health systems and their funders face hard questions about how care reaches people. Why do some patients thrive in a program while others drift away? Why does a service that works on paper struggle on a busy shift? The answers come from patients and staff, in clear recommendations you can act on.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
@@ -577,8 +577,8 @@ ABOUT = dict(
     # Dec 24 2026: philosophy section, a draft Alex has not approved yet. Edit the words here.
     turn_h='Finding the way',
     turn=[
-        'Anthropologists have long held that people come to know a place by living in it. They find their way as they go, and they learn things along the way that are hard to see on a map. We took our name from that idea. Wayfarers have a destination in mind. They get there by paying attention to the ground under them, and they change course when they learn something new.',
-        'Plans are good guesses about how people will live with something. The people who use them find out how good. We go to those people early, while there is still time to make the plan better.',
+        'Anthropologists have long held that people come to know a place by living in it. They find their way as they go, and they learn things along the way that are hard to see on a map. The Wayfaring Group takes its name from that idea. Wayfarers have a destination in mind. They get there by paying attention to the ground under them, and they change course when they learn something new.',
+        'Plans are good guesses about how people will live with something. The people who use them find out how good. The best time to talk with those people is early, while there is still time to make the plan better.',
     ],
 )
 paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
@@ -698,7 +698,7 @@ sample_main = f'''<main>
     <div class="text">
       <p class="label"><a href="two-food-and-beverage.html">Food and Beverage</a> &middot; Sample report</p>
       <h1 id="title">A Sample Strategy Report</h1>
-      <p class="lede">This is a full operating review we prepared for a downtown hotel with three outlets. Names, places, and figures have been changed. Flip through to see how we move from research to recommendations.</p>
+      <p class="lede">This is a full operating review prepared for a downtown hotel with three outlets. Names, places, and figures have been changed. Flip through to see how the review moves from research to recommendations.</p>
     </div>
   </section>
   <section class="p-sec book-sec" aria-label="Sample report, {len(pages)} pages">
@@ -816,7 +816,7 @@ assert n == 1
 fb, n = re.subn(r'  <section class="sample".*?</section>\n', '''  <section class="sample" aria-labelledby="sample">
     <div>
       <h2 id="sample">Not sure where to start?</h2>
-      <p>See how our research and strategy reports help owners make decisions.</p>
+      <p>See how research and strategy reports help owners make decisions.</p>
     </div>
     <a class="btn" href="two-sample-report.html">See a sample report</a>
   </section>
@@ -851,7 +851,7 @@ concept_blk = (shelf_section(''.join(cover_item(i, r) for i, r in enumerate(CONC
 assert '<h3 id="concept-reports">' in concept_blk
 INTRO = """  <section class="p-intro" aria-label="Introduction">
     <div class="text">
-      <p class="lede">Creating a new restaurant is a balancing act. You are joining a community and need to fit in, while also bringing something new. Get both right and the locals and the hotel guests end up at the same place. That's our goal. We work through it in three steps.</p>
+      <p class="lede">Creating a new restaurant is a balancing act. You are joining a community and need to fit in, while also bringing something new. Get both right and the locals and the hotel guests end up at the same place. The process has three steps.</p>
     </div>
     <ul class="fields three step-row">
       <li><p class="label">Step 1</p><p class="step-go"><a href="#market-strategy">Market strategy and underwriting</a></p></li>
@@ -866,8 +866,8 @@ STEPS = """  <div id="services">
     <h2 id="market-strategy-h">Market strategy and underwriting</h2>
     <div class="step-copy">
       <p>Restaurants are cultural places of belonging and identity. Fine dining in a Midwest suburb is a different experience from fine dining in SoHo.</p>
-      <p>So we go and eat. We spend time in the restaurants your guests will choose between, with the people who run them and the people who fill them.</p>
-      <p>Our market strategy reports lay out the investment case based on a specific market and restaurant layout. Each takes about two months.</p>
+      <p>The difference is in the restaurants your guests will choose between, and in the people who run them and the people who fill them.</p>
+      <p>Market strategy reports lay out the investment case based on a specific market and restaurant layout. Each takes about two months.</p>
     </div>
 """ + shelf_blk + """  </section>
 
@@ -875,14 +875,14 @@ STEPS = """  <div id="services">
     <p class="label">Step 2</p>
     <h2 id="concept-h">Concept and opening</h2>
     <div class="step-copy">
-      <p>Restaurants worth mentioning have a point of view. It shows in the brand, the space, the recipes, service ware, and the training. We provide a concierge process, putting them all together in the context of the market insights and financial goals.</p>
+      <p>Restaurants worth mentioning have a point of view. It shows in the brand, the space, the recipes, service ware, and the training. A concierge process puts them all together in the context of the market insights and financial goals.</p>
     </div>
     <div class="shon">
       <div class="shon-img"><img src="photos/shon-dunes.jpg" alt="Chef Shon Foster in his apron on the red sand dunes near Kanab, Utah" width="1500" height="844" loading="lazy"></div>
       <div class="shon-text">
         <p class="label">Creative director</p>
         <h3 id="shon"><a href="https://www.chefshon.com/" target="_blank" rel="noopener">Chef Shon Foster</a></h3>
-        <p>Shon<a class="fn-ref" href="#shon-note" aria-describedby="shon-note">*</a> owns and operates three restaurants in southern Utah and has made these decisions many times, with his own money. As our creative director, he develops the menu with your kitchen and staff in mind. A dish has to make sense on the menu and on a busy night.</p>
+        <p>Shon<a class="fn-ref" href="#shon-note" aria-describedby="shon-note">*</a> owns and operates three restaurants in southern Utah and has made these decisions many times, with his own money. As creative director, he develops the menu with your kitchen and staff in mind. A dish has to make sense on the menu and on a busy night.</p>
         <p class="shon-links"><a href="https://www.instagram.com/chefshon/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/pub/shon-foster/1b/464/27a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.chefshon.com/" target="_blank" rel="noopener">chefshon.com</a></p>
       </div>
     </div>
@@ -894,7 +894,7 @@ STEPS = """  <div id="services">
     <h2 id="asset-management-h">F&amp;B asset management</h2>
     <div class="step-copy">
       <p>A restaurant keeps changing after it opens. Staff turn over, costs move and a new place opens down the street.</p>
-      <p>We stay on. As your F&amp;B asset manager we work alongside your operator and compare the restaurant&rsquo;s performance with the pro forma. When costs change or a dish sells differently than we expected, we help you decide what to adjust and what to keep.</p>
+      <p>We stay on. Your F&amp;B asset manager works alongside your operator and compares the restaurant&rsquo;s performance with the pro forma. When costs change or a dish sells differently than expected, you have the numbers to decide which dishes and prices to change.</p>
     </div>
 """ + market_blk + """  </section>
   </div>
