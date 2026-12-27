@@ -32,7 +32,7 @@ SITE = 'https://thewayfaringgroup.com/'
 # the yellow header with the logo for home and About, each field page's hero photo, and page 1 of each report.
 OG_IMAGE = {'index.html': 'home-v2.jpg', 'about.html': 'home-v2.jpg', 'food-and-beverage.html': 'food-and-beverage-v3.jpg',
             'healthcare.html': 'healthcare-v2.jpg', 'environment.html': 'environment-v2.jpg',
-            'publications.html': 'home-v2.jpg', 'sample-report.html': 'sample-report.jpg'}
+            'publications.html': 'home-v2.jpg', 'sample-report.html': 'sample-report-v2.jpg'}
 for _f in glob.glob(os.path.join(SRC, 'two-report-*.html')):
     _dst = os.path.basename(_f)[4:]
     OG_IMAGE[_dst] = _dst.replace('.html', '.jpg')

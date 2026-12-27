@@ -304,9 +304,12 @@ FNB_REPORTS = [
     # Alex, Dec 18 2026: all F&B samples are de-identified. No places, clients or hotels.
     # Dec 22 2026: covers from Alex's Canva versions of the nine sample reports (first page). Scenarios and Beacon use the saved web covers,
     # because their Canva first pages show an empty photo panel. Full PDFs go up later (LINKS_LIVE off), and never into this public repo.
-    dict(slug='rooftop-strategy', art='photos/covers/rooftop.jpg', place='De-identified sample', title='Rooftop F&B Strategy Report', source='For a hotel in development'),
+    # Dec 27 2026, on Alex's ask: the Rooftop report as a flip-through (page images only; de-identified F&B samples get no PDF in this public repo).
+    dict(slug='rooftop-strategy', art='photos/covers/rooftop-report.jpg', place='De-identified sample', title='Rooftop F&B Strategy Report', source='For a hotel in development',
+         link='two-report-rooftop-strategy.html', pages='rooftop-strategy', lede='For a lifestyle hotel in a high-growth suburban market.',
+         field=('two-food-and-beverage', 'Food and Beverage')),
     dict(slug='rooftop-scenarios', art='photos/covers/scenarios.jpg', place='De-identified sample', title='Two Positioning Scenarios for a Rooftop Restaurant', source='For a hotel rooftop'),
-    dict(slug='beacon-strategy', art='photos/covers/three-outlet-dec23.jpg', link='two-sample-report.html', place='De-identified sample', title='The Beacon Hotel F&B Strategy Report', source='For a three-outlet hotel'),
+    dict(slug='beacon-strategy', art='photos/covers/beacon-report.jpg', link='two-sample-report.html', place='De-identified sample', title='The Beacon Hotel F&B Strategy Report', source='For a three-outlet hotel'),
 ]
 # Dec 24 2026, on Alex's ask: concept development reports under step 2 (Concept and opening), each a flip-through with a locked PDF.
 CONCEPT_REPORTS = [
@@ -794,7 +797,7 @@ out = out.replace('</body>', book_js + '</body>')
 open('two-sample-report.html', 'w').write(out)
 
 # N4: each finished report gets its own flip-through page, built like the sample report, with a PDF download beside it.
-for r in REPORTS + HC_REPORTS + CONCEPT_REPORTS:
+for r in REPORTS + HC_REPORTS + CONCEPT_REPORTS + FNB_REPORTS:
     if not r.get('pages'):
         continue
     rp = sorted(glob.glob(f'reports/{r["pages"]}/p-*.jpg'))
