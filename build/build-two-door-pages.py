@@ -313,6 +313,11 @@ CONCEPT_REPORTS = [
          link='two-report-boise-post.html', pages='boise-post', pdf='reports/boise-post/TWG-Developing-The-Boise-Post.pdf', landscape=True,
          lede='A shared plates concept on the 16th floor of the AC Marriott in downtown Boise.',
          field=('two-food-and-beverage', 'Food and Beverage')),
+    # Dec 27 2026, on Alex's ask: Cielito beside The Boise Post.
+    dict(slug='cielito', art='photos/covers/cielito-report.jpg', place='Scottsdale, Arizona', title='Developing Cielito',
+         link='two-report-cielito.html', pages='cielito', pdf='reports/cielito/TWG-Developing-Cielito.pdf', landscape=True,
+         lede='A Northwest Mexican rooftop restaurant at the AC Hotel in Old Town Scottsdale.',
+         field=('two-food-and-beverage', 'Food and Beverage')),
 ]
 # Dec 18 2026: peer-reviewed publications copied from Alex's academic CV (Webb_CV_Academic_Full, April 2026), with plain doi.org links.
 # fields: which page lists the paper (hc = Healthcare, env = Environment). Alex to check the split.
