@@ -94,11 +94,11 @@ html = html.replace('<ul class="outlets">', '<ul class="outlets wall">')
 VENUES = {
     'Cielito': ('https://www.cielitoscottsdale.com/', 'Marriott AC Hotel', 'Opened 2026', []),
     'The Boise Post': ('https://www.marriott.com/en-us/hotels/boicd-ac-hotel-boise-downtown/dining/', 'Marriott AC / Element Hotel', 'Opened 2026', []),
-    'Anthera': ('https://www.anthera.co/', 'Hilton Curio Collection', 'New concept, 2025', []),
-    'Añu': ('https://www.exploretock.com/au-restaurant-springdale/', 'Hilton Tapestry Collection', 'Opened 2025', []),
+    'Anthera': ('https://www.anthera.co/', 'Cliffrose Springdale', 'New concept, 2025', []),
+    'Añu': ('https://www.exploretock.com/au-restaurant-springdale/', 'Hotel De Novo', 'Opened 2025', []),
     'Sego': ('https://www.segokanab.com/', 'Canyons Boutique Hotel', 'Opened 2015',
              ['Best New Concept, Utah Restaurant Association, 2018']),
-    'Wood.Ash.Rye': ('https://www.marriott.com/en-us/hotels/sguak-the-advenire-autograph-collection/dining/', 'Marriott Autograph Collection', 'Opened 2020',
+    'Wood.Ash.Rye': ('https://www.marriott.com/en-us/hotels/sguak-the-advenire-autograph-collection/dining/', 'The Advenire', 'Opened 2020',
                      ['Concept of the Year, Utah Restaurant Association, 2021', 'Best of State, American Artisan, 2023 and 2026']),
 }
 for name, (url, hotel, year, awards) in VENUES.items():
