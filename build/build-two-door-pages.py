@@ -159,7 +159,8 @@ HC_HERO = [('photos/he-hero-belize-aerial.jpg', 'Coastal wetland and a town in B
 # Dec 22 2026: Alex picked these two free Unsplash photos so the field pages no longer repeat home page photos.
 # Healthcare: Joel Muniz, Los Angeles (unsplash.com/photos/3k3l2brxmwQ). F&B: Lens Fables (unsplash.com/photos/c2MwVAFeBcQ).
 HC_PH_HERO = [('photos/hc-hero-food-distribution.jpg', 'Volunteers pass canned food and bananas along a table at a food distribution in Los Angeles')]
-FNB_HERO = [('photos/fnb-hero-bartender.jpg', 'A bartender works behind a bar with beer taps and two poured beers')]
+# Dec 27 2026, Alex's pick: a photo from The Boise Post in place of the stock bartender.
+FNB_HERO = [('photos/fnb-hero-boise-post.jpg', 'Grilled shrimp, olives, croquettes and a cocktail on a wooden table at The Boise Post')]
 
 def still_hero(html, stills):
     """Swap the page's opening (title block, then video) for a full photo with the title set over it, then the lede."""
