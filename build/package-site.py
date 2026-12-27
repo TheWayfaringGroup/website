@@ -30,7 +30,7 @@ for f in sorted(glob.glob(os.path.join(SRC, 'two-report-*.html'))):
 SITE = 'https://thewayfaringgroup.com/'
 # Dec 27 2026: Alex saw old video frames in text-message link previews. New share images, with new names so apps fetch them fresh:
 # the yellow header with the logo for home and About, each field page's hero photo, and page 1 of each report.
-OG_IMAGE = {'index.html': 'home-v2.jpg', 'about.html': 'home-v2.jpg', 'food-and-beverage.html': 'food-and-beverage-v2.jpg',
+OG_IMAGE = {'index.html': 'home-v2.jpg', 'about.html': 'home-v2.jpg', 'food-and-beverage.html': 'food-and-beverage-v3.jpg',
             'healthcare.html': 'healthcare-v2.jpg', 'environment.html': 'environment-v2.jpg',
             'publications.html': 'home-v2.jpg', 'sample-report.html': 'sample-report.jpg'}
 for _f in glob.glob(os.path.join(SRC, 'two-report-*.html')):
