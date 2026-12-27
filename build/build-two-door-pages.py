@@ -125,7 +125,7 @@ H = dict(BY['healthcare'],
     # Alex: more confident while warm, his house style.
     # Alex: offense, not defense; say what clients already want.
     # Alex: imagine the client and the problems they want solved, broad enough for any healthcare problem.
-    lede="Every new program is a chance to do more with what you have. Design it around patients and staff, and good ideas become good care.",
+    lede="Every new program is a chance to do more with what you have. Designing it around patients and staff helps good ideas become good care.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
