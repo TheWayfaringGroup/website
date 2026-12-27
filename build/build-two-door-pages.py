@@ -299,9 +299,9 @@ HC_REPORTS = [
          lede='How Spanish-speaking patients rated four methods of interpretation.',
          field=('two-healthcare', 'Healthcare'), source='With Tampa General Hospital'),
     # Dec 27 2026, on Alex's ask: the NSF pandemic prevention workshop analysis, flip-through with a locked PDF.
-    dict(slug='pandemic-prevention', art='photos/covers/pandemic-prevention-report.jpg', place='A national online workshop', year='2021', title='Human Behavior and Pandemic Prevention',
+    dict(slug='pandemic-prevention', art='photos/covers/pandemic-prevention-report-v2.jpg', place='A national online symposium', year='2021', title='Human Behavior and Pandemic Prevention',
          link='two-report-pandemic-prevention.html', pages='pandemic-prevention', pdf='reports/pandemic-prevention/TWG-Human-Behavior-and-Pandemic-Prevention.pdf', portrait=True,
-         lede='Goals and barriers described at a national workshop in 2021.',
+         lede='Trust and community work, from a 2021 NSF symposium to today.',
          field=('two-healthcare', 'Healthcare'), source='Funded by the National Science Foundation'),
 ]
 # Dec 18 2026: F&B market strategy reports. Titles from each report's cover with the client's name left off.

@@ -38,6 +38,7 @@ for _f in glob.glob(os.path.join(SRC, 'two-report-*.html')):
     OG_IMAGE[_dst] = _dst.replace('.html', '.jpg')
 # Dec 27 2026, evening: new Rooftop title on page 1, so a new image name for link previews.
 OG_IMAGE['report-rooftop-strategy.html'] = 'report-rooftop-strategy-v2.jpg'
+OG_IMAGE['report-pandemic-prevention.html'] = 'report-pandemic-prevention-v2.jpg'
 # Footer columns (Dec 17 2026): each practice with its samples underneath, then About us and Contact us.
 # Three fields (Dec 18 2026): Healthcare links its publications, Environment its reports, About the full publications list.
 HCP = open(os.path.join(SRC, 'two-healthcare.html'), encoding='utf-8').read()
