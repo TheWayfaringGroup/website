@@ -28,9 +28,14 @@ DIRS = ['sample-report', 'og']
 for f in sorted(glob.glob(os.path.join(SRC, 'two-report-*.html'))):
     PAGES[os.path.basename(f)] = os.path.basename(f)[4:]
 SITE = 'https://thewayfaringgroup.com/'
-OG_IMAGE = {'index.html': 'home.jpg', 'about.html': 'home.jpg', 'food-and-beverage.html': 'food-and-beverage.jpg',
-            'healthcare.html': 'health-and-environment.jpg', 'environment.html': 'health-and-environment.jpg',
-            'publications.html': 'home.jpg', 'sample-report.html': 'sample-report.jpg'}
+# Dec 27 2026: Alex saw old video frames in text-message link previews. New share images, with new names so apps fetch them fresh:
+# the yellow header with the logo for home and About, each field page's hero photo, and page 1 of each report.
+OG_IMAGE = {'index.html': 'home-v2.jpg', 'about.html': 'home-v2.jpg', 'food-and-beverage.html': 'food-and-beverage-v2.jpg',
+            'healthcare.html': 'healthcare-v2.jpg', 'environment.html': 'environment-v2.jpg',
+            'publications.html': 'home-v2.jpg', 'sample-report.html': 'sample-report.jpg'}
+for _f in glob.glob(os.path.join(SRC, 'two-report-*.html')):
+    _dst = os.path.basename(_f)[4:]
+    OG_IMAGE[_dst] = _dst.replace('.html', '.jpg')
 # Footer columns (Dec 17 2026): each practice with its samples underneath, then About us and Contact us.
 # Three fields (Dec 18 2026): Healthcare links its publications, Environment its reports, About the full publications list.
 HCP = open(os.path.join(SRC, 'two-healthcare.html'), encoding='utf-8').read()
@@ -81,7 +86,7 @@ def head_tags(html, dst):
         f'<meta property="og:title" content="{title}">',
         f'<meta property="og:description" content="{desc}">',
         f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:image" content="{SITE}og/{OG_IMAGE.get(dst, "health-and-environment.jpg")}">',
+        f'<meta property="og:image" content="{SITE}og/{OG_IMAGE.get(dst, "home-v2.jpg")}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
@@ -91,7 +96,7 @@ def head_tags(html, dst):
         # Add the LinkedIn company page URL to sameAs once it exists. No phone or street address: the site shows neither.
         tags += '\n' + '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"The Wayfaring Group","url":"https://thewayfaringgroup.com/",
-"logo":"https://thewayfaringgroup.com/logo/TWG_Logo_400.png","image":"https://thewayfaringgroup.com/og/home.jpg",
+"logo":"https://thewayfaringgroup.com/logo/TWG_Logo_400.png","image":"https://thewayfaringgroup.com/og/home-v2.jpg",
 "description":"Research and strategy for better decisions in food and beverage, health, and the environment.",
 "email":"contact@thewayfaringgroup.com",
 "address":{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"},
