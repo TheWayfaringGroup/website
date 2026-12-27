@@ -103,7 +103,9 @@ VENUES = {
 }
 for name, (url, hotel, year, awards) in VENUES.items():
     pat = re.compile(r'(<h3 class="mark">)(<img [^>]*alt="' + re.escape(e(name)) + r'"[^>]*>)(</h3><p class="label">[^<]*</p>)')
-    extra = f'<p class="venue">{e(hotel)}<br>{e(year)}</p>' + ''.join(f'<p class="venue award">{e(x)}</p>' for x in awards)
+    hparts = hotel.split(', ')
+    hotel_html = e(hparts[0]) + ''.join(f'<br><span style="white-space:nowrap">{e(x)}</span>' for x in hparts[1:])
+    extra = f'<p class="venue">{hotel_html}<br>{e(year)}</p>' + ''.join(f'<p class="venue award">{e(x)}</p>' for x in awards)
     html, n = pat.subn(lambda m: f'{m.group(1)}<a href="{url}" target="_blank" rel="noopener">{m.group(2)}</a>{m.group(3)}{extra}', html)
     assert n == 1, name
 html = html.replace('<h2 id="market">In market</h2>', '<h2 id="market">Open and operating</h2>\n    <p class="sec-lede">Concepts we have opened with Chef Shon Foster.</p>')
