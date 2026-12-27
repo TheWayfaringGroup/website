@@ -92,8 +92,8 @@ html = html.replace('<ul class="outlets">', '<ul class="outlets wall">')
 # Every cell confirmed by Alex. Anthera was rebuilt from the concept up in 2025 and kept only its name.
 # OpenTable Diners' Choice is a diner rating, not an award, and is left off.
 VENUES = {
-    'Cielito': ('https://www.cielitoscottsdale.com/', 'Marriott AC Hotel', 'Opened 2026', []),
-    'The Boise Post': ('https://www.marriott.com/en-us/hotels/boicd-ac-hotel-boise-downtown/dining/', 'Marriott AC / Element Hotel', 'Opened 2026', []),
+    'Cielito': ('https://www.cielitoscottsdale.com/', 'AC Hotel by Marriott', 'Opened 2026', []),
+    'The Boise Post': ('https://www.marriott.com/en-us/hotels/boicd-ac-hotel-boise-downtown/dining/', 'AC Hotel and Element by Marriott', 'Opened 2026', []),
     'Anthera': ('https://www.anthera.co/', 'Cliffrose Springdale', 'New concept, 2025', []),
     'Añu': ('https://www.exploretock.com/au-restaurant-springdale/', 'Hotel De Novo', 'Opened 2025', []),
     'Sego': ('https://www.segokanab.com/', 'Canyons Boutique Hotel', 'Opened 2015',
