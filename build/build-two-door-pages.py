@@ -456,7 +456,7 @@ def recent(f):
         by = {r['slug']: r for r in f['reports']}
         # Alex: the headings needn't be so big, so they match the F&B report headings (h3).
         return ''.join(re.sub(r'<h2 (id="[^"]*")>(.*?)</h2>', r'<h3 \1>\2</h3>', shelf_section(''.join(cover_item(i, by[x]) for i, x in enumerate(slugs)), label='Selected case studies',
-                                     heading=h, lede=l, sid=sid)) for h, l, slugs, sid in f['groups'])
+                                     heading=h, lede=l, sid=sid)).replace('<ul class="reports">', '<ul class="reports reports-few">') for h, l, slugs, sid in f['groups'])
     out = shelf(f['reports'], f['pubs'], f['places'], lede=f.get('shelf_lede'))
     if LINKS_LIVE and f['reports']:
         return out
