@@ -448,6 +448,10 @@ def shelf(reports, pubs, places, all_link=True, lede=None):
 
 def recent(f):
     """Reports, the Recent work panel, publications, then places. The panel stays until the covers carry their own lines."""
+    if f.get('groups'):
+        by = {r['slug']: r for r in f['reports']}
+        return ''.join(shelf_section(''.join(cover_item(i, by[x]) for i, x in enumerate(slugs)), label='Selected case studies',
+                                     heading=h, lede=l, sid=sid) for h, l, slugs, sid in f['groups'])
     out = shelf(f['reports'], f['pubs'], f['places'], lede=f.get('shelf_lede'))
     if LINKS_LIVE and f['reports']:
         return out
@@ -486,6 +490,9 @@ def cards_for(names, heading='What we do'):
 FIELDS = [
     dict(slug='two-healthcare', tag='Healthcare', title=H['title'], desc=H['desc'], lede=H['lede'], scene=H['scene'],
          cards=[], reports=HC_REPORTS,  # card texts kept in CARDS
+         # Dec 27 2026, on Alex's yes: Healthcare reports split by service, like the F&B steps.
+         groups=[('Program Evaluation', '', ['food-rx'], 'shelf'),
+                 ('Patient Experience Research', '', ['ed-communication', 'ed-interpretation'], 'patient-experience')],
          # Alex, Dec 18 2026: no places, no shelf line, no publications list on Healthcare.
          pubs=[], places=[], shelf_lede='', case_from=H,
          hero=HC_PH_HERO, subject='Healthcare', ask='Tell us about your project'),
