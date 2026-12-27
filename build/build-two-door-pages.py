@@ -815,14 +815,8 @@ fnb_shelf = shelf_section(''.join(cover_item(i, r) for i, r in enumerate(FNB_REP
 # Alex, Dec 18 2026: Open and operating comes first, then the strategy reports.
 fb, n = re.subn(r'(  <section class="sample")', lambda m: fnb_shelf + m.group(1), fb)
 assert n == 1
-fb, n = re.subn(r'  <section class="sample".*?</section>\n', '''  <section class="sample" aria-labelledby="sample">
-    <div>
-      <h2 id="sample">Not sure where to start?</h2>
-      <p>See how research and strategy reports help owners make decisions.</p>
-    </div>
-    <a class="btn" href="two-sample-report.html">See a sample report</a>
-  </section>
-''', fb, flags=re.S)
+# Dec 27 2026: Alex asked to remove the sample report box at the bottom of the F&B page.
+fb, n = re.subn(r'  <section class="sample".*?</section>\n', '', fb, flags=re.S)
 assert n == 1
 # Dec 23 2026, evening: Alex's edit notes. The page is organized around three numbered steps. Copy is Alex's, pasted exactly.
 fb, n = re.subn(r'\s*<p class="lead-by">.*?</p>', '', fb, count=1, flags=re.S)
