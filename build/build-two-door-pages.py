@@ -92,13 +92,13 @@ html = html.replace('<ul class="outlets">', '<ul class="outlets wall">')
 # Every cell confirmed by Alex. Anthera was rebuilt from the concept up in 2025 and kept only its name.
 # OpenTable Diners' Choice is a diner rating, not an award, and is left off.
 VENUES = {
-    'Cielito': ('https://www.cielitoscottsdale.com/', 'AC Hotel Scottsdale Old Town', 'Opened 2026', []),
-    'The Boise Post': ('https://www.marriott.com/en-us/hotels/boicd-ac-hotel-boise-downtown/dining/', 'AC Hotel and Element by Marriott Boise Downtown', 'Opened 2026', []),
-    'Anthera': ('https://www.anthera.co/', 'Cliffrose Springdale, Curio Collection by Hilton', 'New concept, 2025', []),
-    'Añu': ('https://www.exploretock.com/au-restaurant-springdale/', 'Hotel De Novo, Tapestry Collection by Hilton', 'Opened 2025', []),
+    'Cielito': ('https://www.cielitoscottsdale.com/', 'Marriott AC Hotel', 'Opened 2026', []),
+    'The Boise Post': ('https://www.marriott.com/en-us/hotels/boicd-ac-hotel-boise-downtown/dining/', 'Marriott AC / Element Hotel', 'Opened 2026', []),
+    'Anthera': ('https://www.anthera.co/', 'Hilton Curio Collection', 'New concept, 2025', []),
+    'Añu': ('https://www.exploretock.com/au-restaurant-springdale/', 'Hilton Tapestry Collection', 'Opened 2025', []),
     'Sego': ('https://www.segokanab.com/', 'Canyons Boutique Hotel', 'Opened 2015',
              ['Best New Concept, Utah Restaurant Association, 2018']),
-    'Wood.Ash.Rye': ('https://www.marriott.com/en-us/hotels/sguak-the-advenire-autograph-collection/dining/', 'The Advenire, Autograph Collection', 'Opened 2020',
+    'Wood.Ash.Rye': ('https://www.marriott.com/en-us/hotels/sguak-the-advenire-autograph-collection/dining/', 'Marriott Autograph Collection', 'Opened 2020',
                      ['Concept of the Year, Utah Restaurant Association, 2021', 'Best of State, American Artisan, 2023 and 2026']),
 }
 for name, (url, hotel, year, awards) in VENUES.items():
