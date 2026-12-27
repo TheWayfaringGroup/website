@@ -60,6 +60,7 @@ FOOT_NAV = """  <nav class="foot-nav" aria-label="Footer">
       <p><a href="two-report-food-rx.html">Food Prescription Program Evaluation</a></p>
       <p><a href="two-report-ed-communication.html">Communication and Patient Satisfaction in the ED</a></p>
       <p><a href="two-report-ed-interpretation.html">Language Interpretation and Patient Satisfaction in the ED</a></p>
+      <p><a href="two-report-pandemic-prevention.html">Human Behavior and Pandemic Prevention</a></p>
     </div>
     <div class="foot-col">
       <p class="foot-head"><a href="two-environment.html">Environment</a></p>
