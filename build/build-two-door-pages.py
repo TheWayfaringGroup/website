@@ -305,11 +305,14 @@ FNB_REPORTS = [
     # Dec 22 2026: covers from Alex's Canva versions of the nine sample reports (first page). Scenarios and Beacon use the saved web covers,
     # because their Canva first pages show an empty photo panel. Full PDFs go up later (LINKS_LIVE off), and never into this public repo.
     # Dec 27 2026, on Alex's ask: the Rooftop report as a flip-through (page images only; de-identified F&B samples get no PDF in this public repo).
-    dict(slug='rooftop-strategy', art='photos/covers/rooftop-report.jpg', place='De-identified sample', title='Rooftop F&B Strategy Report', source='For a hotel in development',
-         link='two-report-rooftop-strategy.html', pages='rooftop-strategy', lede='For a lifestyle hotel in a high-growth suburban market.',
+    # Dec 27 2026, evening: Alex sent all three underwriting reports with new titles; Two Scenarios now a flip-through too.
+    dict(slug='rooftop-strategy', art='photos/covers/rooftop-report-v2.jpg', place='De-identified sample', title='Underwriting a New Hotel Restaurant and Banquet Space', source='For a hotel in development',
+         link='two-report-rooftop-strategy.html', pages='rooftop-strategy', lede='Market strategy and pro forma for a rooftop in a high-growth suburb.',
          field=('two-food-and-beverage', 'Food and Beverage')),
-    dict(slug='rooftop-scenarios', art='photos/covers/scenarios.jpg', place='De-identified sample', title='Two Positioning Scenarios for a Rooftop Restaurant', source='For a hotel rooftop'),
-    dict(slug='beacon-strategy', art='photos/covers/beacon-report.jpg', link='two-sample-report.html', place='De-identified sample', title='The Beacon Hotel F&B Strategy Report', source='For a three-outlet hotel'),
+    dict(slug='two-scenarios', art='photos/covers/scenarios-report.jpg', place='De-identified sample', title='Two Positioning Scenarios for a Hotel Outlet', source='For a hotel rooftop',
+         link='two-report-two-scenarios.html', pages='two-scenarios', lede='A midmarket and an upscale option for a hotel rooftop, compared side by side, with the market evidence to choose between them.',
+         field=('two-food-and-beverage', 'Food and Beverage')),
+    dict(slug='beacon-strategy', art='photos/covers/beacon-report-v2.jpg', link='two-sample-report.html', place='De-identified sample', title='Finding Growth in an Established Hotel', source='For a three-outlet hotel'),
 ]
 # Dec 24 2026, on Alex's ask: concept development reports under step 2 (Concept and opening), each a flip-through with a locked PDF.
 CONCEPT_REPORTS = [
@@ -716,7 +719,7 @@ sample_main = f'''<main>
   <section class="p-intro" aria-labelledby="title">
     <div class="text">
       <p class="label"><a href="two-food-and-beverage.html">Food and Beverage</a> &middot; Sample report</p>
-      <h1 id="title">A Sample Strategy Report</h1>
+      <h1 id="title">Finding Growth in an Established Hotel</h1>
       <p class="lede">This is a full operating review prepared for a downtown hotel with three outlets. Names, places, and figures have been changed. Flip through to see how the review moves from research to recommendations.</p>
     </div>
   </section>
@@ -790,7 +793,7 @@ book_js_letter = book_js_letter.replace("wrap.style.maxWidth = Math.floor(vh / 0
     "wrap.style.maxWidth = Math.floor(Math.min(vh, Math.floor(wrap.clientWidth / 2) * 792 / 612) / 0.7727) + 'px';")
 assert 'wrap.clientWidth / 2' in book_js_letter
 out = re.sub(r'<main>.*</main>', lambda m: sample_main, shell, flags=re.S)
-out = re.sub(r'<title>.*?</title>', '<title>Sample Report | The Wayfaring Group</title>', out)
+out = re.sub(r'<title>.*?</title>', '<title>Finding Growth in an Established Hotel | The Wayfaring Group</title>', out)
 out = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A de-identified hotel food and beverage operating review by The Wayfaring Group.">', out)
 out = re.sub(r'<style>.*?</style>\n', '', out, flags=re.S)
 out = out.replace('</body>', book_js + '</body>')
