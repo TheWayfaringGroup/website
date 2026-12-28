@@ -125,7 +125,9 @@ H = dict(BY['healthcare'],
     # Alex: more confident while warm, his house style.
     # Alex: offense, not defense; say what clients already want.
     # Alex: imagine the client and the problems they want solved, broad enough for any healthcare problem.
-    lede="Every new program is a chance to do more with what you have. Designing it around patients and staff helps good ideas become good care.",
+    # Dec 28 2026, Alex: start from the client. The Dec 24 line now lives on the home page in other words:
+    # "Every new program is a chance to do more with what you have. Designing it around patients and staff helps good ideas become good care."
+    lede="You started the program to help people. Patients and staff can tell you where it’s working and where it could do more.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
@@ -138,8 +140,9 @@ H = dict(BY['healthcare'],
 )
 C = dict(BY['community-engagement'],
     tag='Environment', title='Bringing Communities into Environmental Projects',
-    # Dec 24 2026: Alex's own wording.
-    lede='Communities are naturally diverse, with different relationships to their environment and different ideas of well-being. Bring people together early, and those differences become creative friction that helps projects meet environmental, financial and social goals at once.',
+    # Dec 28 2026, Alex: less tell-y, from the client's side. His Dec 24 wording, kept here in case he wants it back:
+    # 'Communities are naturally diverse, with different relationships to their environment and different ideas of well-being. Bring people together early, and those differences become creative friction that helps projects meet environmental, financial and social goals at once.'
+    lede="People love the same place for different reasons. That’s where the good ideas are.",
     services=[('Listening sessions and walking interviews', ''), ('Household and community surveys', ''), ('Participatory mapping', ''), ('Facilitated working sessions', ''), ('A public summary of what residents said and what changed', '')],
     case='Engineers on a coastal resilience project wanted community priorities in the design from the start. We ran participatory mapping and working sessions with residents, and translated the results into design criteria the engineers could use.',
 )
@@ -436,7 +439,7 @@ def cover_item(i, r):
         if LINKS_LIVE:
             rows.append(f'<a class="more" href="{report_href(r)}">Open the report</a>')
         return '      <li>\n' + ''.join(f'        {x}\n' for x in rows) + '      </li>\n'
-def shelf(reports, pubs, places, all_link=True, lede=None):
+def shelf(reports, pubs, places, all_link=True, lede=None, heading=None):
     items = ''.join(cover_item(i, r) for i, r in enumerate(reports))
     publist = pubs
     pubs = ''
@@ -450,7 +453,7 @@ def shelf(reports, pubs, places, all_link=True, lede=None):
 {more}  </section>
 '''
     funded = f'    <div><p class="label">Funded by</p><p>{" &middot; ".join(e(x) for x in FUNDERS)}</p></div>\n' if FUNDERS else ''
-    shelf_sec = shelf_section(items, lede=lede) if reports else ''
+    shelf_sec = shelf_section(items, heading=heading, lede=lede) if reports else ''
     if not places and not funded:
         return shelf_sec + pubs
     return f'''{shelf_sec}{pubs}  <section class="reach" aria-label="{"Places and funders" if FUNDERS else "Places"}">
@@ -465,7 +468,7 @@ def recent(f):
         # Alex: the headings needn't be so big, so they match the F&B report headings (h3).
         return ''.join(re.sub(r'<h2 (id="[^"]*")>(.*?)</h2>', r'<h3 \1>\2</h3>', shelf_section(''.join(cover_item(i, by[x]) for i, x in enumerate(slugs)), label='Selected case studies',
                                      heading=h, lede=l, sid=sid)).replace('<ul class="reports">', '<ul class="reports reports-few">') for h, l, slugs, sid in f['groups'])
-    out = shelf(f['reports'], f['pubs'], f['places'], lede=f.get('shelf_lede'))
+    out = shelf(f['reports'], f['pubs'], f['places'], lede=f.get('shelf_lede'), heading=f.get('shelf_heading'))
     if LINKS_LIVE and f['reports']:
         return out
     # Dec 18 2026: the Recent work panel is off the field pages (case() returns nothing).
@@ -504,9 +507,11 @@ FIELDS = [
     dict(slug='two-healthcare', tag='Healthcare', title=H['title'], desc=H['desc'], lede=H['lede'], scene=H['scene'],
          cards=[], reports=HC_REPORTS,  # card texts kept in CARDS
          # Dec 27 2026, on Alex's yes: Healthcare reports split by service, like the F&B steps.
-         groups=[('Program Evaluation', '', ['food-rx'], 'shelf'),
-                 ('Patient Experience Research', '', ['ed-communication', 'ed-interpretation'], 'patient-experience'),
-                 ('Public Health Planning', '', ['pandemic-prevention'], 'public-health')],
+         # Dec 28 2026, Alex: a blurb under each heading, general to the kind of work (not to the reports shown).
+         # Three moves each: a plain statement about the subject, what learning it requires, what the report gives.
+         groups=[('Program Evaluation', "Health programs are a set of small routines that depend on whether people can keep them. Learning the daily rhythms of patients and staff requires a systematic understanding of human behavior. Program evaluations pair outcome measures with interviews and observation. They lay out where programs work and where they can do more.", ['food-rx'], 'shelf'),
+                 ('Patient Experience Research', "Patient experience depends on how care is explained as well as how it is delivered. Seeing care as patients do requires listening to them and observing how their visits unfold. Patient experience studies identify where care works for patients and generate ideas for improving it.", ['ed-communication', 'ed-interpretation'], 'patient-experience'),
+                 ('Public Health Planning', "Public health plans depend on large numbers of people changing their behavior. Anticipating those changes requires knowledge of the communities involved and the institutions they trust. Planning studies document community priorities and concerns before plans are set.", ['pandemic-prevention'], 'public-health')],
          # Alex, Dec 18 2026: no places, no shelf line, no publications list on Healthcare.
          pubs=[], places=[], shelf_lede='', case_from=H,
          hero=HC_PH_HERO, subject='Healthcare', ask='Tell us about your project'),
@@ -514,7 +519,8 @@ FIELDS = [
          # Dec 24 2026, Alex: leave the co-design section off for now (card texts kept in CARDS).
          cards=[], cards_heading='Co-designing projects', reports=REPORTS,
          # Alex, Dec 18 2026: publications stay off the field pages; the reports carry the work.
-         pubs=[], places=[], shelf_lede='', case_from=C,
+         # Dec 28 2026, Alex: the shelf is headed by the kind of work, with a blurb on co-design.
+         pubs=[], places=[], shelf_heading='Community Planning', shelf_lede="Environmental projects change places people already know well. In co-design, residents and agencies plan them together, from choosing the site to deciding who runs it. That requires patience and a method. Co-design reports lay out the projects groups propose and the terms they set.", case_from=C,
          hero=HC_HERO, subject='Environment', ask='Tell us about your project'),
 ]
 
@@ -606,11 +612,21 @@ ABOUT = dict(
     turn_h='Finding the way',
     turn=[
         'Wayfaring means finding your way as you go. You know where you’re headed. You ask for directions along the way.',
-        'Most of our clients are about to commit to a plan. People test a plan the day they start using it. That is an expensive day to find out whether it works.',
-        'The people it’s for usually know a good deal already. We go and ask them, then help you plan around their answers.',
+        'Many plans don’t get tested until the day people start using them. That can be an expensive way to find out if they work.',
+        'The people who will live with the result usually know a good deal already. We start with them.',
+    ],
+    # Dec 27 2026, Alex: the About page is for beliefs, not process (the case studies show the work).
+    # Four beliefs in a two-by-two grid under the philosophy. Edit the words here.
+    think_h='How we think',
+    think=[
+        ('Good questions', 'A good question is one where the answer might surprise you. Most projects start with a few assumptions. Those are worth checking early, while they’re still cheap to change.'),
+        ('People and numbers', 'A number means more once you’ve met the people behind it. A story means more once you know how often it comes up.'),
+        ('Differences', 'The people around a project usually want different things from it. Bring them together early and those differences tend to improve the project.'),
+        ('Along the way', 'You plan with the best you know. Then the first day comes and you learn the rest.'),
     ],
 )
 paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
+beliefs = ''.join(f'      <li>\n        <p class="label">{i:02d}</p>\n        <h3>{e(h)}</h3>\n        <p>{e(t)}</p>\n      </li>\n' for i, (h, t) in enumerate(ABOUT['think'], 1))
 # Dec 24 2026, Alex and the main chat: the About page asks the questions clients bring, each linked to the work behind it.
 QUESTIONS = [
     ('How does prescribing fresh fruits and vegetables improve the health of our patients?', 'healthcare.html#shelf'),
@@ -639,10 +655,17 @@ about_page = f"""<!doctype html>
   .p-intro h1{{max-width:20ch;text-wrap:balance;}}
   .p-intro .tagline{{margin:clamp(1.25rem,2.5vw,2rem) 0 clamp(.5rem,1.5vw,1.25rem);font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2;text-wrap:balance;}}
   .nw{{white-space:nowrap;}}
-  .phil{{padding-top:clamp(3rem,7vw,6rem);padding-bottom:clamp(3rem,7vw,6rem);}}
+  .phil{{padding-top:clamp(3rem,7vw,6rem);}}
   .phil .prose{{max-width:36em;}}
   .phil .prose p{{font-size:clamp(1.15rem,1.55vw,1.4rem);line-height:1.6;}}
   .phil .prose p + p{{margin-top:1.4em;}}
+  .creed-sec{{padding-bottom:clamp(1rem,3vw,2.5rem);}}
+  .creed{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.25rem,3.5vw,3.25rem) clamp(2rem,4vw,3.5rem);}}
+  .creed li{{border-top:1.5px solid var(--ink);padding-top:1rem;}}
+  .creed .label{{margin-top:0;}}
+  .creed h3{{margin-top:.5rem;font-size:clamp(1.35rem,1.8vw,1.65rem);line-height:1.15;}}
+  .creed li > p:not(.label){{margin-top:.65rem;font-size:1.0625rem;line-height:1.6;max-width:40ch;}}
+  @media (max-width:700px){{ .creed{{grid-template-columns:1fr;}} }}
   .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
   .doors a{{display:block;border-top:1.5px solid var(--ink);padding-top:1rem;text-decoration:none;color:inherit;}}
   .doors h3{{display:inline;font-size:clamp(1.3rem,1.7vw,1.55rem);line-height:1.15;background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;transition:background-size .25s ease;}}
@@ -679,6 +702,12 @@ about_page = f"""<!doctype html>
     <h2 id="turn">{e(ABOUT['turn_h'])}</h2>
     <div class="prose">
 {paras}    </div>
+  </section>
+
+  <section class="p-sec split creed-sec" aria-labelledby="think">
+    <h2 id="think">{e(ABOUT['think_h'])}</h2>
+    <ol class="creed">
+{beliefs}    </ol>
   </section>
 
   <section class="p-close" aria-labelledby="close">
@@ -718,23 +747,24 @@ shell = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-sample-report
 # Pages are rendered from ../TWG_Sample_Three-Outlet Hotel Operating Review (De-identified).pdf into sample-report/
 # (pdftoppm -scale-to 1400 -jpeg). The flip uses StPageFlip (page-flip 2.0.7) from jsDelivr; without it the pages
 # simply stack and scroll.
-# Dec 27 2026, on Alex's ask: a two-sentence blurb under each report's lede, drafted from the report's own overview.
+# Dec 27 2026, on Alex's ask: a short summary under each report's lede. The first drafts (two sentences, 8:38 PM)
+# were set aside; these are the wording Alex approved later that night. Each opens on who wanted to know what,
+# then gives the findings, with no background and no "we". Edit the words here.
 BLURBS = {
- 'boise-post': "The owners wanted a top-floor restaurant for locals and hotel guests alike. We planned the concept and menu around a small kitchen. The Boise Post opened in May 2026.",
- 'cielito': "The rooftop kitchen in Old Town Scottsdale was about 200 square feet with no hood. We took Cielito from market research through brand, menu and staff training, with most prep in a second kitchen downstairs.",
- 'rooftop-strategy': "A rooftop restaurant and banquet space overlooking a ballpark, for a hotel still in development. We underwrote it at about $2.6 million a year in revenue and a six-year payback.",
- 'two-scenarios': "The owners asked whether their rooftop should be midmarket or upscale. We compared the two with a full market study and a pro forma for each.",
- 'sample': "The recommendations would raise annual food and beverage revenue from $9.2 million to $11.1 million, mostly by repositioning the brasserie for dinner.",
- 'food-rx': "Two clinics gave patients $25 a week in food vouchers, funded by the Humana Foundation. Patients reported modestly less food insecurity and stress. Their interviews led to home delivery.",
- 'ed-communication': "We reviewed 4,940 patient surveys from two emergency departments. Confusion about the visit was the strongest predictor of a negative rating.",
- 'ed-interpretation': "One hundred Spanish-speaking patients rated four ways of interpreting: video, phone, staff and family. Video rated highest, and ratings were higher when the method stayed the same through the visit.",
- 'pandemic-prevention': "At a 2021 NSF symposium, more than 250 researchers and practitioners described how agencies can earn trust before a pandemic. Many barriers came from the systems meant to support the work, such as short funding cycles.",
- 'belize-nbs': "In 2023, 92 people from 40 organizations spent a day in Belize City planning ten mangrove and reef projects. Most groups saw community support as both a challenge and an opportunity.",
- 'kane-county': "The Kane County Commission asked Kanab residents what they wanted their town known for. Across 1,173 survey responses, residents most often named the scenery, and many valued the small-town feel.",
- 'st-thomas-visions': "Five groups of long-term residents described where St. Thomas was headed. Four expected people to respond only once a limit is reached. Many were already working ahead of any crisis.",
+ 'boise-post': "Ownership wanted a top-floor restaurant in downtown Boise that would draw locals as well as hotel guests. The kitchen was small for about 110 seats. Reviews of the city’s leading restaurants shared one complaint, the wait for food and drinks. The menu became shared plates, which leave the kitchen as soon as they’re ready. The Boise Post opened in May 2026.",
+ 'cielito': "Ownership was opening a hotel in Old Town Scottsdale with a restaurant on the roof. The rooftop kitchen was about 200 square feet with no hood. Many of the good restaurants nearby had short menus, while several hotel rooftops drew complaints about slow service and high prices. Cielito opened in February 2026 with a short Northwest Mexican menu and staff trained to make guests feel expected.",
+ 'rooftop-strategy': "The developers of a 142-room hotel wanted to know if a rooftop restaurant and banquet space could be profitable. Most restaurants in the area were chains, while more than half of surveyed residents wanted more fine dining. Diners there preferred comfort and familiar dishes over trendy concepts. The pro forma projects about $2.62 million in annual revenue and a six-year payback.",
+ 'two-scenarios': "Ownership of a hotel under development wanted to know if its rooftop should be midmarket or upscale. The rooftop as designed suited the midmarket option. The upscale option earned more in the pro formas, about $2.69 million a year against $1.96 million. In the local market, service quality was the main difference between the best-reviewed restaurants and the rest.",
+ 'sample': "Ownership of a downtown hotel wanted to know how to improve its brasserie, rooftop bar and banquet business. Revenue from the three had held steady for three years. The review projects annual food and beverage revenue rising from $9.2 million to $11.1 million. Most of the increase comes from repositioning the brasserie for dinner.",
+ 'food-rx': "Two community health clinics wanted to know how their food prescription pilot was working before expanding it. Patients reported modestly less food insecurity and stress, while clinic measurements were mixed. Half redeemed a quarter or less of their $25 weekly vouchers. In interviews, patients described trouble getting to the pantry and valued the staff who asked about their week.",
+ 'ed-communication': "Many emergency departments want to know how staff can improve patients’ experience while crowding and long waits persist. In six years of surveys from two departments, patients who wrote about confusion during their visit were the most likely to rate it negatively. Pain and hallway beds also predicted negative ratings, while hours spent in the department did not. Hallway patients described a lack of privacy and feeling forgotten.",
+ 'ed-interpretation': "Emergency departments have several ways to interpret for Spanish-speaking patients and need to know how patients rate each one. Patients with a video interpreter rated their visit highest, although only 14 of the 100 surveyed had one. Ratings with phone, staff and family interpreters were lower and close together. Patients who kept one method through the visit rated it 80 out of 100, compared with 65 when the method changed.",
+ 'pandemic-prevention': "Public agencies and funders want to know how to support trust with communities before a health emergency. At a 2021 symposium, more than 250 researchers and practitioners wrote that such trust takes time to establish. Many of the barriers they described came from the systems meant to support the work, such as short funding cycles. They wanted communities and social scientists invited from the start.",
+ 'belize-nbs': "Conservation organizations in Belize wanted to know how to plan mangrove and reef projects with the people who live beside them. At a one-day workshop, most groups planned a mangrove project in a place where people live. Groups described community support as both a challenge and an opportunity. Several expected that a restored site could later be cut down or built over.",
+ 'kane-county': "The Kane County Commission asked Kanab residents about the image they wanted for their town before choosing one thing to promote. Residents most often wanted Kanab known for its scenery. Many valued its small-town feel and wanted the town to serve locals as well as visitors. Many also described tension between newcomers and long-term residents.",
+ 'st-thomas-visions': "A local environmental management agency wanted to know how St. Thomas residents expected change to happen. Four of five groups chose a future in which people respond only once a limit is reached. Residents expected the pressure to come from a disaster, an enforced rule or neighbors acting together. Many were already teaching and cleaning beaches ahead of any crisis.",
 }
-# Dec 27 2026, 8:38 PM: Alex, "just resize and skip the blurbs for now". Drafts kept above; set True to show them.
-SHOW_BLURBS = False
+SHOW_BLURBS = True
 import glob
 pages = sorted(glob.glob('sample-report/q-*.jpg'))
 imgs = ''.join(f'      <div class="pg"><img src="{p}" alt="Sample report, page {i}" width="1400" height="788"{' loading="lazy" decoding="async"' if i > 2 else ''}></div>\n'
@@ -744,7 +774,7 @@ sample_main = f'''<main>
     <div class="text">
       <p class="label"><a href="two-food-and-beverage.html">Food and Beverage</a> &middot; Sample report</p>
       <h1 id="title">Finding Growth in an Established Hotel</h1>
-      <p class="lede">This is a full operating review prepared for a downtown hotel with three outlets. Names, places, and figures have been changed. Flip through to see how the review moves from research to recommendations.</p>
+      <p class="lede">This is a full operating review. Names, places, and figures have been changed. Flip through to see how the review moves from research to recommendations.</p>
     </div>
   </section>
   <section class="p-sec book-sec" aria-label="Sample report, {len(pages)} pages">
@@ -1012,14 +1042,14 @@ STEPS = """  <div id="services">
     <p class="label">Step 2</p>
     <h2 id="concept-h">Concept and opening</h2>
     <div class="step-copy">
-      <p>Restaurants worth mentioning have a point of view. It shows in the brand, the space, the recipes, service ware, and the training. A concierge process puts them all together in the context of the market insights and financial goals.</p>
+      <p>Restaurants worth mentioning have a point of view. It shows in the brand, the space, the recipes, service ware, and the training. Our concierge process puts them all together in the context of the market insights and financial goals.</p>
     </div>
     <div class="shon">
       <div class="shon-img"><img src="photos/shon-dunes.jpg" alt="Chef Shon Foster in his apron on the red sand dunes near Kanab, Utah" width="1500" height="844" loading="lazy"></div>
       <div class="shon-text">
         <p class="label">Creative director</p>
         <h3 id="shon"><a href="https://www.chefshon.com/" target="_blank" rel="noopener">Chef Shon Foster</a></h3>
-        <p>Shon<a class="fn-ref" href="#shon-note" aria-describedby="shon-note">*</a> owns and operates three restaurants in southern Utah and has made these decisions many times, with his own money. As creative director, he develops the menu with your kitchen and staff in mind. A dish has to make sense on the menu and on a busy night.</p>
+        <p>Shon is an award-winning chef<a class="fn-ref" href="#shon-note" aria-describedby="shon-note">*</a> who owns and operates three restaurants in southern Utah. He has made these decisions many times, with his own money. As creative director, he develops the menu with your kitchen and staff in mind. A dish has to make sense on the menu and on a busy night.</p>
         <p class="shon-links"><a href="https://www.instagram.com/chefshon/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/pub/shon-foster/1b/464/27a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.chefshon.com/" target="_blank" rel="noopener">chefshon.com</a></p>
       </div>
     </div>

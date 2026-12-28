@@ -101,7 +101,7 @@ def head_tags(html, dst):
         tags += '\n' + '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"The Wayfaring Group","url":"https://thewayfaringgroup.com/",
 "logo":"https://thewayfaringgroup.com/logo/TWG_Logo_400.png","image":"https://thewayfaringgroup.com/og/home-v2.jpg",
-"description":"Research and strategy for food and beverage, health, and the environment.",
+"description":"Research and strategy for food and beverage, healthcare, and the environment.",
 "email":"contact@thewayfaringgroup.com",
 "address":{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"},
 "sameAs":[]}
