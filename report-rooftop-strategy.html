@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Underwriting a New Hotel Restaurant and Banquet Space | The Wayfaring Group</title>
-<meta name="description" content="Underwriting a New Hotel Restaurant and Banquet Space: a report by The Wayfaring Group.">
+<meta name="description" content="A hotel in development planned a rooftop restaurant and banquet space overlooking a ballpark in a fast-growing suburb. We studied the market and its diners, then underwrote the project at about $2.6 million in annual revenue and a six-year payback on $2.15 million of capital.">
 <link rel="canonical" href="https://thewayfaringgroup.com/report-rooftop-strategy.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Wayfaring Group">
 <meta property="og:title" content="Underwriting a New Hotel Restaurant and Banquet Space | The Wayfaring Group">
-<meta property="og:description" content="Underwriting a New Hotel Restaurant and Banquet Space: a report by The Wayfaring Group.">
+<meta property="og:description" content="A hotel in development planned a rooftop restaurant and banquet space overlooking a ballpark in a fast-growing suburb. We studied the market and its diners, then underwrote the project at about $2.6 million in annual revenue and a six-year payback on $2.15 million of capital.">
 <meta property="og:url" content="https://thewayfaringgroup.com/report-rooftop-strategy.html">
 <meta property="og:image" content="https://thewayfaringgroup.com/og/report-rooftop-strategy-v2.jpg">
 <meta property="og:image:width" content="1200">
@@ -51,6 +51,7 @@
       <p class="label"><a href="food-and-beverage.html">Food and Beverage</a> &middot; De-identified sample</p>
       <h1 id="title">Underwriting a New Hotel Restaurant and Banquet Space</h1>
       <p class="lede">Market strategy and pro forma for a rooftop in a high-growth suburb.</p>
+      <p class="blurb">A hotel in development planned a rooftop restaurant and banquet space overlooking a ballpark in a fast-growing suburb. We studied the market and its diners, then underwrote the project at about $2.6 million in annual revenue and a six-year payback on $2.15 million of capital.</p>
     </div>
   </section>
   <section class="p-sec book-sec" aria-label="Underwriting a New Hotel Restaurant and Banquet Space, 37 pages">
@@ -99,6 +100,7 @@
       <button type="button" class="btn book-prev" aria-label="Previous page">&larr; Back</button>
       <span class="book-count" aria-live="polite"></span>
       <button type="button" class="btn book-next" aria-label="Next page">Next &rarr;</button>
+      <button type="button" class="book-big">Read full size</button>
     </div>
   </section>
   <section class="p-close" aria-labelledby="close">
@@ -158,8 +160,9 @@
   var cw = el.parentNode.clientWidth;
   var pf = new St.PageFlip(el, {width: cw, height: Math.round(cw * 0.5625), size: 'stretch',
     minWidth: Math.round(cw * 0.55), maxWidth: cw, minHeight: Math.round(cw * 0.3), maxHeight: Math.round(cw * 0.5625),
-    showCover: false, usePortrait: true, maxShadowOpacity: 0.35, mobileScrollSupport: true, flippingTime: still ? 1 : 800});
+    showCover: false, usePortrait: true, maxShadowOpacity: 0.35, mobileScrollSupport: true, disableFlipByClick: true, flippingTime: still ? 1 : 800});
   pf.loadFromHTML(el.querySelectorAll('.pg'));
+  window.twgBook = pf;
   document.querySelector('.book-sec').classList.add('is-book');
   var nav = document.querySelector('.book-nav'), count = nav.querySelector('.book-count');
   nav.hidden = false;
@@ -169,6 +172,73 @@
   pf.on('flip', show); show();
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'ArrowRight') pf.flipNext(); else if (ev.key === 'ArrowLeft') pf.flipPrev();
+  });
+})();
+</script>
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Full-size page">
+  <div class="zoom-bar">
+    <button type="button" class="btn zoom-prev" aria-label="Previous page">&larr; Back</button>
+    <span class="zoom-count" aria-live="polite"></span>
+    <button type="button" class="btn zoom-next" aria-label="Next page">Next &rarr;</button>
+    <button type="button" class="zoom-close" aria-label="Close full size">Close &times;</button>
+  </div>
+  <div class="zoom-scroll"><img alt=""></div>
+</div>
+<script>
+// Dec 27 2026, on Alex's ask: the flip-through is hard to read, so any page opens full size, one at a time.
+(function () {
+  var box = document.getElementById('zoom'), book = document.getElementById('book');
+  if (!box || !book) return;
+  var imgs = Array.prototype.slice.call(book.querySelectorAll('.pg img')).map(function (im) { return {src: im.getAttribute('src'), alt: im.getAttribute('alt')}; });
+  var pic = box.querySelector('img'), scr = box.querySelector('.zoom-scroll'), count = box.querySelector('.zoom-count'), at = 0, back = null;
+  function show(i) {
+    at = Math.max(0, Math.min(imgs.length - 1, i));
+    pic.src = imgs[at].src; pic.alt = imgs[at].alt; scr.scrollTop = 0;
+    count.textContent = 'Page ' + (at + 1) + ' of ' + imgs.length;
+  }
+  function open(i) {
+    back = document.activeElement; show(i); box.hidden = false;
+    document.documentElement.classList.add('zoom-on'); box.querySelector('.zoom-close').focus();
+  }
+  function close() {
+    box.hidden = true; document.documentElement.classList.remove('zoom-on');
+    if (window.twgBook) { try {
+      window.twgBook.turnToPage(at);
+      var c = document.querySelector('.book-count');
+      if (c) c.textContent = 'Page ' + (window.twgBook.getCurrentPageIndex() + 1) + ' of ' + window.twgBook.getPageCount();
+    } catch (e) {} }
+    if (back && back.focus) back.focus();
+  }
+  window.twgZoom = open;
+  var btn = document.querySelector('.book-big');
+  if (btn) btn.onclick = function () { open(window.twgBook ? window.twgBook.getCurrentPageIndex() : 0); };
+  book.addEventListener('click', function (ev) {
+    var im = ev.target.closest && ev.target.closest('.pg');
+    if (!im) return;
+    if (window.twgBook && window.twgBook.getState && window.twgBook.getState() !== 'read') return;  // a corner drag or flip is under way
+    var src = (im.querySelector('img') || {}).getAttribute ? im.querySelector('img').getAttribute('src') : null;
+    for (var k = 0; k < imgs.length; k++) if (imgs[k].src === src) { open(k); return; }
+  });
+  box.querySelector('.zoom-prev').onclick = function () { show(at - 1); };
+  box.querySelector('.zoom-next').onclick = function () { show(at + 1); };
+  box.querySelector('.zoom-close').onclick = close;
+  document.addEventListener('keydown', function (ev) {
+    if (box.hidden) return;
+    if (ev.key === 'Escape') close();
+    else if (ev.key === 'ArrowRight') show(at + 1);
+    else if (ev.key === 'ArrowLeft') show(at - 1);
+    else return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+  }, true);
+  var sx = null, sy = null;
+  scr.addEventListener('touchstart', function (ev) {
+    if (ev.touches.length !== 1 || (window.visualViewport && window.visualViewport.scale > 1.05)) { sx = null; return; }
+    sx = ev.touches[0].clientX; sy = ev.touches[0].clientY;
+  }, {passive: true});
+  scr.addEventListener('touchend', function (ev) {
+    if (sx === null) return;
+    var dx = ev.changedTouches[0].clientX - sx, dy = ev.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 40) show(at + (dx < 0 ? 1 : -1));
   });
 })();
 </script>

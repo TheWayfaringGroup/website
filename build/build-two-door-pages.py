@@ -717,6 +717,21 @@ shell = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav('two-sample-report
 # Pages are rendered from ../TWG_Sample_Three-Outlet Hotel Operating Review (De-identified).pdf into sample-report/
 # (pdftoppm -scale-to 1400 -jpeg). The flip uses StPageFlip (page-flip 2.0.7) from jsDelivr; without it the pages
 # simply stack and scroll.
+# Dec 27 2026, on Alex's ask: a two-sentence blurb under each report's lede, drafted from the report's own overview.
+BLURBS = {
+ 'boise-post': "The owners of the AC Hotel and Element by Marriott in downtown Boise wanted a top-floor restaurant for people who live in the city as well as hotel guests. We planned the concept and menu around a small kitchen, from market research in 2023 to the opening in May 2026.",
+ 'cielito': "The rooftop kitchen at the AC Hotel in Old Town Scottsdale was about 200 square feet with no hood, so most prep had to happen in a second kitchen downstairs. We designed a Northwest Mexican menu around that split kitchen and a restaurant worth the trip up for people not staying at the hotel. Cielito opened in February 2026.",
+ 'rooftop-strategy': "A hotel in development planned a rooftop restaurant and banquet space overlooking a ballpark in a fast-growing suburb. We studied the market and its diners, then underwrote the project at about $2.6 million in annual revenue and a six-year payback on $2.15 million of capital.",
+ 'two-scenarios': "The owners of a hotel rooftop asked whether it should be a midmarket bar and restaurant or an upscale one. We visited the market, analyzed 3,394 customer reviews and wrote a pro forma for each option. The rooftop as designed suits the midmarket option, while an upscale build with more seats and a larger kitchen could earn more.",
+ 'sample': "The plan in the review would raise the hotel's annual food and beverage revenue from about $9.2 million to $11.1 million, mostly by repositioning the brasserie for dinner.",
+ 'food-rx': "Two community health clinics enrolled patients in a food prescription program that gave $25 a week in food vouchers, funded by the Humana Foundation. Patients reported modestly less food insecurity and stress about five months after enrolling. Interviews with patients led to home delivery.",
+ 'ed-communication': "We reviewed 4,940 surveys from patients of two emergency departments to find steps staff could take while crowding and long waits remain hard to fix. Confusion about the visit was the strongest predictor of a negative rating, and patients who wrote about caring staff had lower odds of giving one.",
+ 'ed-interpretation': "A university research team surveyed 100 Spanish-speaking patients about four ways of interpreting: video, phone, staff and family. Video received the highest ratings, and patients whose method stayed the same through the visit rated their care higher than those whose method changed.",
+ 'pandemic-prevention': "In 2021, more than 250 researchers and practitioners at a National Science Foundation symposium wrote 623 notes on trust, early involvement, communication and the memory of a pandemic. Many of the barriers they described came from the systems meant to support the work, such as short funding cycles. We also summarize research and funding changes since then.",
+ 'belize-nbs': "In September 2023, 92 people from 40 organizations spent a day in Belize City planning ten mangrove and reef projects, each over twenty years. Most groups planned mangrove projects where people live, and they described community support as both a challenge and an opportunity.",
+ 'kane-county': "Before choosing one thing for Kanab to be known for, the Kane County Commission asked residents what they valued and what image they wanted for the town. We analyzed 1,173 survey responses. Residents most often wanted Kanab known for its scenery, and many valued its small-town feel.",
+ 'st-thomas-visions': "In 2012 and 2013 we asked five groups of long-term residents on St. Thomas where the island was headed. Four chose a future in which people respond only once a limit is reached. Many were already working on the island's future ahead of any crisis, from teaching to running a market.",
+}
 import glob
 pages = sorted(glob.glob('sample-report/q-*.jpg'))
 imgs = ''.join(f'      <div class="pg"><img src="{p}" alt="Sample report, page {i}" width="1400" height="788"{' loading="lazy" decoding="async"' if i > 2 else ''}></div>\n'
@@ -738,6 +753,7 @@ sample_main = f'''<main>
       <button type="button" class="btn book-prev" aria-label="Previous page">&larr; Back</button>
       <span class="book-count" aria-live="polite"></span>
       <button type="button" class="btn book-next" aria-label="Next page">Next &rarr;</button>
+      <button type="button" class="book-big">Read full size</button>
     </div>
   </section>
   <section class="p-close" aria-labelledby="close">
@@ -760,8 +776,9 @@ book_js = '''<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/p
   var cw = el.parentNode.clientWidth;
   var pf = new St.PageFlip(el, {width: cw, height: Math.round(cw * 0.5625), size: 'stretch',
     minWidth: Math.round(cw * 0.55), maxWidth: cw, minHeight: Math.round(cw * 0.3), maxHeight: Math.round(cw * 0.5625),
-    showCover: false, usePortrait: true, maxShadowOpacity: 0.35, mobileScrollSupport: true, flippingTime: still ? 1 : 800});
+    showCover: false, usePortrait: true, maxShadowOpacity: 0.35, mobileScrollSupport: true, disableFlipByClick: true, flippingTime: still ? 1 : 800});
   pf.loadFromHTML(el.querySelectorAll('.pg'));
+  window.twgBook = pf;
   document.querySelector('.book-sec').classList.add('is-book');
   var nav = document.querySelector('.book-nav'), count = nav.querySelector('.book-count');
   nav.hidden = false;
@@ -775,6 +792,75 @@ book_js = '''<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/p
 })();
 </script>
 '''
+VIEWER = r'''<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Full-size page">
+  <div class="zoom-bar">
+    <button type="button" class="btn zoom-prev" aria-label="Previous page">&larr; Back</button>
+    <span class="zoom-count" aria-live="polite"></span>
+    <button type="button" class="btn zoom-next" aria-label="Next page">Next &rarr;</button>
+    <button type="button" class="zoom-close" aria-label="Close full size">Close &times;</button>
+  </div>
+  <div class="zoom-scroll"><img alt=""></div>
+</div>
+<script>
+// Dec 27 2026, on Alex's ask: the flip-through is hard to read, so any page opens full size, one at a time.
+(function () {
+  var box = document.getElementById('zoom'), book = document.getElementById('book');
+  if (!box || !book) return;
+  var imgs = Array.prototype.slice.call(book.querySelectorAll('.pg img')).map(function (im) { return {src: im.getAttribute('src'), alt: im.getAttribute('alt')}; });
+  var pic = box.querySelector('img'), scr = box.querySelector('.zoom-scroll'), count = box.querySelector('.zoom-count'), at = 0, back = null;
+  function show(i) {
+    at = Math.max(0, Math.min(imgs.length - 1, i));
+    pic.src = imgs[at].src; pic.alt = imgs[at].alt; scr.scrollTop = 0;
+    count.textContent = 'Page ' + (at + 1) + ' of ' + imgs.length;
+  }
+  function open(i) {
+    back = document.activeElement; show(i); box.hidden = false;
+    document.documentElement.classList.add('zoom-on'); box.querySelector('.zoom-close').focus();
+  }
+  function close() {
+    box.hidden = true; document.documentElement.classList.remove('zoom-on');
+    if (window.twgBook) { try {
+      window.twgBook.turnToPage(at);
+      var c = document.querySelector('.book-count');
+      if (c) c.textContent = 'Page ' + (window.twgBook.getCurrentPageIndex() + 1) + ' of ' + window.twgBook.getPageCount();
+    } catch (e) {} }
+    if (back && back.focus) back.focus();
+  }
+  window.twgZoom = open;
+  var btn = document.querySelector('.book-big');
+  if (btn) btn.onclick = function () { open(window.twgBook ? window.twgBook.getCurrentPageIndex() : 0); };
+  book.addEventListener('click', function (ev) {
+    var im = ev.target.closest && ev.target.closest('.pg');
+    if (!im) return;
+    if (window.twgBook && window.twgBook.getState && window.twgBook.getState() !== 'read') return;  // a corner drag or flip is under way
+    var src = (im.querySelector('img') || {}).getAttribute ? im.querySelector('img').getAttribute('src') : null;
+    for (var k = 0; k < imgs.length; k++) if (imgs[k].src === src) { open(k); return; }
+  });
+  box.querySelector('.zoom-prev').onclick = function () { show(at - 1); };
+  box.querySelector('.zoom-next').onclick = function () { show(at + 1); };
+  box.querySelector('.zoom-close').onclick = close;
+  document.addEventListener('keydown', function (ev) {
+    if (box.hidden) return;
+    if (ev.key === 'Escape') close();
+    else if (ev.key === 'ArrowRight') show(at + 1);
+    else if (ev.key === 'ArrowLeft') show(at - 1);
+    else return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+  }, true);
+  var sx = null, sy = null;
+  scr.addEventListener('touchstart', function (ev) {
+    if (ev.touches.length !== 1 || (window.visualViewport && window.visualViewport.scale > 1.05)) { sx = null; return; }
+    sx = ev.touches[0].clientX; sy = ev.touches[0].clientY;
+  }, {passive: true});
+  scr.addEventListener('touchend', function (ev) {
+    if (sx === null) return;
+    var dx = ev.changedTouches[0].clientX - sx, dy = ev.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 40) show(at + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
+'''
+book_js = book_js + VIEWER
 book_js_portrait = book_js.replace(
     """  var cw = el.parentNode.clientWidth;
   var pf = new St.PageFlip(el, {width: cw, height: Math.round(cw * 0.5625), size: 'stretch',
@@ -802,6 +888,8 @@ out = re.sub(r'<main>.*</main>', lambda m: sample_main, shell, flags=re.S)
 out = re.sub(r'<title>.*?</title>', '<title>Finding Growth in an Established Hotel | The Wayfaring Group</title>', out)
 out = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A de-identified hotel food and beverage operating review by The Wayfaring Group.">', out)
 out = re.sub(r'<style>.*?</style>\n', '', out, flags=re.S)
+out = out.replace('Flip through to see how the review moves from research to recommendations.</p>', 'Flip through to see how the review moves from research to recommendations.</p>\n      <p class="blurb">' + e(BLURBS['sample']) + '</p>')
+assert 'class="blurb"' in out
 out = out.replace('</body>', book_js + '</body>')
 open('two-sample-report.html', 'w').write(out)
 
@@ -820,6 +908,9 @@ for r in REPORTS + HC_REPORTS + CONCEPT_REPORTS + FNB_REPORTS:
     rmain = re.sub(r'<h1 id="title">.*?</h1>', f'<h1 id="title">{e(r["title"])}</h1>', rmain)
     # 'lede' shows only on the report page; 'question' would also print under the cover, which Alex turned off (Dec 18).
     rmain = re.sub(r'<p class="lede">.*?</p>', f'<p class="lede">{e(r.get("lede") or r["question"])}</p>', rmain)
+    if r['slug'] in BLURBS:
+        rmain = rmain.replace('</p>\n    </div>\n  </section>\n  <section class="p-sec book-sec"', f'</p>\n      <p class="blurb">{e(BLURBS[r["slug"]])}</p>\n    </div>\n  </section>\n  <section class="p-sec book-sec"', 1)
+        assert 'class="blurb"' in rmain, r['slug']
     rmain = re.sub(r'(<div class="book" id="book">\n).*?(      </div>\n    </div>)', lambda m: m.group(1) + rimgs + m.group(2), rmain, flags=re.S)
     rmain = rmain.replace(f'aria-label="Sample report, {len(pages)} pages"', f'aria-label="{e(r["title"])}, {len(rp)} pages"')
     rmain = rmain.replace('<span class="book-count" aria-live="polite"></span>', '<span class="book-count" aria-live="polite"></span>' + pdf)
@@ -829,7 +920,7 @@ for r in REPORTS + HC_REPORTS + CONCEPT_REPORTS + FNB_REPORTS:
     rout = re.sub(r'<main>.*</main>', lambda m: rmain, shell, flags=re.S)
     rout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav(fslug), rout, flags=re.S)
     rout = re.sub(r'<title>.*?</title>', f'<title>{e(r["title"])} | The Wayfaring Group</title>', rout)
-    rout = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(r["title"])}: a report by The Wayfaring Group.">', rout)
+    rout = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(BLURBS.get(r["slug"]) or r["title"] + ": a report by The Wayfaring Group.")}">', rout)
     rout = re.sub(r'<style>.*?</style>\n', '', rout, flags=re.S)
     rout = rout.replace('</body>', (book_js_portrait if r.get('portrait') else book_js_letter if r.get('landscape') else book_js) + '</body>')
     open(f'two-report-{r["slug"]}.html', 'w').write(rout)
