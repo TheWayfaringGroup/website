@@ -732,6 +732,8 @@ BLURBS = {
  'kane-county': "The Kane County Commission asked Kanab residents what they wanted their town known for. Across 1,173 survey responses, residents most often named the scenery, and many valued the small-town feel.",
  'st-thomas-visions': "Five groups of long-term residents described where St. Thomas was headed. Four expected people to respond only once a limit is reached. Many were already working ahead of any crisis.",
 }
+# Dec 27 2026, 8:38 PM: Alex, "just resize and skip the blurbs for now". Drafts kept above; set True to show them.
+SHOW_BLURBS = False
 import glob
 pages = sorted(glob.glob('sample-report/q-*.jpg'))
 imgs = ''.join(f'      <div class="pg"><img src="{p}" alt="Sample report, page {i}" width="1400" height="788"{' loading="lazy" decoding="async"' if i > 2 else ''}></div>\n'
@@ -888,8 +890,9 @@ out = re.sub(r'<main>.*</main>', lambda m: sample_main, shell, flags=re.S)
 out = re.sub(r'<title>.*?</title>', '<title>Finding Growth in an Established Hotel | The Wayfaring Group</title>', out)
 out = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A de-identified hotel food and beverage operating review by The Wayfaring Group.">', out)
 out = re.sub(r'<style>.*?</style>\n', '', out, flags=re.S)
-out = out.replace('Flip through to see how the review moves from research to recommendations.</p>', 'Flip through to see how the review moves from research to recommendations.</p>\n      <p class="blurb">' + e(BLURBS['sample']) + '</p>')
-assert 'class="blurb"' in out
+if SHOW_BLURBS:
+    out = out.replace('Flip through to see how the review moves from research to recommendations.</p>', 'Flip through to see how the review moves from research to recommendations.</p>\n      <p class="blurb">' + e(BLURBS['sample']) + '</p>')
+    assert 'class="blurb"' in out
 out = out.replace('</body>', book_js + '</body>')
 open('two-sample-report.html', 'w').write(out)
 
@@ -908,7 +911,7 @@ for r in REPORTS + HC_REPORTS + CONCEPT_REPORTS + FNB_REPORTS:
     rmain = re.sub(r'<h1 id="title">.*?</h1>', f'<h1 id="title">{e(r["title"])}</h1>', rmain)
     # 'lede' shows only on the report page; 'question' would also print under the cover, which Alex turned off (Dec 18).
     rmain = re.sub(r'<p class="lede">.*?</p>', f'<p class="lede">{e(r.get("lede") or r["question"])}</p>', rmain)
-    if r['slug'] in BLURBS:
+    if SHOW_BLURBS and r['slug'] in BLURBS:
         rmain = rmain.replace('</p>\n    </div>\n  </section>\n  <section class="p-sec book-sec"', f'</p>\n      <p class="blurb">{e(BLURBS[r["slug"]])}</p>\n    </div>\n  </section>\n  <section class="p-sec book-sec"', 1)
         assert 'class="blurb"' in rmain, r['slug']
     rmain = re.sub(r'(<div class="book" id="book">\n).*?(      </div>\n    </div>)', lambda m: m.group(1) + rimgs + m.group(2), rmain, flags=re.S)
@@ -920,7 +923,7 @@ for r in REPORTS + HC_REPORTS + CONCEPT_REPORTS + FNB_REPORTS:
     rout = re.sub(r'<main>.*</main>', lambda m: rmain, shell, flags=re.S)
     rout = re.sub(r'  <nav class="site".*?</nav>', lambda m: nav(fslug), rout, flags=re.S)
     rout = re.sub(r'<title>.*?</title>', f'<title>{e(r["title"])} | The Wayfaring Group</title>', rout)
-    rout = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(BLURBS.get(r["slug"]) or r["title"] + ": a report by The Wayfaring Group.")}">', rout)
+    rout = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e((SHOW_BLURBS and BLURBS.get(r["slug"])) or r["title"] + ": a report by The Wayfaring Group.")}">', rout)
     rout = re.sub(r'<style>.*?</style>\n', '', rout, flags=re.S)
     rout = rout.replace('</body>', (book_js_portrait if r.get('portrait') else book_js_letter if r.get('landscape') else book_js) + '</body>')
     open(f'two-report-{r["slug"]}.html', 'w').write(rout)
