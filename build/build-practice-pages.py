@@ -56,7 +56,7 @@ PAGES = [
   dict(
     slug='healthcare', tag='Healthcare', subject='Healthcare', scene='funnel',
     title='Finding What Works in Healthcare',
-    desc='Program evaluation, stakeholder engagement, and health services research for health organizations.',
+    desc='Program evaluation, patient experience research and public health planning.',
     lede='Funders want proof a program works, and staff want to know how to make it work better. The evidence for both comes from outcomes data and the people a program serves.',
     photo='hero-healthcare', alt='Patients waiting in a hospital waiting room, seen from behind',
     services_h='Evidence a board can act on',
@@ -78,7 +78,7 @@ PAGES = [
   dict(
     slug='community-engagement', tag='Community engagement', subject='Community engagement', scene='bowl',
     title='Bringing Communities into Decision Making',
-    desc='Engagement and facilitation so infrastructure and environmental designs work for the people who live with them.',
+    desc="People love the same place for different reasons. That’s where the good ideas are.",
     lede='Infrastructure lasts decades, and a comment period lasts weeks. Engaging residents, agencies, and other stakeholders early puts what they know into the design while it can still change.',
     photo='hero-community-engagement', alt='A hand on a satellite map of a Belize caye covered in sticky notes during a community workshop',
     services_h='What an engagement can include',

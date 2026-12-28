@@ -125,7 +125,9 @@ H = dict(BY['healthcare'],
     # Alex: more confident while warm, his house style.
     # Alex: offense, not defense; say what clients already want.
     # Alex: imagine the client and the problems they want solved, broad enough for any healthcare problem.
-    lede="Every new program is a chance to do more with what you have. Designing it around patients and staff helps good ideas become good care.",
+    # Dec 28 2026, Alex: start from the client. The Dec 24 line now lives on the home page in other words:
+    # "Every new program is a chance to do more with what you have. Designing it around patients and staff helps good ideas become good care."
+    lede="You started the program to help people. Patients and staff can tell you where it’s working and where it could do more.",
     how_h='Numbers and Perspectives, Together',
     services=[('Program evaluation', ''), ('Patient, staff, and partner interviews', ''), ('Health services research', ''), ('Implementation planning', '')],
     steps=[
@@ -138,8 +140,9 @@ H = dict(BY['healthcare'],
 )
 C = dict(BY['community-engagement'],
     tag='Environment', title='Bringing Communities into Environmental Projects',
-    # Dec 24 2026: Alex's own wording.
-    lede='Communities are naturally diverse, with different relationships to their environment and different ideas of well-being. Bring people together early, and those differences become creative friction that helps projects meet environmental, financial and social goals at once.',
+    # Dec 28 2026, Alex: less tell-y, from the client's side. His Dec 24 wording, kept here in case he wants it back:
+    # 'Communities are naturally diverse, with different relationships to their environment and different ideas of well-being. Bring people together early, and those differences become creative friction that helps projects meet environmental, financial and social goals at once.'
+    lede="People love the same place for different reasons. That’s where the good ideas are.",
     services=[('Listening sessions and walking interviews', ''), ('Household and community surveys', ''), ('Participatory mapping', ''), ('Facilitated working sessions', ''), ('A public summary of what residents said and what changed', '')],
     case='Engineers on a coastal resilience project wanted community priorities in the design from the start. We ran participatory mapping and working sessions with residents, and translated the results into design criteria the engineers could use.',
 )
@@ -436,7 +439,7 @@ def cover_item(i, r):
         if LINKS_LIVE:
             rows.append(f'<a class="more" href="{report_href(r)}">Open the report</a>')
         return '      <li>\n' + ''.join(f'        {x}\n' for x in rows) + '      </li>\n'
-def shelf(reports, pubs, places, all_link=True, lede=None):
+def shelf(reports, pubs, places, all_link=True, lede=None, heading=None):
     items = ''.join(cover_item(i, r) for i, r in enumerate(reports))
     publist = pubs
     pubs = ''
@@ -450,7 +453,7 @@ def shelf(reports, pubs, places, all_link=True, lede=None):
 {more}  </section>
 '''
     funded = f'    <div><p class="label">Funded by</p><p>{" &middot; ".join(e(x) for x in FUNDERS)}</p></div>\n' if FUNDERS else ''
-    shelf_sec = shelf_section(items, lede=lede) if reports else ''
+    shelf_sec = shelf_section(items, heading=heading, lede=lede) if reports else ''
     if not places and not funded:
         return shelf_sec + pubs
     return f'''{shelf_sec}{pubs}  <section class="reach" aria-label="{"Places and funders" if FUNDERS else "Places"}">
@@ -465,7 +468,7 @@ def recent(f):
         # Alex: the headings needn't be so big, so they match the F&B report headings (h3).
         return ''.join(re.sub(r'<h2 (id="[^"]*")>(.*?)</h2>', r'<h3 \1>\2</h3>', shelf_section(''.join(cover_item(i, by[x]) for i, x in enumerate(slugs)), label='Selected case studies',
                                      heading=h, lede=l, sid=sid)).replace('<ul class="reports">', '<ul class="reports reports-few">') for h, l, slugs, sid in f['groups'])
-    out = shelf(f['reports'], f['pubs'], f['places'], lede=f.get('shelf_lede'))
+    out = shelf(f['reports'], f['pubs'], f['places'], lede=f.get('shelf_lede'), heading=f.get('shelf_heading'))
     if LINKS_LIVE and f['reports']:
         return out
     # Dec 18 2026: the Recent work panel is off the field pages (case() returns nothing).
@@ -504,9 +507,11 @@ FIELDS = [
     dict(slug='two-healthcare', tag='Healthcare', title=H['title'], desc=H['desc'], lede=H['lede'], scene=H['scene'],
          cards=[], reports=HC_REPORTS,  # card texts kept in CARDS
          # Dec 27 2026, on Alex's yes: Healthcare reports split by service, like the F&B steps.
-         groups=[('Program Evaluation', '', ['food-rx'], 'shelf'),
-                 ('Patient Experience Research', '', ['ed-communication', 'ed-interpretation'], 'patient-experience'),
-                 ('Public Health Planning', '', ['pandemic-prevention'], 'public-health')],
+         # Dec 28 2026, Alex: a blurb under each heading, general to the kind of work (not to the reports shown).
+         # Three moves each: a plain statement about the subject, what learning it requires, what the report gives.
+         groups=[('Program Evaluation', "Health programs are a set of small routines that depend on whether people can keep them. Learning the daily rhythms of patients and staff requires a systematic understanding of human behavior. Program evaluations pair outcome measures with interviews and observation. They lay out where programs work and where they can do more.", ['food-rx'], 'shelf'),
+                 ('Patient Experience Research', "Patient experience depends on how care is explained as well as how it is delivered. Seeing care as patients do requires listening to them and observing how their visits unfold. Patient experience studies identify where care works for patients and generate ideas for improving it.", ['ed-communication', 'ed-interpretation'], 'patient-experience'),
+                 ('Public Health Planning', "Public health plans depend on large numbers of people changing their behavior. Anticipating those changes requires knowledge of the communities involved and the institutions they trust. Planning studies document community priorities and concerns before plans are set.", ['pandemic-prevention'], 'public-health')],
          # Alex, Dec 18 2026: no places, no shelf line, no publications list on Healthcare.
          pubs=[], places=[], shelf_lede='', case_from=H,
          hero=HC_PH_HERO, subject='Healthcare', ask='Tell us about your project'),
@@ -514,7 +519,8 @@ FIELDS = [
          # Dec 24 2026, Alex: leave the co-design section off for now (card texts kept in CARDS).
          cards=[], cards_heading='Co-designing projects', reports=REPORTS,
          # Alex, Dec 18 2026: publications stay off the field pages; the reports carry the work.
-         pubs=[], places=[], shelf_lede='', case_from=C,
+         # Dec 28 2026, Alex: the shelf is headed by the kind of work, with a blurb on co-design.
+         pubs=[], places=[], shelf_heading='Community Planning', shelf_lede="Environmental projects change places people already know well. In co-design, residents and agencies plan them together, from choosing the site to deciding who runs it. That requires patience and a method. Co-design reports lay out the projects groups propose and the terms they set.", case_from=C,
          hero=HC_HERO, subject='Environment', ask='Tell us about your project'),
 ]
 
