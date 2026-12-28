@@ -2,7 +2,9 @@
 
 The live site is the top level of this repository. GitHub Pages publishes the `main` branch to thewayfaringgroup.com.
 
-These scripts make it. They run in the `claude-docs` folder of the TWG Website shared drive, where the source pages, photos, video footage and the de-identified sample report live. This folder is a copy kept with the site, refreshed on every build.
+These scripts make it, and this repository holds the current copy of them. Edit them here.
+
+Older copies exist in the `claude-docs` folder of the TWG Website shared drive and in `~/twg-tools/site-repo` on Alex's computer. Both stopped on 18 December 2026 and are out of date. Do not build from either one without first bringing it up to date from this repository.
 
 | Script | What it does |
 |---|---|
@@ -16,8 +18,12 @@ The home page (`twg-site-v24.html`, published as `index.html`) is written by han
 
 ## Rebuild and publish
 
+The scripts expect a working folder that also holds the page sources, styles, photos and video (the `claude-docs` layout). Before a build, pull this repository and copy the scripts in `build/` into that folder, so the build starts from the newest copy.
+
+For a change to wording only, edit the text in `build-two-door-pages.py` and the matching page at the top level in the same commit, so the two agree.
+
 ```bash
-cd "<shared drive>/The Wayfaring Group/TWG Website/claude-docs"
+cd "<working folder with the claude-docs layout>"
 python3 build-two-door-pages.py
 python3 package-site.py
 rsync -a --delete --exclude .git --exclude CNAME ../site/ ~/twg-tools/site-repo/
