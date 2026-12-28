@@ -144,16 +144,15 @@ for d in DIRS:
 os.makedirs(os.path.join(OUT, 'js'))
 shutil.copy2(PAGEFLIP, os.path.join(OUT, 'js', 'page-flip.browser.js'))
 
-# Netlify: send unknown addresses home rather than to a bare 404.
-open(os.path.join(OUT, '_redirects'), 'w').write('https://thewayfaringgroup.netlify.app/*  https://thewayfaringgroup.com/:splat  301!\n/*  /index.html  404\n')
+# Dec 28 2026: the Netlify copy of the site is gone, so its _redirects file is no longer written.
 # GitHub Pages: the custom domain, no Jekyll processing, and a 404 page that shows the home page.
 open(os.path.join(OUT, 'CNAME'), 'w').write('thewayfaringgroup.com\n')
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 # Search Console: verified as a Domain property by the business Google account through DNS. No file needed.
 # The build itself, kept with the site (Dec 2026). Everything here is public: no source reports or client files.
 BUILD = {'twg-site-v24.html': 'twg-site-v24.html', 'build-practice-pages.py': 'build-practice-pages.py', 'build-two-door-pages.py': 'build-two-door-pages.py',
-         'package-site.py': 'package-site.py', 'build-README.md': 'README.md',
-         'video/stock/build-loop-hospitality.sh': 'build-loop-hospitality.sh', 'video/stock/build-loop-people.sh': 'build-loop-people.sh'}
+         'package-site.py': 'package-site.py', 'build-README.md': 'README.md'}
+# Dec 28 2026: the two video loop scripts are no longer copied here. No live page shows a video loop.
 os.makedirs(os.path.join(OUT, 'build'))
 for a, b in BUILD.items():
     shutil.copy2(os.path.join(SRC, a), os.path.join(OUT, 'build', b))
