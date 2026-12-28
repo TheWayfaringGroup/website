@@ -437,3 +437,19 @@ a.report-cover:hover,a.report-cover:focus-visible{transform:translateY(-2px);}
 }
 .reports.reports-few{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));}
 @media (min-width:900px){.reports.reports-few{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+/* Dec 27 2026: "Read full size" view for the report flip-throughs. One page at a time, as wide as the screen allows. */
+.book-big{background:none;border:0;padding:.35rem 0;font-family:var(--label);font-weight:500;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);border-bottom:1.5px solid var(--ochre);cursor:pointer;}
+.is-book .pg{cursor:zoom-in;}
+.zoom-on, .zoom-on body{overflow:hidden;}
+.zoom{position:fixed;inset:0;z-index:1000;background:#FAF9F6;display:flex;flex-direction:column;}
+.zoom[hidden]{display:none;}
+.zoom-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.25rem;padding:.6rem 1rem;border-bottom:1px solid var(--clay);background:#FAF9F6;}
+.zoom-count{font-family:var(--label);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:8rem;text-align:center;}
+.zoom-close{margin-left:auto;background:none;border:0;padding:.4rem .2rem;font-family:var(--label);font-weight:500;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;}
+.zoom-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:1rem 0 3rem;}
+.zoom-scroll img{display:block;width:100%;max-width:1400px;height:auto;margin:0 auto;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);}
+@media (max-width:640px){.zoom-bar{gap:.4rem .6rem;padding:.5rem .6rem;}.zoom-count{min-width:0;}.zoom-scroll{padding:0 0 2rem;}}
+
+/* Dec 27 2026: two-sentence blurb under a report's lede. */
+.p-intro .blurb{margin-top:.9rem;font-size:1.02rem;line-height:1.6;max-width:58ch;color:var(--ink);}
