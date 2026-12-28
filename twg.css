@@ -428,6 +428,8 @@ a.report-cover:hover,a.report-cover:focus-visible{transform:translateY(-2px);}
 .fn-ref{color:inherit;text-decoration:none;}
 .step-note{margin-top:1.5rem;font-size:.85rem;line-height:1.5;color:var(--muted);max-width:70ch;}
 .step{scroll-margin-top:1rem;}
+/* Dec 28 2026: report pages from grant-funded work carry the funder's credit under the page buttons. */
+.fund-note{max-width:70ch;margin:1.75rem auto 0;font-size:.8rem;line-height:1.5;color:var(--muted);text-align:center;}
 /* Dec 23 2026: report pages carry a PDF download in the book nav; on phones it takes its own row under the page buttons. */
 .book-nav{flex-wrap:wrap;}
 @media (max-width:600px){

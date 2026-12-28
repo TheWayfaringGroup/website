@@ -765,6 +765,15 @@ BLURBS = {
  'st-thomas-visions': "A local environmental management agency wanted to know how St. Thomas residents expected change to happen. Four of five groups chose a future in which people respond only once a limit is reached. Residents expected the pressure to come from a disaster, an enforced rule or neighbors acting together. Many were already teaching and cleaning beaches ahead of any crisis.",
 }
 SHOW_BLURBS = True
+# Dec 28 2026, on Alex's ask: reports from NSF-funded work carry the funder's credit and NSF's disclaimer under the
+# page buttons, in the same words as the report's last page. Award numbers: Belize from the report; St. Thomas from
+# Alex's 2013 UVI thesis (Strong Coasts did not fund it); pandemic from the original symposium report.
+NSF_DISCLAIMER = "Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation."
+FUNDING = {
+ 'belize-nbs': "This material is based upon work supported by the National Science Foundation under Grant No. 2209284. " + NSF_DISCLAIMER,
+ 'st-thomas-visions': "This material is based upon work supported by the National Science Foundation under Grant No. 0814417 (VI-EPSCoR). The Research Institute for Humanity and Nature gave additional support. " + NSF_DISCLAIMER,
+ 'pandemic-prevention': "This material is based upon work supported by the National Science Foundation under Grants No. 2119179, No. 2027784, and No. 1735320. " + NSF_DISCLAIMER,
+}
 import glob
 pages = sorted(glob.glob('sample-report/q-*.jpg'))
 imgs = ''.join(f'      <div class="pg"><img src="{p}" alt="Sample report, page {i}" width="1400" height="788"{' loading="lazy" decoding="async"' if i > 2 else ''}></div>\n'
@@ -969,6 +978,10 @@ for r in REPORTS + HC_REPORTS + CONCEPT_REPORTS + FNB_REPORTS:
     rmain = rmain.replace(f'aria-label="Sample report, {len(pages)} pages"', f'aria-label="{e(r["title"])}, {len(rp)} pages"')
     rmain = rmain.replace('<span class="book-count" aria-live="polite"></span>', '<span class="book-count" aria-live="polite"></span>' + pdf)
     rmain = rmain.replace('<h2 id="close">Want one for your property?</h2>', '<h2 id="close">How can we help?</h2>')
+    if r['slug'] in FUNDING:
+        rmain = rmain.replace('      <button type="button" class="book-big">Read full size</button>\n    </div>\n  </section>',
+                              f'      <button type="button" class="book-big">Read full size</button>\n    </div>\n    <p class="fund-note">{e(FUNDING[r["slug"]])}</p>\n  </section>', 1)
+        assert 'class="fund-note"' in rmain, r['slug']
     fslug, fname = r.get('field', ('two-environment', 'Environment'))
     rmain = rmain.replace('?subject=Food%20and%20beverage">Tell us about your project', f'?subject={fname.replace(" ", "%20")}">Tell us about your project')
     rout = re.sub(r'<main>.*</main>', lambda m: rmain, shell, flags=re.S)
