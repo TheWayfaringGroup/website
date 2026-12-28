@@ -211,25 +211,51 @@
     <button type="button" class="btn zoom-next" aria-label="Next page">Next &rarr;</button>
     <button type="button" class="zoom-close" aria-label="Close full size">Close &times;</button>
   </div>
-  <div class="zoom-scroll"><img alt=""></div>
+  <div class="zoom-scroll"></div>
 </div>
 <script>
-// Dec 27 2026, on Alex's ask: the flip-through is hard to read, so any page opens full size, one at a time.
+// Dec 27 2026, on Alex's ask: the flip-through is hard to read, so any page opens full size, one page at a time.
+// Alex, 9:28 PM: keep the page turns in the full-size view too, so it is a second, larger flip-through.
 (function () {
   var box = document.getElementById('zoom'), book = document.getElementById('book');
   if (!box || !book) return;
-  var imgs = Array.prototype.slice.call(book.querySelectorAll('.pg img')).map(function (im) { return {src: im.getAttribute('src'), alt: im.getAttribute('alt')}; });
-  var pic = box.querySelector('img'), scr = box.querySelector('.zoom-scroll'), count = box.querySelector('.zoom-count'), at = 0, back = null;
-  function show(i) {
+  var imgs = Array.prototype.slice.call(book.querySelectorAll('.pg img')).map(function (im) {
+    return {src: im.getAttribute('src'), alt: im.getAttribute('alt'), w: +im.getAttribute('width') || 1100, h: +im.getAttribute('height') || 1424};
+  });
+  var scr = box.querySelector('.zoom-scroll'), count = box.querySelector('.zoom-count'), at = 0, back = null, zpf = null, pic = null;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function label() { count.textContent = 'Page ' + (at + 1) + ' of ' + imgs.length; }
+  function makeBook(i) {
+    scr.innerHTML = '';
+    var w = Math.min(scr.clientWidth, imgs[0].w), h = Math.round(w * imgs[0].h / imgs[0].w);
+    if (!window.St || !St.PageFlip) {                       // no library: one picture at a time
+      pic = document.createElement('img'); scr.appendChild(pic); show(i); return;
+    }
+    var el = document.createElement('div'); el.className = 'zoom-book';
+    el.innerHTML = imgs.map(function (p) { return '<div class="zpg"><img src="' + p.src + '" alt="' + p.alt.replace(/"/g, '&quot;') + '"></div>'; }).join('');
+    scr.appendChild(el);
+    zpf = new St.PageFlip(el, {width: w, height: h, size: 'fixed', showCover: false, usePortrait: true, drawShadow: true,
+      maxShadowOpacity: 0.35, mobileScrollSupport: true, disableFlipByClick: true, flippingTime: still ? 1 : 700, startPage: i});
+    zpf.loadFromHTML(el.querySelectorAll('.zpg'));
+    at = i; label();
+    zpf.on('flip', function (ev) { at = ev.data; label(); scr.scrollTop = 0; });
+  }
+  function show(i) {                                         // used only without the library
     at = Math.max(0, Math.min(imgs.length - 1, i));
-    pic.src = imgs[at].src; pic.alt = imgs[at].alt; scr.scrollTop = 0;
-    count.textContent = 'Page ' + (at + 1) + ' of ' + imgs.length;
+    pic.src = imgs[at].src; pic.alt = imgs[at].alt; scr.scrollTop = 0; label();
+  }
+  function go(d) {
+    if (zpf) { d > 0 ? zpf.flipNext() : zpf.flipPrev(); } else if (pic) { show(at + d); }
   }
   function open(i) {
-    back = document.activeElement; show(i); box.hidden = false;
-    document.documentElement.classList.add('zoom-on'); box.querySelector('.zoom-close').focus();
+    back = document.activeElement; box.hidden = false;
+    document.documentElement.classList.add('zoom-on');
+    makeBook(Math.max(0, Math.min(imgs.length - 1, i)));
+    box.querySelector('.zoom-close').focus();
   }
   function close() {
+    if (zpf) { at = zpf.getCurrentPageIndex(); try { zpf.destroy(); } catch (e) {} zpf = null; }
+    scr.innerHTML = ''; pic = null;
     box.hidden = true; document.documentElement.classList.remove('zoom-on');
     if (window.twgBook) { try {
       window.twgBook.turnToPage(at);
@@ -242,33 +268,23 @@
   var btn = document.querySelector('.book-big');
   if (btn) btn.onclick = function () { open(window.twgBook ? window.twgBook.getCurrentPageIndex() : 0); };
   book.addEventListener('click', function (ev) {
-    var im = ev.target.closest && ev.target.closest('.pg');
-    if (!im) return;
+    var pg = ev.target.closest && ev.target.closest('.pg');
+    if (!pg) return;
     if (window.twgBook && window.twgBook.getState && window.twgBook.getState() !== 'read') return;  // a corner drag or flip is under way
-    var src = (im.querySelector('img') || {}).getAttribute ? im.querySelector('img').getAttribute('src') : null;
+    var im = pg.querySelector('img'), src = im ? im.getAttribute('src') : null;
     for (var k = 0; k < imgs.length; k++) if (imgs[k].src === src) { open(k); return; }
   });
-  box.querySelector('.zoom-prev').onclick = function () { show(at - 1); };
-  box.querySelector('.zoom-next').onclick = function () { show(at + 1); };
+  box.querySelector('.zoom-prev').onclick = function () { go(-1); };
+  box.querySelector('.zoom-next').onclick = function () { go(1); };
   box.querySelector('.zoom-close').onclick = close;
   document.addEventListener('keydown', function (ev) {
     if (box.hidden) return;
     if (ev.key === 'Escape') close();
-    else if (ev.key === 'ArrowRight') show(at + 1);
-    else if (ev.key === 'ArrowLeft') show(at - 1);
+    else if (ev.key === 'ArrowRight') go(1);
+    else if (ev.key === 'ArrowLeft') go(-1);
     else return;
     ev.preventDefault(); ev.stopImmediatePropagation();
   }, true);
-  var sx = null, sy = null;
-  scr.addEventListener('touchstart', function (ev) {
-    if (ev.touches.length !== 1 || (window.visualViewport && window.visualViewport.scale > 1.05)) { sx = null; return; }
-    sx = ev.touches[0].clientX; sy = ev.touches[0].clientY;
-  }, {passive: true});
-  scr.addEventListener('touchend', function (ev) {
-    if (sx === null) return;
-    var dx = ev.changedTouches[0].clientX - sx, dy = ev.changedTouches[0].clientY - sy; sx = null;
-    if (Math.abs(dx) > 60 && Math.abs(dy) < 40) show(at + (dx < 0 ? 1 : -1));
-  });
 })();
 </script>
 </body>
