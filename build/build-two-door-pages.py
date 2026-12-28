@@ -606,11 +606,21 @@ ABOUT = dict(
     turn_h='Finding the way',
     turn=[
         'Wayfaring means finding your way as you go. You know where you’re headed. You ask for directions along the way.',
-        'Most of our clients are about to commit to a plan. People test a plan the day they start using it. That is an expensive day to find out whether it works.',
-        'The people it’s for usually know a good deal already. We go and ask them, then help you plan around their answers.',
+        'Many plans don’t get tested until the day people start using them. That can be an expensive way to find out if they work.',
+        'The people who will live with the result usually know a good deal already. We start with them.',
+    ],
+    # Dec 27 2026, Alex: the About page is for beliefs, not process (the case studies show the work).
+    # Four beliefs in a two-by-two grid under the philosophy. Edit the words here.
+    think_h='How we think',
+    think=[
+        ('Good questions', 'A good question is one where the answer might surprise you. Most projects start with a few assumptions. Those are worth checking early, while they’re still cheap to change.'),
+        ('People and numbers', 'A number means more once you’ve met the people behind it. A story means more once you know how often it comes up.'),
+        ('Differences', 'The people around a project usually want different things from it. Bring them together early and those differences tend to improve the project.'),
+        ('Along the way', 'You plan with the best you know. Then the first day comes and you learn the rest.'),
     ],
 )
 paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
+beliefs = ''.join(f'      <li>\n        <p class="label">{i:02d}</p>\n        <h3>{e(h)}</h3>\n        <p>{e(t)}</p>\n      </li>\n' for i, (h, t) in enumerate(ABOUT['think'], 1))
 # Dec 24 2026, Alex and the main chat: the About page asks the questions clients bring, each linked to the work behind it.
 QUESTIONS = [
     ('How does prescribing fresh fruits and vegetables improve the health of our patients?', 'healthcare.html#shelf'),
@@ -639,10 +649,17 @@ about_page = f"""<!doctype html>
   .p-intro h1{{max-width:20ch;text-wrap:balance;}}
   .p-intro .tagline{{margin:clamp(1.25rem,2.5vw,2rem) 0 clamp(.5rem,1.5vw,1.25rem);font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2;text-wrap:balance;}}
   .nw{{white-space:nowrap;}}
-  .phil{{padding-top:clamp(3rem,7vw,6rem);padding-bottom:clamp(3rem,7vw,6rem);}}
+  .phil{{padding-top:clamp(3rem,7vw,6rem);}}
   .phil .prose{{max-width:36em;}}
   .phil .prose p{{font-size:clamp(1.15rem,1.55vw,1.4rem);line-height:1.6;}}
   .phil .prose p + p{{margin-top:1.4em;}}
+  .creed-sec{{padding-bottom:clamp(1rem,3vw,2.5rem);}}
+  .creed{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.25rem,3.5vw,3.25rem) clamp(2rem,4vw,3.5rem);}}
+  .creed li{{border-top:1.5px solid var(--ink);padding-top:1rem;}}
+  .creed .label{{margin-top:0;}}
+  .creed h3{{margin-top:.5rem;font-size:clamp(1.35rem,1.8vw,1.65rem);line-height:1.15;}}
+  .creed li > p:not(.label){{margin-top:.65rem;font-size:1.0625rem;line-height:1.6;max-width:40ch;}}
+  @media (max-width:700px){{ .creed{{grid-template-columns:1fr;}} }}
   .doors{{list-style:none;margin:clamp(1.75rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);}}
   .doors a{{display:block;border-top:1.5px solid var(--ink);padding-top:1rem;text-decoration:none;color:inherit;}}
   .doors h3{{display:inline;font-size:clamp(1.3rem,1.7vw,1.55rem);line-height:1.15;background:linear-gradient(var(--ochre),var(--ochre)) 0 100%/0 2px no-repeat;transition:background-size .25s ease;}}
@@ -679,6 +696,12 @@ about_page = f"""<!doctype html>
     <h2 id="turn">{e(ABOUT['turn_h'])}</h2>
     <div class="prose">
 {paras}    </div>
+  </section>
+
+  <section class="p-sec split creed-sec" aria-labelledby="think">
+    <h2 id="think">{e(ABOUT['think_h'])}</h2>
+    <ol class="creed">
+{beliefs}    </ol>
   </section>
 
   <section class="p-close" aria-labelledby="close">
