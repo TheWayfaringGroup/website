@@ -602,11 +602,12 @@ ABOUT = dict(
     title='See your project the way the people who use it do',
     # Dec 24 2026, Alex: drop the tagline for now (he likes it; kept here). Set show_tagline=True to bring it back.
     tagline='People-centered research for a people-centered world', show_tagline=False,
-    # Dec 24 2026: philosophy section, a draft Alex has not approved yet. Edit the words here.
+    # Dec 27 2026: philosophy section, wording Alex approved (replaces the Dec 24 draft). Edit the words here.
     turn_h='Finding the way',
     turn=[
-        'Wayfarers learn a city by walking it. They find their way as they go and notice things no map shows. They know where they’re headed, and they change course when they learn something new. The Wayfaring Group is named for that idea.',
-        'Every plan is a guess about how people will live with it. The people who use it find out how good the guess was. Talk to them early, while there’s still time to make the plan better.',
+        'Wayfaring means finding your way as you go. You know where you’re headed. You ask for directions along the way.',
+        'Most of our clients are about to commit to a plan. People test a plan the day they start using it. That is an expensive day to find out whether it works.',
+        'The people it’s for usually know a good deal already. We go and ask them, then help you plan around their answers.',
     ],
 )
 paras = ''.join(f'        <p>{e(t)}</p>\n' for t in ABOUT['turn'])
