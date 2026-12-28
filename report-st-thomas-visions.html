@@ -182,12 +182,16 @@
     if (!window.St || !St.PageFlip) {                       // no library: one picture at a time
       pic = document.createElement('img'); scr.appendChild(pic); show(i); return;
     }
+    var wrap = document.createElement('div'); wrap.className = 'zoom-wrap'; wrap.style.maxWidth = w + 'px';
     var el = document.createElement('div'); el.className = 'zoom-book';
     el.innerHTML = imgs.map(function (p) { return '<div class="zpg"><img src="' + p.src + '" alt="' + p.alt.replace(/"/g, '&quot;') + '"></div>'; }).join('');
-    scr.appendChild(el);
-    zpf = new St.PageFlip(el, {width: w, height: h, size: 'fixed', showCover: false, usePortrait: true, drawShadow: true,
-      maxShadowOpacity: 0.35, mobileScrollSupport: true, disableFlipByClick: true, flippingTime: still ? 1 : 700, startPage: i});
+    wrap.appendChild(el); scr.appendChild(wrap);
+    // Same settings as the flip-through on the page, one page wide, so it turns pages the same way.
+    zpf = new St.PageFlip(el, {width: w, height: h, size: 'stretch', minWidth: Math.round(w * 0.6), maxWidth: w,
+      minHeight: Math.round(h * 0.6), maxHeight: h, showCover: false, usePortrait: true, maxShadowOpacity: 0.35,
+      mobileScrollSupport: true, disableFlipByClick: true, flippingTime: still ? 1 : 700});
     zpf.loadFromHTML(el.querySelectorAll('.zpg'));
+    if (i) zpf.turnToPage(i);
     at = i; label();
     zpf.on('flip', function (ev) { at = ev.data; label(); scr.scrollTop = 0; });
   }
