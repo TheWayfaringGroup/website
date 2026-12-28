@@ -722,7 +722,7 @@ BLURBS = {
  'boise-post': "The owners wanted a top-floor restaurant for locals and hotel guests alike. We planned the concept and menu around a small kitchen. The Boise Post opened in May 2026.",
  'cielito': "The rooftop kitchen in Old Town Scottsdale was about 200 square feet with no hood. We designed a Northwest Mexican menu prepped mostly in a second kitchen downstairs.",
  'rooftop-strategy': "A rooftop restaurant and banquet space overlooking a ballpark, for a hotel still in development. We underwrote it at about $2.6 million a year in revenue and a six-year payback.",
- 'two-scenarios': "The owners asked whether their rooftop should be midmarket or upscale. We analyzed 3,394 customer reviews and wrote a pro forma for each option.",
+ 'two-scenarios': "The owners asked whether their rooftop should be midmarket or upscale. We compared the two with a full market study and a pro forma for each.",
  'sample': "The recommendations would raise annual food and beverage revenue from $9.2 million to $11.1 million, mostly by repositioning the brasserie for dinner.",
  'food-rx': "Two clinics gave patients $25 a week in food vouchers, funded by the Humana Foundation. Patients reported modestly less food insecurity and stress. Their interviews led to home delivery.",
  'ed-communication': "We reviewed 4,940 patient surveys from two emergency departments. Confusion about the visit was the strongest predictor of a negative rating.",
